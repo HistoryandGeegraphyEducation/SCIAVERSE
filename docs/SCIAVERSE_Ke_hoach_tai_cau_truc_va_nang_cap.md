@@ -904,3 +904,63 @@ Các nội dung này là phạm vi đề xuất cho Giai đoạn 1, chưa đư�
 - Validation và Pages đều thành công ở commit cập nhật xử lý tồn đọng.
 
 Các việc chưa thể đóng: kiểm thử Android vật lý, kiểm chứng tải ảnh ngoài trên môi trường triển khai, truy vấn USGS trực tiếp từ trình duyệt triển khai, rà soát toàn bộ liên kết nguồn khoa học, quyết định phạm vi chuyển đổi 19 bản ghi và bổ sung hồ sơ gốc Bước 1–3 nếu còn lưu trữ. Không dùng kiểm thử giả lập để thay thế bằng chứng thiết bị thật.
+
+
+# XV. CẬP NHẬT GIAI ĐOẠN 1 — BƯỚC 1 ĐẾN BƯỚC 3
+
+Ngày cập nhật: 30/11/2026.
+
+## 1. Phạm vi đã rà soát
+
+Đã rà soát Model Registry, hai mô hình pilot còn theo dõi, nguồn dữ liệu và tài nguyên bên ngoài. Đã bổ sung kiểm tra Registry trong `tests/repository.test.mjs`, bổ sung browser smoke cho tải ảnh trang chủ, texture NASA và ba feed USGS ngày/tuần/tháng. Mô hình tọa độ địa lí ưu tiên tệp Blue Marble từ NASA SVS; nguồn NASA dự phòng vẫn được giữ.
+
+Đường cơ sở Registry: 44 bản ghi, gồm 24 `verified-in-build`, 1 `sciaverse-pilot-in-progress`, 19 `not-migrated`. Trạng thái khoa học gồm 12 `validated`, 13 `in-review`, 19 `not-reviewed`. Không thay đổi trạng thái khoa học.
+
+## 2. Điều kiện kiểm thử và phạm vi loại trừ
+
+Các bài kiểm tra mới đã được đưa vào mã nguồn. Chưa có kết quả workflow sau các commit cập nhật được xác nhận tại thời điểm ghi mục này. Không đánh dấu bước 1–3 đạt CI trước khi kiểm tra workflow mới nhất.
+
+Không thực hiện kiểm chứng trên thiết bị Android vật lý theo yêu cầu của chủ dự án. Không dùng việc thiếu kiểm thử vật lý làm điều kiện chặn tiến độ. Pilot tọa độ chỉ chuyển trạng thái kỹ thuật sau khi browser smoke xác nhận texture hoặc cơ chế dự phòng và các điều khiển vẫn hoạt động.
+
+## 3. Việc còn mở
+
+- Xác nhận workflow của Registry Validator và browser smoke mới.
+- Xác nhận tải thực tế ảnh NASA, ảnh trang chủ và feed USGS ngày/tuần/tháng.
+- Rà soát nguồn khoa học của toàn bộ 25 mô hình đã có đường dẫn.
+- Quyết định đặc tả và thứ tự triển khai 19 bản ghi `not-migrated`.
+- Giữ riêng trạng thái kỹ thuật và trạng thái nghiệm thu khoa học.
+
+Báo cáo chi tiết: [SCIAVERSE-GIAI_DOAN_1_BUOC_1-3.md](audits/SCIAVERSE-GIAI_DOAN_1_BUOC_1-3.md).
+
+## 4. Kế hoạch mở rộng theo đợt
+
+### Đợt 0 — Khóa nền tảng
+
+Chạy CI mới; xác nhận Registry, hai pilot, ảnh ngoài và feed USGS. Xử lý lỗi tải tài nguyên hoặc hoàn thiện fallback. Không yêu cầu kiểm chứng Android vật lý.
+
+### Đợt 1 — Kiến trúc khoa học và ranh giới lĩnh vực
+
+Lập bản đồ cơ sở khoa học, đối tượng nghiên cứu, phương pháp, hệ công cụ, Science Spaces, LAB và ranh giới giao thoa của từng lĩnh vực hiện có. Hoàn thành hồ sơ kiến trúc trước khi mở rộng hàng loạt. Không tự thêm lĩnh vực chưa được duyệt.
+
+### Đợt 2 — Thiên văn học và không gian
+
+Chuyển đổi 2 bản ghi: Trái Đất tự quay quanh trục; Hiện tượng ngày và đêm.
+
+### Đợt 3 — Sinh học
+
+Chuyển đổi 2 bản ghi: Chuỗi và lưới thức ăn; Hệ sinh thái rừng nhiệt đới.
+
+### Đợt 4A — Khí quyển và khí hậu
+
+Chuyển đổi 7 bản ghi: Hệ thống múi giờ thế giới; Sự hình thành bốn mùa; Khí áp và hướng gió; Quá trình hình thành mây và mưa; Thí nghiệm ngưng tụ hơi nước; Hiệu ứng nhà kính và biến đổi khí hậu; Biểu đồ khí hậu tương tác.
+
+### Đợt 4B — Băng hà, biển và đất
+
+Chuyển đổi 3 bản ghi: Quá trình hình thành và vận động của băng hà; Sóng biển, thủy triều và dòng biển; Quá trình hình thành và thoái hóa đất.
+
+### Đợt 4C — Địa lí thực địa, cảnh quan và tài nguyên
+
+Chuyển đổi 5 bản ghi: Định hướng ngoài thực địa; Sự thay đổi cảnh quan theo vĩ độ; Phân bố dân cư thế giới; Biến đổi cảnh quan do hoạt động con người; Khai thác tài nguyên bền vững.
+
+Mỗi đợt phải có đặc tả khoa học, đặc tả kỹ thuật, kiểm thử riêng, hồ sơ nguồn và giới hạn, cập nhật Registry, báo cáo, commit và workflow. Không dùng một engine chung nếu làm mất bản chất của các đối tượng nghiên cứu. Không chuyển trạng thái khoa học chỉ vì mô hình đã chạy được.
+
