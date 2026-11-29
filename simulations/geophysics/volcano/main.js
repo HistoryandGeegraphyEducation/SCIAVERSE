@@ -22,7 +22,7 @@ const COMPATIBLE={strato:['hawaiian','strombolian','vulcanian','plinian','pelean
 const AUTO_SEQUENCE=[['strato','strombolian'],['strato','plinian'],['shield','hawaiian'],['cinder','strombolian'],['dome','pelean'],['fissure','icelandic'],['caldera','vulcanian'],['maar','phreatomagmatic'],['submarine','pillow'],['submarine','surtseyan']];
 
 const top = r => r < RC ? 6.0 + (HT - 6.0) * Math.pow(Math.max(0,r/RC),.72) : HT * Math.pow(Math.max(0,1-(r-RC)/(RB-RC)),1.32);
-let magma = 'basaltic', gas = 'low', state = 'quiet', morphology = 'strato', eruptionStyle = 'hawaiian', sec = false, ready = false, needs = true, raf = 0, tween = null, autoMode = false, autoClock = 0, autoIndex = 0;
+let magma = 'basaltic', gas = 'low', state = ERUPTIONS.hawaiian.state, morphology = 'strato', eruptionStyle = 'hawaiian', sec = false, ready = false, needs = true, raf = 0, tween = null, autoMode = false, autoClock = 0, autoIndex = 0;
 const show = {ground:1, cone:1, conduit:1, mush:1, lava:1, ash:1};
 let T, renderer, scene, camera, controls, stage, model, G = {}, lava, mats, dots, ash, bombs, lp = 0, last = 0;
 let initPhase = 'chờ thư viện', firstFrameRendered = false, diagnosticTimer = 0;
@@ -391,7 +391,7 @@ function step(dt) {
 }
 function applyVis() {
  if (!ready) return;
- G.ground.visible=morphology==='strato';G.cone.visible=morphology==='strato';G.mush.visible=sec&&morphology==='strato';G.conduit.visible=sec&&morphology==='strato';if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';if(G.morphFlows)G.morphFlows.visible=(morphology==='shield'&&eruptionStyle==='hawaiian')||(morphology==='fissure'&&eruptionStyle==='icelandic')||(morphology==='dome'&&eruptionStyle==='pelean');
+ G.ground.visible=morphology==='strato';G.cone.visible=morphology==='strato';G.mush.visible=sec&&morphology==='strato';G.conduit.visible=sec&&morphology==='strato';if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';if(G.morphFlows)G.morphFlows.visible=(state==='effusive'&&morphology==='shield'&&eruptionStyle==='hawaiian')||(state==='effusive'&&morphology==='fissure'&&eruptionStyle==='icelandic')||(state==='explosive'&&morphology==='dome'&&eruptionStyle==='pelean');
  if(G.waterJet)G.waterJet.visible=morphology==='submarine'&&['surtseyan','phreatomagmatic'].includes(eruptionStyle);
  if(G.plume){const height=eruptionStyle==='plinian'?1.85:eruptionStyle==='vulcanian'?1.05:eruptionStyle==='pelean'?1.2:.78;G.plume.scale.set(1,height,1);}
  const act = state !== 'quiet', ex = state === 'explosive';
