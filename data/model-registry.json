@@ -8,7 +8,7 @@
     "implementationType": "independent-module",
     "scientificStatus": "validated",
     "implementationStatus": "sciaverse-pilot-in-progress",
-    "notes": "Đã dựng pilot độc lập. Kiểm thử Chromium xác nhận WebGL, nhập tọa độ, xử lý hai cực và đặt lại điểm. Còn kiểm tra landmark để xác nhận hướng texture và thao tác cảm ứng trên Android thật; mô hình cầu giản lược, không thay thế tọa độ trắc địa WGS 84.",
+    "notes": "Đã dựng pilot độc lập. Kiểm thử Chromium xác nhận WebGL, nhập tọa độ, xử lý hai cực và đặt lại điểm. Đang kiểm tra tải texture NASA trong browser smoke; kiểm chứng Android vật lý được loại khỏi phạm vi theo quyết định của chủ dự án. Mô hình cầu giản lược, không thay thế tọa độ trắc địa WGS 84.",
     "implementationPath": "simulations/geography/coordinates/index.html",
     "acceptanceRecord": {
       "status": "accepted",
