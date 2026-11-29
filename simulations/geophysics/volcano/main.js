@@ -135,6 +135,15 @@ function build() {
  G.conduit=new T.Group();
  const pipe=new T.Mesh(new T.CylinderGeometry(.31,.55,9.4,32,1,true),new T.MeshStandardMaterial({color:0xff7625,emissive:0x742000,side:T.DoubleSide,roughness:.5}));pipe.position.y=2.45;G.conduit.add(pipe);
  const pipeCore=new T.Mesh(new T.CylinderGeometry(.16,.29,9.45,24,1,true),new T.MeshBasicMaterial({color:0xffc14b,side:T.DoubleSide}));pipeCore.position.y=2.45;G.conduit.add(pipeCore);
+ // Volcanic ash plume: layered soft billows above the vent, visible only during explosive activity.
+ G.plume=new T.Group();
+ const plumeMats=[new T.MeshStandardMaterial({color:0x514f50,roughness:1,transparent:true,opacity:.72}),new T.MeshStandardMaterial({color:0x777274,roughness:1,transparent:true,opacity:.58}),new T.MeshStandardMaterial({color:0xaaa3a0,roughness:1,transparent:true,opacity:.42})];
+ for(let i=0;i<34;i++){
+  const h=7.8+rand()*4.4, a=rand()*Math.PI*2, radius=.35+((h-7.8)/4.4)*1.35+rand()*.45;
+  const puff=new T.Mesh(new T.IcosahedronGeometry(.48+rand()*.75,2),plumeMats[Math.floor(rand()*plumeMats.length)]);
+  puff.position.set(Math.cos(a)*radius,h,Math.sin(a)*radius);puff.scale.set(1.15+rand()*.8,.8+rand()*.75,1.05+rand()*.7);G.plume.add(puff);
+ }
+ G.plume.visible=false;
  // Cutaway hides the far half of the edifice while retaining a solid exterior in full view.
  if(sec){G.cone.rotation.y=0;G.ground.rotation.y=0;G.mush.rotation.y=0;G.conduit.rotation.y=0;}
  Object.keys(G).forEach(k=>model.add(G[k]));
@@ -233,6 +242,7 @@ function applyVis() {
  mats.mush.color.set(act ? 0xc9502a : 0xb0482c); mats.mush.emissive.set(act ? 0x3a1200 : 0x000000);
  dots.o.visible = !!show.conduit && act;
  ash.o.visible = bombs.o.visible = !!show.ash && ex;
+ if(G.plume) G.plume.visible = !!show.ash && ex;
  if (lava) setLava();
  needs = true;
 }
