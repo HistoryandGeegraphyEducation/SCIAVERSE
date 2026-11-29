@@ -105,9 +105,9 @@ function buildMorphology(){
  updateEruptionAvailability();
  applyVis();
 }
-function setMorphology(v){if(!MORPHOLOGIES.includes(v))return;morphology=v;setGroup('morphologyChoice','morphology',v);if(ready)buildMorphology();if(!COMPATIBLE[v].includes(eruptionStyle))setEruption(COMPATIBLE[v][0]);updateEruptionAvailability();updateText();}
-function updateEruptionAvailability(){document.querySelectorAll('#eruptionChoice button').forEach(b=>{const allowed=COMPATIBLE[morphology].includes(b.dataset.eruption);b.disabled=!allowed;b.setAttribute('aria-disabled',String(!allowed));});}
-function setEruption(v){if(!ERUPTIONS[v]||!COMPATIBLE[morphology].includes(v))return;eruptionStyle=v;state=ERUPTIONS[v].state;setGroup('eruptionChoice','eruption',v);setGroup('stateChoice','state',state);updateText();if(ready){prestep();applyVis();}}
+function setMorphology(v){if(!MORPHOLOGIES.includes(v))return;morphology=v;$('morphologySelect').value=v;if(ready)buildMorphology();if(!COMPATIBLE[v].includes(eruptionStyle))setEruption(COMPATIBLE[v][0]);updateEruptionAvailability();updateText();}
+function updateEruptionAvailability(){const select=$('eruptionSelect');Array.from(select.options).forEach(o=>{o.disabled=!COMPATIBLE[morphology].includes(o.value);});select.value=eruptionStyle;}
+function setEruption(v){if(!ERUPTIONS[v]||!COMPATIBLE[morphology].includes(v))return;eruptionStyle=v;state=ERUPTIONS[v].state;$('eruptionSelect').value=v;updateText();if(ready){prestep();applyVis();}}
 
 function build() {
  if (model) { scene.remove(model); model.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
@@ -521,19 +521,18 @@ function init() {
 function onChoice(id, attr, fn) {
  $(id).addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (b) fn(b.dataset[attr]); });
 }
-onChoice('morphologyChoice','morphology',setMorphology);
-onChoice('eruptionChoice','eruption',setEruption);
-onChoice('magmaChoice', 'magma', v => { magma = v; setGroup('magmaChoice', 'magma', v); updateText(); if (ready) { buildLava(); prestep(); applyVis(); } });
-onChoice('gasChoice', 'gas', v => { gas = v; setGroup('gasChoice', 'gas', v); updateText(); if (ready) prestep(); });
-onChoice('stateChoice', 'state', v => { state=v; if(v!=='quiet'){const match=COMPATIBLE[morphology].find(k=>ERUPTIONS[k].state===v);if(match)eruptionStyle=match;setGroup('eruptionChoice','eruption',eruptionStyle);} setGroup('stateChoice','state',v);updateText();if(ready){prestep();applyVis();} });
-onChoice('viewChoice', 'view', setView);
+$('morphologySelect').addEventListener('change',e=>setMorphology(e.target.value));
+$('eruptionSelect').addEventListener('change',e=>setEruption(e.target.value));
+$('magmaSelect').addEventListener('change',e=>{magma=e.target.value;updateText();if(ready){buildLava();prestep();applyVis();}});
+$('gasSelect').addEventListener('change',e=>{gas=e.target.value;updateText();if(ready)prestep();});
+$('viewSelect').addEventListener('change',e=>setView(e.target.value));
 $('playAnim').addEventListener('click', () => { animationPlaying = !animationPlaying; $('playAnim').textContent = animationPlaying ? 'Tạm dừng' : 'Tiếp tục'; $('playAnim').setAttribute('aria-pressed', String(animationPlaying)); needs = true; });
 $('autoAnim').addEventListener('click',()=>{autoMode=!autoMode;autoClock=0;$('autoAnim').setAttribute('aria-pressed',String(autoMode));$('autoAnim').textContent=autoMode?'Dừng tự động':'Tự động';if(autoMode){autoIndex=0;setMorphology(AUTO_SEQUENCE[0][0]);setEruption(AUTO_SEQUENCE[0][1]);}});
 $('resetAnim').addEventListener('click', () => { autoMode=false;$('autoAnim').setAttribute('aria-pressed','false');$('autoAnim').textContent='Tự động';prestep(); animationPlaying = true; $('playAnim').textContent = 'Tạm dừng'; $('playAnim').setAttribute('aria-pressed', 'true'); needs = true; });
-onChoice('speedChoice', 'speed', v => { animationSpeed = Number(v); });
+$('speedSelect').addEventListener('change',e=>{animationSpeed=Number(e.target.value);});
 $('secBtn').addEventListener('click', () => { sec = !sec; $('secBtn').setAttribute('aria-pressed', String(sec)); if (ready) build(); });
 $('showToggles').addEventListener('change', e => { const k = e.target.dataset.show; if (k) { show[k] = e.target.checked ? 1 : 0; applyVis(); } });
-if (matchMedia('(max-width:760px)').matches) document.querySelectorAll('.volcano-group').forEach((d, i) => { if (i > 0) d.open = false; });
+document.querySelectorAll('.volcano-group').forEach(d=>d.open=false);
 updateText();
 diagnosticTimer = setTimeout(() => {
  if (!firstFrameRendered) {
