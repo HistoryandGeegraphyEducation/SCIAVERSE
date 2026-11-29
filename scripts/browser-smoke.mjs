@@ -375,6 +375,15 @@ try{
   assert.equal(await aModelPage.locator('#longitudeNumber').isDisabled(),true);
   assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/Kinh độ không xác định tại cực/);
   await aModelPage.locator('#resetPoint').click();
+  await aModelPage.waitForFunction(()=>['success','error'].includes(document.querySelector('#textureStatus')?.dataset.state),{timeout:35000});
+  const textureState=await aModelPage.locator('#textureStatus').getAttribute('data-state');
+  if(textureState==='success'){
+    console.log('NASA Blue Marble texture: loaded in Chromium');
+  }else{
+    assert.ok(await aModelPage.locator('#coordinateStage canvas').count(),'coordinate globe canvas must remain available when external imagery fails');
+    assert.equal(await aModelPage.locator('#latitudeNumber').isDisabled(),false,'coordinate input must remain usable without external imagery');
+    console.log('NASA Blue Marble texture: unavailable; coordinate controls and untextured globe fallback remain available');
+  }
   assert.equal(await aModelPage.locator('#longitudeNumber').isDisabled(),false);
   assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/0\.00° \(Xích đạo\)/);
 
@@ -529,6 +538,20 @@ try{
   await dataPage.waitForSelector('.space-data-status[data-state="ready"]');
   assert.equal(await dataPage.locator('.space-data-table tbody tr').count(),1);
   await dataPage.close();
+
+  const liveDataPage=await browser.newPage({viewport:{width:390,height:844}});
+  await liveDataPage.goto(base+'/space.html?id=scientific-data',{waitUntil:'domcontentloaded'});
+  await liveDataPage.waitForFunction(()=>['ready','error'].includes(document.querySelector('.space-data-status')?.dataset.state),{timeout:45000});
+  const liveFeedState=await liveDataPage.locator('.space-data-status').getAttribute('data-state');
+  if(liveFeedState==='ready'){
+    assert.match(await liveDataPage.locator('.space-data-status').textContent(),/Cập nhật:/);
+    assert.ok(await liveDataPage.locator('.space-data-table tbody tr').count()<=50,'live USGS feed must respect the 50-row display limit');
+    console.log('USGS ComCat live feed: loaded in Chromium');
+  }else{
+    assert.equal(await liveDataPage.getByRole('link',{name:'Mở nguồn dữ liệu USGS'}).getAttribute('href'),'https://earthquake.usgs.gov/earthquakes/feed/v1.0/');
+    console.log('USGS ComCat live feed: unavailable; source-link fallback rendered');
+  }
+  await liveDataPage.close();
 
   const touchContext=await browser.newContext({
     viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2
