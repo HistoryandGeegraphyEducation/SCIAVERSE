@@ -75,17 +75,17 @@ function mkMats() {
 
 function buildMorphology(){
  if(!model||!T)return;
- for(const key of ['morph','water'])if(G[key]){model.remove(G[key]);G[key].traverse(o=>{if(o.geometry)o.geometry.dispose();});}
- G.morph=new T.Group();G.water=new T.Group();G.waterJet=new T.Group();
+ for(const key of ['morph','water','morphFlows'])if(G[key]){model.remove(G[key]);G[key].traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ G.morph=new T.Group();G.water=new T.Group();G.waterJet=new T.Group();G.morphFlows=new T.Group();
  const rock=new T.MeshStandardMaterial({color:0x76695b,roughness:.96,flatShading:true}),dark=new T.MeshStandardMaterial({color:0x403b36,roughness:1}),hot=new T.MeshStandardMaterial({color:0xd95725,emissive:0x5a1605});
  const lathe=p=>{const m=new T.Mesh(new T.LatheGeometry(p.map(v=>new T.Vector2(v[0],v[1])),112),rock);G.morph.add(m);};
  const ring=(r,t,y)=>{const m=new T.Mesh(new T.TorusGeometry(r,t,10,128),dark);m.rotation.x=Math.PI/2;m.position.y=y;G.morph.add(m);};
  const ball=(x,y,z,sx,sy,sz,mat=rock)=>{const m=new T.Mesh(new T.SphereGeometry(1,24,16),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);G.morph.add(m);};
  G.cone.visible=morphology==='strato';G.ground.visible=morphology!=='submarine';
- if(morphology==='shield'){lathe([[0,0],[8.8,0],[8.4,.35],[7.6,.75],[6.4,1.3],[4.8,2.05],[3.1,2.65],[1.5,2.95],[0,3]]);ring(1.1,.12,2.98);}
+ if(morphology==='shield'){lathe([[0,0],[8.8,0],[8.4,.35],[7.6,.75],[6.4,1.3],[4.8,2.05],[3.1,2.65],[1.5,2.95],[0,3]]);ring(1.1,.12,2.98);for(let k=0;k<5;k++){const a=k*Math.PI*2/5,pts=[];for(let q=0;q<=32;q++){const r=1.05+q/32*7.6;pts.push(new T.Vector3(Math.cos(a)*r,3*Math.pow(Math.max(0,1-r/8.8),.72)+.08,Math.sin(a)*r));}const curve=new T.CatmullRomCurve3(pts);G.morphFlows.add(new T.Mesh(new T.TubeGeometry(curve,80,.12,8,false),hot));}}
  if(morphology==='cinder'){lathe([[0,0],[4.8,0],[4.35,.45],[3.55,1.3],[2.65,2.45],[1.85,3.55],[1.25,4.25],[.8,4.3],[.65,3.8],[.35,3.35],[0,3.3]]);ring(1.12,.16,4.18);}
- if(morphology==='dome'){ball(0,1.35,0,3.15,2.35,3);for(let i=0;i<9;i++){const a=i/9*Math.PI*2;ball(Math.cos(a)*2.15,1,Math.sin(a)*2.15,.5,.75,.42,dark);}}
- if(morphology==='fissure'){lathe([[0,0],[9,0],[8.8,.55],[7.5,1.1],[5.5,1.4],[0,1.45]]);const c=new T.Mesh(new T.BoxGeometry(10,.16,.32),dark);c.position.y=1.48;G.morph.add(c);const g=new T.Mesh(new T.BoxGeometry(9,.07,.18),hot);g.position.y=1.58;G.morph.add(g);for(let i=0;i<9;i++){const f=new T.Mesh(new T.ConeGeometry(.16,.7+(i%3)*.25,12),hot);f.position.set(-4+i,1.9,0);G.morph.add(f);}}
+ if(morphology==='dome'){ball(0,1.35,0,3.15,2.35,3);for(let i=0;i<9;i++){const a=i/9*Math.PI*2;ball(Math.cos(a)*2.15,1,Math.sin(a)*2.15,.5,.75,.42,dark);}for(let k=0;k<3;k++){const a=k*2.1,pts=[];for(let q=0;q<=24;q++){const t=q/24,r=1.4+t*5.6;pts.push(new T.Vector3(Math.cos(a)*r,2.9*(1-t)+.08,Math.sin(a)*r));}G.morphFlows.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),64,.24,8,false),new T.MeshStandardMaterial({color:0x514f50,roughness:1})));}}
+ if(morphology==='fissure'){lathe([[0,0],[9,0],[8.8,.55],[7.5,1.1],[5.5,1.4],[0,1.45]]);for(const x of [-2.5,2.5]){const flow=new T.Mesh(new T.BoxGeometry(5,.06,.52),hot);flow.position.set(x,1.53,0);G.morphFlows.add(flow);}const c=new T.Mesh(new T.BoxGeometry(10,.16,.32),dark);c.position.y=1.48;G.morph.add(c);const g=new T.Mesh(new T.BoxGeometry(9,.07,.18),hot);g.position.y=1.58;G.morph.add(g);for(let i=0;i<9;i++){const f=new T.Mesh(new T.ConeGeometry(.16,.7+(i%3)*.25,12),hot);f.position.set(-4+i,1.9,0);G.morph.add(f);}}
  if(morphology==='caldera'){lathe([[0,.15],[3.2,.15],[4.2,.35],[5,1],[5.8,2.25],[6.5,3.05],[7.1,3.25],[7.8,2.6],[8.4,1],[8.8,0],[0,0]]);ring(7.2,.2,3.18);}
  if(morphology==='maar'){lathe([[0,-.25],[2.5,-.25],[3.6,-.05],[4.5,.35],[5,.95],[5.5,1.15],[6,.85],[6.5,.2],[7,0],[0,0]]);ring(5.5,.16,1);}
  if(morphology==='submarine'){
@@ -100,7 +100,7 @@ function buildMorphology(){
  for(let i=0;i<18;i++){const puff=new T.Mesh(new T.IcosahedronGeometry(.45+(i%4)*.14,1),new T.MeshStandardMaterial({color:0xbfc8c8,transparent:true,opacity:.36,roughness:1}));const a=i*2.4,r=.35+(i%5)*.18;puff.position.set(Math.cos(a)*r,4.7+(i%6)*.38,Math.sin(a)*r);G.waterJet.add(puff);}
   G.mush.position.y=-3.2;G.conduit.position.y=-3;
  }
- model.add(G.morph);model.add(G.water);model.add(G.waterJet);G.water.visible=morphology==='submarine';G.waterJet.visible=false;G.morph.visible=true;
+ model.add(G.morph);model.add(G.water);model.add(G.waterJet);model.add(G.morphFlows);G.water.visible=morphology==='submarine';G.waterJet.visible=false;G.morph.visible=true;
  if(morphology!=='submarine'){G.mush.position.y=0;G.conduit.position.y=0;}
  updateEruptionAvailability();
  applyVis();
@@ -388,8 +388,8 @@ function step(dt) {
 }
 function applyVis() {
  if (!ready) return;
- Object.keys(G).forEach(k=>{if(['mush','conduit'].includes(k))G[k].visible=!!show[k];});G.ground.visible=!!show.ground&&morphology!=='submarine';G.cone.visible=!!show.cone&&morphology==='strato';if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';
- if(G.waterJet)G.waterJet.visible=morphology==='submarine'&&eruptionStyle==='surtseyan';
+ Object.keys(G).forEach(k=>{if(['mush','conduit'].includes(k))G[k].visible=!!show[k];});G.ground.visible=!!show.ground&&morphology!=='submarine';G.cone.visible=!!show.cone&&morphology==='strato';if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';if(G.morphFlows)G.morphFlows.visible=!!show.lava&&((state==='effusive'&&['shield','fissure'].includes(morphology))||(eruptionStyle==='pelean'&&morphology==='dome'));
+ if(G.waterJet)G.waterJet.visible=morphology==='submarine'&&['surtseyan','phreatomagmatic'].includes(eruptionStyle);
  if(G.plume){const height=eruptionStyle==='plinian'?1.85:eruptionStyle==='vulcanian'?1.05:eruptionStyle==='pelean'?1.2:.78;G.plume.scale.set(1,height,1);}
  const act = state !== 'quiet', ex = state === 'explosive';
  mats.conduit.color.set(act ? 0xff7a1a : 0x6b3b2c); mats.conduit.emissive.set(act ? 0x7a2a00 : 0x000000);
