@@ -16,7 +16,7 @@ const NOTE = {
 const VIEWS = {top:[.1,34,.1], side:[26,3,26], tilt:[19,17,19]};
 const RB = 10, RC = 1.4, HT = 4.5, R0 = .35;
 const top = r => r < .6 ? 3.9 : r < RC ? 3.9 + (r - .6) / (RC - .6) * (HT - 3.9) : HT * Math.pow(Math.max(0, 1 - (r - RC) / (RB - RC)), 1.4);
-let magma = 'basaltic', gas = 'low', state = 'quiet', sec = true, ready = false, needs = true, raf = 0, tween = null;
+let magma = 'basaltic', gas = 'low', state = 'quiet', sec = false, ready = false, needs = true, raf = 0, tween = null;
 const show = {ground:1, cone:1, conduit:1, mush:1, lava:1, ash:1};
 let T, renderer, scene, camera, controls, stage, model, G = {}, lava, mats, dots, ash, bombs, lp = 0, last = 0;
 let initPhase = 'chờ thư viện', firstFrameRendered = false, diagnosticTimer = 0;
@@ -51,7 +51,7 @@ function fail(phase, error) {
 
 function solid(pts, mat, order) {
  const v = pts.map(p => new T.Vector2(p[0], p[1])); v.push(v[0].clone());
- const a0 = sec ? Math.PI / 2 : 0, len = sec ? Math.PI * 1.5 : Math.PI * 2, g = new T.Group();
+ const a0 = sec ? Math.PI / 2 : 0, len = sec ? Math.PI : Math.PI * 2, g = new T.Group();
  g.add(new T.Mesh(new T.LatheGeometry(v, 56, a0, len), mat));
  if (sec) {
   const geo = new T.ShapeGeometry(new T.Shape(v));
@@ -72,10 +72,10 @@ function build() {
  const noise = (a,b) => Math.sin(a*2.17 + Math.cos(b*3.11))*0.48 + Math.sin(a*5.3-b*1.7)*0.22 + Math.cos(a*8.1+b*4.2)*0.12;
  const radial = (a,r) => {
   const n = noise(a,r) + .45*Math.sin(a*3+1.1) + .24*Math.cos(a*7-2.2);
-  const rim = 4.15 + .34*n + .13*Math.sin(a*5);
-  if (r < 1.18) return 3.05 - 1.35*Math.pow(1-r/1.18,.72) + .10*n;
-  const t = Math.max(0,Math.min(1,(r-1.18)/(9.8-1.18)));
-  return Math.max(0, rim*Math.pow(1-t,1.34) + .22*n*Math.sin(Math.PI*t));
+  const rim = 4.18 + .22*n + .10*Math.sin(a*5);
+  if (r < 1.5) { const q=Math.max(0,Math.min(1,r/1.5)); const smooth=q*q*(3-2*q); return 2.55+1.38*smooth+.055*n; }
+  const t = Math.max(0,Math.min(1,(r-1.5)/(9.85-1.5)));
+  return Math.max(0, rim*Math.pow(1-t,1.38) + .18*n*Math.sin(Math.PI*t));
  };
  const makeSurface = (rMax, segments, rings, heightFn, material, yOffset=0) => {
   const p=[], uv=[], idx=[], angleStart=sec?Math.PI/2:0, angleLength=sec?Math.PI*1.5:Math.PI*2;
@@ -103,7 +103,7 @@ function build() {
   const curve=new T.CatmullRomCurve3(pts);const line=new T.Mesh(new T.TubeGeometry(curve,220,.035+band*.002,5,false),band%2?mat(0x9a8068):mat(0x403b37));G.cone.add(line);
  }
  // Jagged crater rim: a thick broken ring around a true depressed bowl.
- const rimPts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2,r=1.2+.13*noise(a,2)+.08*Math.sin(a*5);rimPts.push(new T.Vector3(Math.cos(a)*r,3.12+.28*noise(a,3),Math.sin(a)*r));}
+ const rimPts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2,r=1.5+.10*noise(a,2)+.06*Math.sin(a*5);rimPts.push(new T.Vector3(Math.cos(a)*r,4.02+.12*noise(a,3),Math.sin(a)*r));}
  const rimCurve=new T.CatmullRomCurve3(rimPts);G.cone.add(new T.Mesh(new T.TubeGeometry(rimCurve,220,.19,8,true),mat(0x51443a)));
  // Radial erosion gullies and dark lava scars.
  for(let k=0;k<13;k++){
@@ -165,9 +165,10 @@ function buildLava() {
 }
 function radialHeightForLava(a,r){
  const n=Math.sin(a*2.17+Math.cos(r*3.11))*.48+Math.sin(a*5.3-r*1.7)*.22+Math.cos(a*8.1+r*4.2)*.12;
- const rim=4.15+.34*n+.13*Math.sin(a*5);
- const t=Math.max(0,Math.min(1,(r-1.18)/(9.8-1.18)));
- return Math.max(0,rim*Math.pow(1-t,1.34)+.22*n*Math.sin(Math.PI*t));
+ const rim=4.18+.22*n+.10*Math.sin(a*5);
+ if(r<1.5){const q=Math.max(0,Math.min(1,r/1.5)),smooth=q*q*(3-2*q);return 2.55+1.38*smooth+.055*n;}
+ const t=Math.max(0,Math.min(1,(r-1.5)/(9.85-1.5)));
+ return Math.max(0,rim*Math.pow(1-t,1.38)+.18*n*Math.sin(Math.PI*t));
 }
 function setLava() { if (lava) lava.visible = !!show.lava && state === 'effusive' && lp > 0; }
 function mkPts(n, color, size, op) {
