@@ -549,15 +549,18 @@ try{
 
   const liveDataPage=await browser.newPage({viewport:{width:390,height:844}});
   await liveDataPage.goto(base+'/space.html?id=scientific-data',{waitUntil:'domcontentloaded'});
-  await liveDataPage.waitForFunction(()=>['ready','error'].includes(document.querySelector('.space-data-status')?.dataset.state),{timeout:45000});
-  const liveFeedState=await liveDataPage.locator('.space-data-status').getAttribute('data-state');
-  if(liveFeedState==='ready'){
-    assert.match(await liveDataPage.locator('.space-data-status').textContent(),/Cập nhật:/);
-    assert.ok(await liveDataPage.locator('.space-data-table tbody tr').count()<=50,'live USGS feed must respect the 50-row display limit');
-    console.log('USGS ComCat live feed: loaded in Chromium');
-  }else{
-    assert.equal(await liveDataPage.getByRole('link',{name:'Mở nguồn dữ liệu USGS'}).getAttribute('href'),'https://earthquake.usgs.gov/earthquakes/feed/v1.0/');
-    console.log('USGS ComCat live feed: unavailable; source-link fallback rendered');
+  for(const range of ['day','week','month']){
+    if(range!=='day')await liveDataPage.locator('#datasetRange').selectOption(range);
+    await liveDataPage.waitForFunction(()=>['ready','error'].includes(document.querySelector('.space-data-status')?.dataset.state),{timeout:60000});
+    const liveFeedState=await liveDataPage.locator('.space-data-status').getAttribute('data-state');
+    if(liveFeedState==='ready'){
+      assert.match(await liveDataPage.locator('.space-data-status').textContent(),/Cập nhật:/);
+      assert.ok(await liveDataPage.locator('.space-data-table tbody tr').count()<=50,'live USGS feed must respect the 50-row display limit');
+      console.log('USGS ComCat '+range+' feed: loaded in Chromium');
+    }else{
+      assert.equal(await liveDataPage.getByRole('link',{name:'Mở nguồn dữ liệu USGS'}).getAttribute('href'),'https://earthquake.usgs.gov/earthquakes/feed/v1.0/');
+      console.log('USGS ComCat '+range+' feed: unavailable; source-link fallback rendered');
+    }
   }
   await liveDataPage.close();
 
