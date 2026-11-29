@@ -60,3 +60,10 @@ body.standalone-page:has(.volcano-stage) .volcano-legend{color:#c5d9e9}
  body.standalone-page:has(.volcano-stage) .model-choice button{min-width:0;padding-inline:6px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){body.standalone-page:has(.volcano-stage) *{scroll-behavior:auto!important}}
+
+/* Interactive eruption playback */
+.volcano-playback{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.volcano-playback>button{min-height:44px;border:1px solid #245277;border-radius:10px;background:#0a2038;color:#d9eaff;font:inherit}
+.volcano-playback #speedChoice{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.volcano-playback #speedChoice button{min-height:40px}
+@media(prefers-reduced-motion:reduce){.volcano-playback button{transition:none!important}}
