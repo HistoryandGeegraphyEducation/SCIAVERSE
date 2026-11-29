@@ -488,6 +488,13 @@ try{
 
   const navigationPage=await browser.newPage({viewport:{width:390,height:844}});
   await navigationPage.goto(base+'/',{waitUntil:'domcontentloaded'});
+  const homepageImages=await navigationPage.locator('img.scene-photo').evaluateAll(images=>Promise.all(images.map(image=>new Promise(resolve=>{
+    const probe=new Image();
+    probe.onload=()=>resolve({src:image.src,loaded:true});
+    probe.onerror=()=>resolve({src:image.src,loaded:false});
+    probe.src=image.src;
+  }))));
+  for(const result of homepageImages)console.log('Homepage external image '+(result.loaded?'loaded: ':'unavailable: ')+result.src);
   await navigationPage.locator('#openMenu').click();
   assert.equal(await navigationPage.locator('#openMenu').getAttribute('aria-expanded'),'true');
   assert.equal(await navigationPage.locator('#mobileDrawer').getAttribute('aria-hidden'),'false');
