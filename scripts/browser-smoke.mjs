@@ -462,12 +462,12 @@ try{
   assert.equal(await navigationPage.locator('#fieldTitle').textContent(),'Trái Đất và môi trường');
   await navigationPage.waitForSelector('#fieldModels a');
   await navigationPage.locator('#fieldModels a').first().click();
-  await navigationPage.waitForURL(/\\/simulations\\//);
+  await navigationPage.waitForURL(url=>url.pathname.includes('/simulations/'));
   await navigationPage.locator('.standalone-back').click();
-  await navigationPage.waitForURL(/space\\.html\\?id=simulations/);
+  await navigationPage.waitForURL(url=>url.pathname.endsWith('/space.html')&&url.searchParams.get('id')==='simulations');
   await navigationPage.waitForFunction(()=>document.querySelector('#spaceTitle')?.textContent==='Mô phỏng khoa học');
   await navigationPage.locator('.standalone-back').click();
-  await navigationPage.waitForURL(/index\\.html#spaces/);
+  await navigationPage.waitForURL(url=>url.pathname.endsWith('/index.html')&&url.hash==='#spaces');
   await navigationPage.close();
 
   const dataPage=await browser.newPage({viewport:{width:390,height:844}});
