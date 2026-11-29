@@ -383,12 +383,12 @@ function step(dt) {
    if (p[j + 1] <= top(Math.min(r, RB)) + .05 || r > RB + 4) hide(bombs, i);
   }
  }
- if (state === 'effusive') { lp += dt / 10; if (lp > 1.25) lp = 0; setLava(); }
+ if (state === 'effusive' || eruptionStyle==='pelean') { lp += dt / 10; if (lp > 1.25) lp = 0; setLava(); }
  [dots, ash, bombs].forEach(S => S.o.geometry.attributes.position.needsUpdate = true);
 }
 function applyVis() {
  if (!ready) return;
- Object.keys(G).forEach(k=>{if(['ground','cone','mush','conduit'].includes(k))G[k].visible=!!show[k];});if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';if(morphology==='submarine'){G.ground.visible=false;G.cone.visible=false;}
+ Object.keys(G).forEach(k=>{if(['mush','conduit'].includes(k))G[k].visible=!!show[k];});G.ground.visible=!!show.ground&&morphology!=='submarine';G.cone.visible=!!show.cone&&morphology==='strato';if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';
  if(G.waterJet)G.waterJet.visible=morphology==='submarine'&&eruptionStyle==='surtseyan';
  if(G.plume){const height=eruptionStyle==='plinian'?1.85:eruptionStyle==='vulcanian'?1.05:eruptionStyle==='pelean'?1.2:.78;G.plume.scale.set(1,height,1);}
  const act = state !== 'quiet', ex = state === 'explosive';
