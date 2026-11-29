@@ -450,6 +450,11 @@ try{
   assert.equal(await navigationPage.locator('#openMenu').getAttribute('aria-expanded'),'true');
   assert.equal(await navigationPage.locator('#mobileDrawer').getAttribute('aria-hidden'),'false');
   assert.equal(await navigationPage.locator('.app-shell').evaluate(element=>element.inert),true);
+  assert.equal(await navigationPage.locator('#closeMenu').evaluate(element=>element===document.activeElement),true);
+  await navigationPage.keyboard.press('Shift+Tab');
+  assert.equal(await navigationPage.locator('#mobileDrawer a[href="#library"]').evaluate(element=>element===document.activeElement),true);
+  await navigationPage.keyboard.press('Tab');
+  assert.equal(await navigationPage.locator('#closeMenu').evaluate(element=>element===document.activeElement),true);
   await navigationPage.keyboard.press('Escape');
   assert.equal(await navigationPage.locator('#openMenu').getAttribute('aria-expanded'),'false');
   assert.equal(await navigationPage.locator('#openMenu').evaluate(element=>element===document.activeElement),true);
@@ -457,6 +462,7 @@ try{
   await navigationPage.locator('#mobileDrawer a[href="#fields"]').click();
   assert.equal(new URL(navigationPage.url()).hash,'#fields');
   assert.equal(await navigationPage.locator('#mobileDrawer').getAttribute('aria-hidden'),'true');
+  await navigationPage.waitForFunction(()=>window.scrollY>0);
   await navigationPage.locator('#fieldGrid a[href^="field.html"]').first().click();
   await navigationPage.waitForFunction(()=>document.querySelector('#fieldTitle')?.textContent!=='Đang tải lĩnh vực…');
   assert.equal(await navigationPage.locator('#fieldTitle').textContent(),'Trái Đất và môi trường');
