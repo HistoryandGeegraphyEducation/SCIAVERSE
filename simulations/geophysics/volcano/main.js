@@ -169,7 +169,7 @@ function radialHeightForLava(a,r){
  const t=Math.max(0,Math.min(1,(r-1.18)/(9.8-1.18)));
  return Math.max(0,rim*Math.pow(1-t,1.34)+.22*n*Math.sin(Math.PI*t));
 }
-function setLava() { if (lava) lava.visible = state === 'effusive' && lp > 0; }
+function setLava() { if (lava) lava.visible = !!show.lava && state === 'effusive' && lp > 0; }
 function mkPts(n, color, size, op) {
  const g = new T.BufferGeometry(), p = new Float32Array(n * 3);
  for (let i = 0; i < n; i++) p[i * 3 + 1] = -999;
@@ -229,7 +229,7 @@ function applyVis() {
  mats.mush.color.set(act ? 0xc9502a : 0xb0482c); mats.mush.emissive.set(act ? 0x3a1200 : 0x000000);
  dots.o.visible = !!show.conduit && act;
  ash.o.visible = bombs.o.visible = !!show.ash && ex;
- if (lava) lava.visible = !!show.lava && state === 'effusive';
+ if (lava) setLava();
  needs = true;
 }
 function prestep() {
