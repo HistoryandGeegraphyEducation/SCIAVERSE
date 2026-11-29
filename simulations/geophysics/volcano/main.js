@@ -81,10 +81,16 @@ function build() {
   return Math.max(0,flank+ridge);
  };
  const makeSurface = (rMax, segments, rings, heightFn, material, yOffset=0) => {
-  const p=[], uv=[], idx=[], angleStart=sec?Math.PI/2:0, angleLength=sec?Math.PI:Math.PI*2;
-  for(let j=0;j<=rings;j++){const r=rMax*j/rings;for(let i=0;i<=segments;i++){const a=angleStart+i/segments*angleLength; p.push(Math.cos(a)*r,heightFn(a,r)+yOffset,Math.sin(a)*r);uv.push(i/segments,j/rings);}}
+  const p=[], uv=[], colors=[], idx=[], angleStart=sec?Math.PI/2:0, angleLength=sec?Math.PI:Math.PI*2;
+  const isCone=rMax<10, lowColor=new T.Color(isCone?0x65704a:0x68704c), midColor=new T.Color(isCone?0x74614e:0x5b6045), highColor=new T.Color(isCone?0x918477:0x66604b), color=new T.Color();
+  for(let j=0;j<=rings;j++){const r=rMax*j/rings;for(let i=0;i<=segments;i++){const a=angleStart+i/segments*angleLength,y=heightFn(a,r)+yOffset;p.push(Math.cos(a)*r,y,Math.sin(a)*r);uv.push(i/segments,j/rings);
+   const h=isCone?Math.max(0,Math.min(1,(y-1.2)/5.8)):Math.max(0,Math.min(1,r/10.8));
+   if(isCone){color.copy(lowColor).lerp(midColor,Math.max(0,Math.min(1,h*1.5)));if(h>.48)color.lerp(highColor,(h-.48)*.72);const variation=.91+.09*Math.sin(a*17+r*2.4);color.multiplyScalar(variation);}
+   else {color.copy(lowColor).lerp(midColor,h*.72);color.multiplyScalar(.94+.06*Math.sin(a*8+r*1.6));}
+   colors.push(color.r,color.g,color.b);
+  }}
   for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;idx.push(a,a+1,b,b,a+1,b+1);}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return new T.Mesh(g,material);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();material.vertexColors=true;material.color.set(0xffffff);return new T.Mesh(g,material);
  };
  const mat=(color,rough=.94)=>new T.MeshStandardMaterial({color,roughness:rough,metalness:.02,flatShading:true});
  const rockMats=[mat(0x574b43),mat(0x766457),mat(0x8b7764),mat(0x4d4540),mat(0x9a8873)];
