@@ -78,8 +78,8 @@ function build() {
   return Math.max(0, rim*Math.pow(1-t,1.34) + .22*n*Math.sin(Math.PI*t));
  };
  const makeSurface = (rMax, segments, rings, heightFn, material, yOffset=0) => {
-  const p=[], uv=[], idx=[];
-  for(let j=0;j<=rings;j++){const r=rMax*j/rings;for(let i=0;i<=segments;i++){const a=i/segments*Math.PI*2; p.push(Math.cos(a)*r,heightFn(a,r)+yOffset,Math.sin(a)*r);uv.push(i/segments,j/rings);}}
+  const p=[], uv=[], idx=[], angleStart=sec?Math.PI/2:0, angleLength=sec?Math.PI*1.5:Math.PI*2;
+  for(let j=0;j<=rings;j++){const r=rMax*j/rings;for(let i=0;i<=segments;i++){const a=angleStart+i/segments*angleLength; p.push(Math.cos(a)*r,heightFn(a,r)+yOffset,Math.sin(a)*r);uv.push(i/segments,j/rings);}}
   for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;idx.push(a,b,a+1,b,b+1,a+1);}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return new T.Mesh(g,material);
  };
@@ -133,7 +133,7 @@ function build() {
  const pipe=new T.Mesh(new T.CylinderGeometry(.31,.55,6.1,32,1,true),new T.MeshStandardMaterial({color:0xff7625,emissive:0x742000,side:T.DoubleSide,roughness:.5}));pipe.position.y=-.15;G.conduit.add(pipe);
  const pipeCore=new T.Mesh(new T.CylinderGeometry(.16,.29,6.15,24,1,true),new T.MeshBasicMaterial({color:0xffc14b,side:T.DoubleSide}));pipeCore.position.y=-.15;G.conduit.add(pipeCore);
  // Cutaway hides the far half of the edifice while retaining a solid exterior in full view.
- if(sec){G.cone.rotation.y=Math.PI/2;G.ground.rotation.y=Math.PI/2;G.mush.rotation.y=Math.PI/2;G.conduit.rotation.y=Math.PI/2;}
+ if(sec){G.cone.rotation.y=0;G.ground.rotation.y=0;G.mush.rotation.y=0;G.conduit.rotation.y=0;}
  Object.keys(G).forEach(k=>model.add(G[k]));
  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  scene.add(model);
