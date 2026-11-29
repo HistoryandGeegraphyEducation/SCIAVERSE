@@ -13,7 +13,7 @@ const NOTE = {
  effusive:'Phun tràn (minh họa): magma dâng trong ống dẫn, ra miệng núi lửa thành dung nham và chảy xuống sườn. Magma ở dưới mặt đất, dung nham là phần đã ra bề mặt.',
  explosive:'Phun nổ (minh họa): khí giãn nở và magma vỡ thành vật liệu vụn. Tro và khí tạo cột bay lên rồi lan ra; mảnh lớn bay theo quỹ đạo cong.'
 };
-const VIEWS = {front:[0,10,25], back:[0,10,-25], left:[-25,10,0], right:[25,10,0], top:[.1,35,.1], bottom:[.1,-25,.1], tilt:[18,16,20]};
+const VIEWS = {front:[0,10,25], back:[0,10,-25], left:[-25,10,0], right:[25,10,0], top:[.1,35,.1], bottom:[.1,-25,.1], side:[25,10,0], tilt:[18,16,20]};
 const RB = 9.85, RC = 1.62, HT = 7.15, R0 = .35;
 const top = r => r < RC ? 6.0 + (HT - 6.0) * Math.pow(Math.max(0,r/RC),.72) : HT * Math.pow(Math.max(0,1-(r-RC)/(RB-RC)),1.32);
 let magma = 'basaltic', gas = 'low', state = 'quiet', sec = false, ready = false, needs = true, raf = 0, tween = null;
@@ -90,7 +90,32 @@ function build() {
  const rockMats=[mat(0x574b43),mat(0x766457),mat(0x8b7764),mat(0x4d4540),mat(0x9a8873)];
  const groundMats=[mat(0x4b5140),mat(0x66614e),mat(0x3d4438)];
  G.ground=new T.Group();
+ // Deep-water disk and irregular shoreline around the volcanic island.
+ const ocean=new T.Mesh(new T.CircleGeometry(14.2,160),new T.MeshStandardMaterial({color:0x063c61,roughness:.28,metalness:.24,transparent:true,opacity:.92}));
+ ocean.rotation.x=-Math.PI/2;ocean.position.y=-1.92;G.ground.add(ocean);
+ const waterRim=new T.Mesh(new T.TorusGeometry(12.1,.075,8,180),new T.MeshBasicMaterial({color:0x31b8e8,transparent:true,opacity:.72}));
+ waterRim.rotation.x=Math.PI/2;waterRim.position.y=-1.78;G.ground.add(waterRim);
  const baseGeo=new T.CylinderGeometry(10.45,10.9,1.8,128,5);const base=new T.Mesh(baseGeo,mat(0x514638));base.position.y=-.9;base.scale.set(1,.92,.88);G.ground.add(base);
+ // Broken, layered cliff face with a varying shoreline profile.
+ const cliffPos=[],cliffIdx=[],cliffCols=[];
+ const cliffSeg=192,cliffRows=8;
+ for(let j=0;j<=cliffRows;j++){
+  const v=j/cliffRows;
+  for(let i=0;i<=cliffSeg;i++){
+   const a=i/cliffSeg*Math.PI*2;
+   const n=noise(a*1.2,j*.7);
+   const radius=10.2+v*.55+.2*Math.sin(a*7)+.12*Math.sin(a*17+j);
+   const y=-1.82+v*1.65+.18*Math.sin(a*9+j*.8)*(1-v);
+   cliffPos.push(Math.cos(a)*radius,y,Math.sin(a)*radius);
+   const shade=.27+.18*Math.sin(a*11+j*1.8)+.08*n;
+   cliffCols.push(Math.max(.12,shade),Math.max(.1,shade*.88),Math.max(.08,shade*.72));
+  }
+ }
+ for(let j=0;j<cliffRows;j++)for(let i=0;i<cliffSeg;i++){const a=j*(cliffSeg+1)+i,b=a+cliffSeg+1;cliffIdx.push(a,b,a+1,b,b+1,a+1);}
+ const cliffGeo=new T.BufferGeometry();cliffGeo.setAttribute('position',new T.Float32BufferAttribute(cliffPos,3));cliffGeo.setAttribute('color',new T.Float32BufferAttribute(cliffCols,3));cliffGeo.setIndex(cliffIdx);cliffGeo.computeVertexNormals();
+ const cliff=new T.Mesh(cliffGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true,side:T.DoubleSide}));G.ground.add(cliff);
+ // Broken strata seams across the exposed cliff wall.
+ for(let j=1;j<cliffRows;j+=2){const pts=[];for(let i=0;i<=cliffSeg;i+=2){const a=i/cliffSeg*Math.PI*2,r=10.2+(j/cliffRows)*.55+.2*Math.sin(a*7)+.12*Math.sin(a*17+j);pts.push(new T.Vector3(Math.cos(a)*r,-1.82+(j/cliffRows)*1.65+.18*Math.sin(a*9+j*.8),Math.sin(a)*r));}const curve=new T.CatmullRomCurve3(pts);G.ground.add(new T.Mesh(new T.TubeGeometry(curve,cliffSeg,.035,4,false),mat(0x302b28)));}
  const groundTop=makeSurface(10.8,160,32,(a,r)=>{const edge=Math.max(0,Math.min(1,(10.8-r)/.65));const shelf=.18*Math.sin(a*5)+.12*Math.sin(a*11)+.1*noise(a,r);return -.05+edge*(.35+shelf)+.2*noise(a,r)*Math.min(1,r/3);},mat(0x596044));G.ground.add(groundTop);
  for(let i=0;i<115;i++){
   const a=rand()*Math.PI*2,r=8.5+rand()*2.2,x=Math.cos(a)*r,z=Math.sin(a)*r,s=.12+rand()*.48;
