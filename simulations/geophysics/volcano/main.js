@@ -176,6 +176,40 @@ function build() {
   tone.setHex(rockMats[Math.floor(rand()*rockMats.length)].color.getHex()).multiplyScalar(.72+rand()*.55);talus.setColorAt(i,tone);
  }
  talus.instanceMatrix.needsUpdate=true;if(talus.instanceColor)talus.instanceColor.needsUpdate=true;G.cone.add(talus);
+ // Microscopic-to-macroscopic construction: thousands of low-poly mineral grains form the visible rock skin.
+ // Instancing keeps the grains as individual pieces while limiting draw calls.
+ const grainGeo=new T.OctahedronGeometry(1,0);
+ const grainMat=new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true,vertexColors:true});
+ const grainCount=(navigator.hardwareConcurrency||4)<=4?5200:9800;
+ const grains=new T.InstancedMesh(grainGeo,grainMat,grainCount),grainDummy=new T.Object3D(),grainColor=new T.Color();
+ const grainPalette=[0x51463e,0x6e5d4e,0x897662,0x9b8a75,0x3d3935,0x756d60];
+ for(let i=0;i<grainCount;i++){
+  const a=rand()*Math.PI*2;
+  const r=1.72+Math.pow(rand(),.82)*7.95;
+  const y=radial(a,r)+.018+rand()*.025;
+  const s=.012+Math.pow(rand(),2.1)*.052;
+  grainDummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+  grainDummy.rotation.set(rand()*Math.PI,rand()*Math.PI,rand()*Math.PI);
+  grainDummy.scale.set(s*(.55+rand()),s*(.45+rand()*.8),s*(.55+rand()));
+  grainDummy.updateMatrix();grains.setMatrixAt(i,grainDummy.matrix);
+  grainColor.setHex(grainPalette[Math.floor(rand()*grainPalette.length)]).multiplyScalar(.78+rand()*.42);
+  grains.setColorAt(i,grainColor);
+ }
+ grains.instanceMatrix.needsUpdate=true;if(grains.instanceColor)grains.instanceColor.needsUpdate=true;G.cone.add(grains);
+ // Fine mineral crystals are embedded between the larger grains, with restrained reflective highlights.
+ const crystalGeo=new T.TetrahedronGeometry(1,0);
+ const crystalMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.58,metalness:.06,vertexColors:true,flatShading:true});
+ const crystalCount=(navigator.hardwareConcurrency||4)<=4?700:1450;
+ const crystals=new T.InstancedMesh(crystalGeo,crystalMat,crystalCount),crystalDummy=new T.Object3D(),crystalColor=new T.Color();
+ for(let i=0;i<crystalCount;i++){
+  const a=rand()*Math.PI*2,r=1.8+rand()*7.7,s=.012+rand()*.026;
+  crystalDummy.position.set(Math.cos(a)*r,radial(a,r)+.028,Math.sin(a)*r);
+  crystalDummy.rotation.set(rand()*3,rand()*3,rand()*3);
+  crystalDummy.scale.set(s*.7,s*(.7+rand()),s*.7);
+  crystalDummy.updateMatrix();crystals.setMatrixAt(i,crystalDummy.matrix);
+  crystalColor.setHex([0xb5a58b,0x958d7c,0x6f7774,0xc1a17b][Math.floor(rand()*4)]);crystals.setColorAt(i,crystalColor);
+ }
+ crystals.instanceMatrix.needsUpdate=true;if(crystals.instanceColor)crystals.instanceColor.needsUpdate=true;G.cone.add(crystals);
  // Sparse vegetation at the foot only.
  const greenMats=[mat(0x526b38),mat(0x6d8145),mat(0x405c35)],trunk=mat(0x574332);
  for(let i=0;i<92;i++){
@@ -379,8 +413,9 @@ function init() {
 
   initPhase = 'tạo bộ kết xuất WebGL';
   renderer = new T.WebGLRenderer({antialias:true, alpha:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-  renderer.shadowMap.enabled = true;
+  const mobileGPU = matchMedia('(max-width:760px)').matches || (navigator.hardwareConcurrency || 4) <= 4;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileGPU ? 1.15 : 1.5));
+  renderer.shadowMap.enabled = !mobileGPU;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   if (T.SRGBColorSpace) renderer.outputColorSpace = T.SRGBColorSpace;
   if (T.ACESFilmicToneMapping) renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -402,7 +437,7 @@ function init() {
 
   initPhase = 'tạo ánh sáng và vật liệu';
   scene.add(new T.HemisphereLight(0xffffff, 0x445566, .85));
-  const dl = new T.DirectionalLight(0xffe2c1, 2.1); dl.position.set(-9, 16, 11); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024); dl.shadow.camera.left = -16; dl.shadow.camera.right = 16; dl.shadow.camera.top = 16; dl.shadow.camera.bottom = -16; scene.add(dl);
+  const dl = new T.DirectionalLight(0xffe2c1, 2.1); dl.position.set(-9, 16, 11); dl.castShadow = !mobileGPU; dl.shadow.mapSize.set(mobileGPU ? 512 : 1024, mobileGPU ? 512 : 1024); dl.shadow.camera.left = -16; dl.shadow.camera.right = 16; dl.shadow.camera.top = 16; dl.shadow.camera.bottom = -16; scene.add(dl);
   const low = (navigator.hardwareConcurrency || 4) <= 4;
   mkMats();
   dots = mkPts(50, 0xffd27a, .22, 1);
