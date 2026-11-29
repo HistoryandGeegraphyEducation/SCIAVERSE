@@ -15,8 +15,13 @@ const NOTE = {
 };
 const VIEWS = {front:[0,10,25], back:[0,10,-25], left:[-25,10,0], right:[25,10,0], top:[.1,35,.1], bottom:[.1,-25,.1], side:[25,10,0], tilt:[18,16,20]};
 const RB = 9.85, RC = 1.62, HT = 7.15, R0 = .35;
+
+const ERUPTIONS={hawaiian:{state:'effusive',text:'Dung nham bazan loãng trào tương đối liên tục, có thể tạo vòi phun và dòng chảy dài.'},strombolian:{state:'explosive',text:'Các đợt nổ ngắt quãng phóng bom núi lửa và lapilli theo quỹ đạo đạn đạo.'},vulcanian:{state:'explosive',text:'Các vụ nổ ngắn, mạnh, tạo cột tro đặc và vật liệu vụn.'},plinian:{state:'explosive',text:'Cột phun duy trì cao, giàu khí và tro; có thể sụp đổ tạo dòng mật độ pyroclastic.'},pelean:{state:'explosive',text:'Mái vòm dung nham nhớt phát triển rồi sụp đổ, tạo dòng khối và tro nóng.'},icelandic:{state:'effusive',text:'Dung nham phun dọc khe nứt kéo dài, tạo vòi phun tuyến tính và các lớp phủ rộng.'},surtseyan:{state:'explosive',text:'Magma tương tác với nước nông, tạo cột phun ẩm và tro ướt.'},phreatic:{state:'explosive',text:'Nổ hơi nước do nước tiếp xúc đá nóng; chủ yếu phóng đá cũ, không nhất thiết có magma mới.'},phreatomagmatic:{state:'explosive',text:'Magma tiếp xúc trực tiếp với nước, bị phân mảnh mạnh thành vật liệu hạt mịn.'},pillow:{state:'effusive',text:'Dung nham phun dưới nước nguội nhanh, tạo các khối dạng gối có vỏ đông đặc.'}};
+const MORPHOLOGIES=['strato','shield','cinder','dome','fissure','caldera','maar','submarine'];
+const AUTO_SEQUENCE=[['strato','strombolian'],['strato','plinian'],['shield','hawaiian'],['cinder','strombolian'],['dome','pelean'],['fissure','icelandic'],['caldera','vulcanian'],['maar','phreatomagmatic'],['submarine','pillow'],['submarine','surtseyan']];
+
 const top = r => r < RC ? 6.0 + (HT - 6.0) * Math.pow(Math.max(0,r/RC),.72) : HT * Math.pow(Math.max(0,1-(r-RC)/(RB-RC)),1.32);
-let magma = 'basaltic', gas = 'low', state = 'quiet', sec = false, ready = false, needs = true, raf = 0, tween = null;
+let magma = 'basaltic', gas = 'low', state = 'quiet', morphology = 'strato', eruptionStyle = 'hawaiian', sec = false, ready = false, needs = true, raf = 0, tween = null, autoMode = false, autoClock = 0, autoIndex = 0;
 const show = {ground:1, cone:1, conduit:1, mush:1, lava:1, ash:1};
 let T, renderer, scene, camera, controls, stage, model, G = {}, lava, mats, dots, ash, bombs, lp = 0, last = 0;
 let initPhase = 'chờ thư viện', firstFrameRendered = false, diagnosticTimer = 0;
@@ -39,7 +44,7 @@ function updateText() {
  else { t = 'Chưa thể phân loại chỉ từ hai biến'; e = m.description + ' Mức khí được chọn là ' + GAS[gas] + '. Cần thêm dữ liệu về nhiệt độ, tinh thể, hàm lượng nước, tốc độ giảm áp và tương tác với nước bên ngoài.'; }
  $('eruptionTendency').textContent = t;
  $('eruptionExplanation').textContent = e;
- $('stateNote').textContent = NOTE[state];
+ $('stateNote').textContent = NOTE[state] + ' ' + ERUPTIONS[eruptionStyle].text;
 }
 function fail(phase, error) {
  if (diagnosticTimer) clearTimeout(diagnosticTimer);
@@ -66,6 +71,39 @@ function mkMats() {
  const o = (c, f) => { const m = s(c); m.polygonOffset = true; m.polygonOffsetFactor = f; m.polygonOffsetUnits = f; return m; };
  mats = {rockA:s(0x7a6a58), rockB:s(0x5f5a56), ash:s(0xb9b2a6), lavaR:s(0x5b4b44), mush:o(0xb0482c, -2), conduit:o(0x6b3b2c, -4)};
 }
+
+function buildMorphology(){
+ if(!model||!T)return;
+ for(const key of ['morph','water'])if(G[key]){model.remove(G[key]);G[key].traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ G.morph=new T.Group();G.water=new T.Group();
+ const rock=new T.MeshStandardMaterial({color:0x76695b,roughness:.96,flatShading:true}),dark=new T.MeshStandardMaterial({color:0x403b36,roughness:1}),hot=new T.MeshStandardMaterial({color:0xd95725,emissive:0x5a1605});
+ const lathe=p=>{const m=new T.Mesh(new T.LatheGeometry(p.map(v=>new T.Vector2(v[0],v[1])),112),rock);G.morph.add(m);};
+ const ring=(r,t,y)=>{const m=new T.Mesh(new T.TorusGeometry(r,t,10,128),dark);m.rotation.x=Math.PI/2;m.position.y=y;G.morph.add(m);};
+ const ball=(x,y,z,sx,sy,sz,mat=rock)=>{const m=new T.Mesh(new T.SphereGeometry(1,24,16),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);G.morph.add(m);};
+ G.cone.visible=morphology==='strato';G.ground.visible=morphology!=='submarine';
+ if(morphology==='shield'){lathe([[0,0],[8.8,0],[8.4,.35],[7.6,.75],[6.4,1.3],[4.8,2.05],[3.1,2.65],[1.5,2.95],[0,3]]);ring(1.1,.12,2.98);}
+ if(morphology==='cinder'){lathe([[0,0],[4.8,0],[4.35,.45],[3.55,1.3],[2.65,2.45],[1.85,3.55],[1.25,4.25],[.8,4.3],[.65,3.8],[.35,3.35],[0,3.3]]);ring(1.12,.16,4.18);}
+ if(morphology==='dome'){ball(0,1.35,0,3.15,2.35,3);for(let i=0;i<9;i++){const a=i/9*Math.PI*2;ball(Math.cos(a)*2.15,1,Math.sin(a)*2.15,.5,.75,.42,dark);}}
+ if(morphology==='fissure'){lathe([[0,0],[9,0],[8.8,.55],[7.5,1.1],[5.5,1.4],[0,1.45]]);const c=new T.Mesh(new T.BoxGeometry(10,.16,.32),dark);c.position.y=1.48;G.morph.add(c);const g=new T.Mesh(new T.BoxGeometry(9,.07,.18),hot);g.position.y=1.58;G.morph.add(g);for(let i=0;i<9;i++){const f=new T.Mesh(new T.ConeGeometry(.16,.7+(i%3)*.25,12),hot);f.position.set(-4+i,1.9,0);G.morph.add(f);}}
+ if(morphology==='caldera'){lathe([[0,.15],[3.2,.15],[4.2,.35],[5,1],[5.8,2.25],[6.5,3.05],[7.1,3.25],[7.8,2.6],[8.4,1],[8.8,0],[0,0]]);ring(7.2,.2,3.18);}
+ if(morphology==='maar'){lathe([[0,-.25],[2.5,-.25],[3.6,-.05],[4.5,.35],[5,.95],[5.5,1.15],[6,.85],[6.5,.2],[7,0],[0,0]]);ring(5.5,.16,1);}
+ if(morphology==='submarine'){
+  G.ground.visible=false;G.cone.visible=false;
+  const floor=new T.Mesh(new T.CircleGeometry(14,128),new T.MeshStandardMaterial({color:0x263b43}));floor.rotation.x=-Math.PI/2;floor.position.y=-5;G.morph.add(floor);
+  lathe([[0,-5],[8,-5],[7.4,-4.2],[6.5,-3.2],[5.2,-2],[3.6,-.7],[2,.35],[.7,.8],[0,.8]]);
+  const water=new T.Mesh(new T.CircleGeometry(14,128),new T.MeshStandardMaterial({color:0x0875a5,transparent:true,opacity:.23,side:T.DoubleSide}));water.rotation.x=-Math.PI/2;water.position.y=3.5;G.water.add(water);
+  const pillows=new T.MeshStandardMaterial({color:0x343f43,roughness:.85,flatShading:true});
+  for(let i=0;i<105;i++){const a=i*2.399,r=.5+(i%17)*.29,y=-.2+Math.sin(i*1.7)*.48;ball(Math.cos(a)*r,y,Math.sin(a)*r,.28+(i%4)*.08,.22+(i%3)*.07,.35+(i%5)*.05,pillows);}
+  for(let k=0;k<3;k++){const c=new T.Mesh(new T.CylinderGeometry(.12,.2,1.3+k*.3,12),dark);c.position.set(2.7+k*.5,-2.4,1.1);G.morph.add(c);}
+  G.mush.position.y=-3.2;G.conduit.position.y=-3;
+ }
+ model.add(G.morph);model.add(G.water);G.water.visible=morphology==='submarine';G.morph.visible=true;
+ if(morphology!=='submarine'){G.mush.position.y=0;G.conduit.position.y=0;}
+ applyVis();
+}
+function setMorphology(v){if(!MORPHOLOGIES.includes(v))return;morphology=v;setGroup('morphologyChoice','morphology',v);if(ready)buildMorphology();if(v==='submarine'&&eruptionStyle!=='pillow'&&eruptionStyle!=='surtseyan')setEruption('pillow');if(v!=='submarine'&&(eruptionStyle==='pillow'||eruptionStyle==='surtseyan'))setEruption('hawaiian');updateText();}
+function setEruption(v){if(!ERUPTIONS[v])return;eruptionStyle=v;state=ERUPTIONS[v].state;setGroup('eruptionChoice','eruption',v);setGroup('stateChoice','state',state);updateText();if(ready){prestep();applyVis();}}
+
 function build() {
  if (model) { scene.remove(model); model.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
  model = new T.Group(); G = {};
@@ -240,6 +278,7 @@ function build() {
  Object.keys(G).forEach(k=>model.add(G[k]));
  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  scene.add(model);
+ buildMorphology();
 }
 function buildLava() {
  if(lava){scene.remove(lava);lava.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
@@ -306,6 +345,7 @@ function resetPts() {
 }
 function step(dt) {
  const k = GK[gas], ex = state === 'explosive';
+ if(autoMode){autoClock+=dt;if(autoClock>=8){autoClock=0;autoIndex=(autoIndex+1)%AUTO_SEQUENCE.length;const pair=AUTO_SEQUENCE[autoIndex];morphology=pair[0];setGroup('morphologyChoice','morphology',morphology);buildMorphology();setEruption(pair[1]);}}
  if (state !== 'quiet') for (let i = 0; i < dots.n; i++) {
   let y = dots.p[i * 3 + 1];
   y += (ex ? 2 + (y + 4.6) * .45 : 1.2) * dt;
@@ -314,7 +354,7 @@ function step(dt) {
  }
  const na = Math.floor(ash.n * (.4 + .6 * k / 1.4)), nb = Math.floor(bombs.n * (.4 + .6 * k / 1.4));
  for (let i = 0; i < ash.n; i++) {
-  if (!ex || i >= na) { if (ash.l[i]) hide(ash, i); continue; }
+  if (!ex || eruptionStyle==='pillow' || (morphology==='submarine'&&eruptionStyle!=='surtseyan') || i >= na) { if (ash.l[i]) hide(ash, i); continue; }
   const p = ash.p, v = ash.v, j = i * 3;
   if (ash.l[i] <= 0) {
    if (Math.random() < dt * 2) { const a = Math.random() * 6.283, r = Math.random() * .5, sp = .3 + Math.random() * .8; ash.l[i] = 5 + Math.random() * 4; p[j] = r * Math.cos(a); p[j + 1] = 4.2; p[j + 2] = r * Math.sin(a); v[j] = Math.cos(a) * sp; v[j + 1] = (4 + Math.random() * 2.5) * k; v[j + 2] = Math.sin(a) * sp; }
@@ -327,7 +367,7 @@ function step(dt) {
   }
  }
  for (let i = 0; i < bombs.n; i++) {
-  if (!ex || i >= nb) { if (bombs.l[i]) hide(bombs, i); continue; }
+  if (!ex || eruptionStyle==='phreatic' || eruptionStyle==='pillow' || (morphology==='submarine'&&eruptionStyle!=='surtseyan') || i >= nb) { if (bombs.l[i]) hide(bombs, i); continue; }
   const p = bombs.p, v = bombs.v, j = i * 3;
   if (bombs.l[i] <= 0) {
    if (Math.random() < dt * 1.2) { const a = Math.random() * 6.283, el = 1 + Math.random() * .5, sp = (5 + Math.random() * 3) * k; v[j] = Math.cos(a) * sp * Math.cos(el); v[j + 1] = sp * Math.sin(el); v[j + 2] = Math.sin(a) * sp * Math.cos(el); p[j] = 0; p[j + 1] = 4.3; p[j + 2] = 0; bombs.l[i] = 1; }
@@ -343,14 +383,14 @@ function step(dt) {
 }
 function applyVis() {
  if (!ready) return;
- Object.keys(G).forEach(k => G[k].visible = !!show[k]);
+ Object.keys(G).forEach(k=>{if(['ground','cone','mush','conduit'].includes(k))G[k].visible=!!show[k];});if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';if(morphology==='submarine'){G.ground.visible=false;G.cone.visible=false;}
  const act = state !== 'quiet', ex = state === 'explosive';
  mats.conduit.color.set(act ? 0xff7a1a : 0x6b3b2c); mats.conduit.emissive.set(act ? 0x7a2a00 : 0x000000);
  mats.mush.color.set(act ? 0xc9502a : 0xb0482c); mats.mush.emissive.set(act ? 0x3a1200 : 0x000000);
  dots.o.visible = !!show.conduit && act;
- ash.o.visible = bombs.o.visible = !!show.ash && ex;
- if(G.plume) G.plume.visible = !!show.ash && ex;
- if (lava) setLava();
+ ash.o.visible=!!show.ash&&ex&&eruptionStyle!=='pillow'&&(morphology!=='submarine'||eruptionStyle==='surtseyan'||eruptionStyle==='phreatomagmatic');bombs.o.visible=!!show.ash&&ex&&!['phreatic','pillow','surtseyan','phreatomagmatic'].includes(eruptionStyle)&&morphology!=='submarine';
+ if(G.plume)G.plume.visible=!!show.ash&&ex&&morphology!=='submarine'&&!['strombolian','hawaiian','icelandic','pillow'].includes(eruptionStyle);
+ if(lava){setLava();if(eruptionStyle==='phreatic'||eruptionStyle==='pillow')lava.visible=false;}
  needs = true;
 }
 function prestep() {
@@ -474,12 +514,15 @@ function init() {
 function onChoice(id, attr, fn) {
  $(id).addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (b) fn(b.dataset[attr]); });
 }
+onChoice('morphologyChoice','morphology',setMorphology);
+onChoice('eruptionChoice','eruption',setEruption);
 onChoice('magmaChoice', 'magma', v => { magma = v; setGroup('magmaChoice', 'magma', v); updateText(); if (ready) { buildLava(); prestep(); applyVis(); } });
 onChoice('gasChoice', 'gas', v => { gas = v; setGroup('gasChoice', 'gas', v); updateText(); if (ready) prestep(); });
 onChoice('stateChoice', 'state', v => { state = v; setGroup('stateChoice', 'state', v); updateText(); if (ready) { prestep(); applyVis(); } });
 onChoice('viewChoice', 'view', setView);
 $('playAnim').addEventListener('click', () => { animationPlaying = !animationPlaying; $('playAnim').textContent = animationPlaying ? 'Tạm dừng' : 'Tiếp tục'; $('playAnim').setAttribute('aria-pressed', String(animationPlaying)); needs = true; });
-$('resetAnim').addEventListener('click', () => { prestep(); animationPlaying = true; $('playAnim').textContent = 'Tạm dừng'; $('playAnim').setAttribute('aria-pressed', 'true'); needs = true; });
+$('autoAnim').addEventListener('click',()=>{autoMode=!autoMode;autoClock=0;$('autoAnim').setAttribute('aria-pressed',String(autoMode));$('autoAnim').textContent=autoMode?'Dừng tự động':'Tự động';if(autoMode){autoIndex=0;setMorphology(AUTO_SEQUENCE[0][0]);setEruption(AUTO_SEQUENCE[0][1]);}});
+$('resetAnim').addEventListener('click', () => { autoMode=false;$('autoAnim').setAttribute('aria-pressed','false');$('autoAnim').textContent='Tự động';prestep(); animationPlaying = true; $('playAnim').textContent = 'Tạm dừng'; $('playAnim').setAttribute('aria-pressed', 'true'); needs = true; });
 onChoice('speedChoice', 'speed', v => { animationSpeed = Number(v); });
 $('secBtn').addEventListener('click', () => { sec = !sec; $('secBtn').setAttribute('aria-pressed', String(sec)); if (ready) build(); });
 $('showToggles').addEventListener('change', e => { const k = e.target.dataset.show; if (k) { show[k] = e.target.checked ? 1 : 0; applyVis(); } });
