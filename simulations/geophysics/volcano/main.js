@@ -66,24 +66,75 @@ function mkMats() {
  mats = {rockA:s(0x7a6a58), rockB:s(0x5f5a56), ash:s(0xb9b2a6), lavaR:s(0x5b4b44), mush:o(0xb0482c, -2), conduit:o(0x6b3b2c, -4)};
 }
 function build() {
- if (model) { scene.remove(model); model.traverse(o => o.geometry && o.geometry.dispose()); }
+ if (model) { scene.remove(model); model.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
  model = new T.Group(); G = {};
- G.ground = new T.Group();
- G.ground.add(solid([[R0,0],[14,0],[14,-2.5],[R0,-2.5]], mats.rockA), solid([[R0,-2.5],[14,-2.5],[14,-7],[R0,-7]], mats.rockB));
- const rs = [.35,.6,1,1.4,2,2.8,3.8,5,6.3,7.6,8.8,10], cols = [mats.ash, mats.lavaR, mats.ash, mats.lavaR, mats.ash];
- const th = [[0,.4],[.4,.9],[.9,1.5],[1.5,2.2],[2.2,null]];
- G.cone = new T.Group();
- th.forEach((t, i) => G.cone.add(solid(rs.map(r => [r, Math.max(0, top(r) - t[0])]).concat(rs.slice().reverse().map(r => [r, t[1] == null ? 0 : Math.max(0, top(r) - t[1])])), cols[i])));
- const ell = []; for (let k = 0; k <= 18; k++) { const a = k / 18 * Math.PI; ell.push([2.8 * Math.sin(a) * (1 + .12 * Math.sin(3 * a)), -5 + 1.1 * Math.cos(a)]); }
- G.mush = new T.Group(); G.mush.add(solid(ell, mats.mush, 1));
- const cp = [], a0 = sec ? Math.PI / 2 : 0, len = sec ? Math.PI * 1.5 : Math.PI * 2;
- for (let i = 0; i < 120; i++) { const a = a0 + Math.random() * len, y = -5 + (Math.random() - .5) * 1.7, r = Math.sqrt(Math.random()) * 2.5 * Math.sqrt(Math.max(0, 1 - Math.pow((y + 5) / 1.1, 2))); cp.push(r * Math.sin(a), y, r * Math.cos(a)); }
- const cg = new T.BufferGeometry(); cg.setAttribute('position', new T.Float32BufferAttribute(cp, 3));
- G.mush.add(new T.Points(cg, new T.PointsMaterial({color:0xf3e4c8, size:.14})));
- G.conduit = new T.Group(); G.conduit.add(solid([[0,-4.6],[R0,-4.6],[R0,3.9],[0,3.9]], mats.conduit, 2));
- Object.keys(G).forEach(k => model.add(G[k]));
- scene.add(model);
- applyVis();
+ const rand = (() => { let s = 481516; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })();
+ const noise = (a,b) => Math.sin(a*2.17 + Math.cos(b*3.11))*0.48 + Math.sin(a*5.3-b*1.7)*0.22 + Math.cos(a*8.1+b*4.2)*0.12;
+ const radial = (a,r) => {
+  const n = noise(a,r) + .45*Math.sin(a*3+1.1) + .24*Math.cos(a*7-2.2);
+  const rim = 4.15 + .34*n + .13*Math.sin(a*5);
+  if (r < 1.18) return 3.05 - 1.35*Math.pow(1-r/1.18,.72) + .10*n;
+  const t = Math.max(0,Math.min(1,(r-1.18)/(9.8-1.18)));
+  return Math.max(0, rim*Math.pow(1-t,1.34) + .22*n*Math.sin(Math.PI*t));
+ };
+ const makeSurface = (rMax, segments, rings, heightFn, material, yOffset=0) => {
+  const p=[], uv=[], idx=[];
+  for(let j=0;j<=rings;j++){const r=rMax*j/rings;for(let i=0;i<=segments;i++){const a=i/segments*Math.PI*2; p.push(Math.cos(a)*r,heightFn(a,r)+yOffset,Math.sin(a)*r);uv.push(i/segments,j/rings);}}
+  for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;idx.push(a,b,a+1,b,b+1,a+1);}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return new T.Mesh(g,material);
+ };
+ const mat=(color,rough=.94)=>new T.MeshStandardMaterial({color,roughness:rough,metalness:.02,flatShading:true});
+ const rockMats=[mat(0x574b43),mat(0x766457),mat(0x8b7764),mat(0x4d4540),mat(0x9a8873)];
+ const groundMats=[mat(0x4b5140),mat(0x66614e),mat(0x3d4438)];
+ G.ground=new T.Group();
+ const base=new T.Mesh(new T.CylinderGeometry(10.7,10.9,1.6,96,3),mat(0x4d4439));base.position.y=-.82;G.ground.add(base);
+ const groundTop=makeSurface(10.8,128,24,(a,r)=>-.02+.12*noise(a,r)+.12*Math.sin(a*8)*Math.min(1,r/8),mat(0x4f5a42));G.ground.add(groundTop);
+ for(let i=0;i<115;i++){
+  const a=rand()*Math.PI*2,r=8.5+rand()*2.2,x=Math.cos(a)*r,z=Math.sin(a)*r,s=.12+rand()*.48;
+  const rock=new T.Mesh(new T.DodecahedronGeometry(s,0),rockMats[Math.floor(rand()*rockMats.length)]);
+  rock.position.set(x,.08+s*.25,z);rock.rotation.set(rand()*2,rand()*3,rand()*2);rock.scale.set(1+rand(),.55+rand()*.5,.8+rand()*.7);G.ground.add(rock);
+ }
+ G.cone=new T.Group();
+ const terrain=makeSurface(9.85,180,88,(a,r)=>radial(a,r),mat(0x655448));G.cone.add(terrain);
+ // Exposed alternating volcanic strata follow the irregular outer slope.
+ for(let band=0;band<7;band++){
+  const pts=[];const radius=2.1+band*1.05;
+  for(let i=0;i<=180;i++){const a=i/180*Math.PI*2,r=radius+.12*noise(a,radius);pts.push(new T.Vector3(Math.cos(a)*r,radial(a,r)+.035,Math.sin(a)*r));}
+  const curve=new T.CatmullRomCurve3(pts);const line=new T.Mesh(new T.TubeGeometry(curve,220,.035+band*.002,5,false),band%2?mat(0x9a8068):mat(0x403b37));G.cone.add(line);
+ }
+ // Jagged crater rim: a thick broken ring around a true depressed bowl.
+ const rimPts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2,r=1.2+.13*noise(a,2)+.08*Math.sin(a*5);rimPts.push(new T.Vector3(Math.cos(a)*r,3.12+.28*noise(a,3),Math.sin(a)*r));}
+ const rimCurve=new T.CatmullRomCurve3(rimPts);G.cone.add(new T.Mesh(new T.TubeGeometry(rimCurve,220,.19,8,true),mat(0x51443a)));
+ // Radial erosion gullies and dark lava scars.
+ for(let k=0;k<13;k++){
+  const a=k/13*Math.PI*2+.18*noise(k,1),pts=[];
+  for(let j=0;j<=28;j++){const r=1.25+j/28*7.8,aa=a+.035*Math.sin(j*.48+k);pts.push(new T.Vector3(Math.cos(aa)*r,radial(aa,r)+.045,Math.sin(aa)*r));}
+  const c=new T.CatmullRomCurve3(pts);G.cone.add(new T.Mesh(new T.TubeGeometry(c,90,.055+rand()*.055,5,false),mat(0x302d2a)));
+ }
+ // Angular rock outcrops scattered over the cone.
+ for(let i=0;i<190;i++){
+  const a=rand()*Math.PI*2,r=1.65+rand()*7.9,y=radial(a,r),s=.09+rand()*.31;
+  const b=new T.Mesh(new T.IcosahedronGeometry(s,0),rockMats[Math.floor(rand()*rockMats.length)]);
+  b.position.set(Math.cos(a)*r,y+s*.2,Math.sin(a)*r);b.rotation.set(rand()*3,rand()*3,rand()*3);b.scale.set(.7+rand(),.5+rand(),.7+rand());G.cone.add(b);
+ }
+ // Sparse vegetation at the foot only.
+ const green=mat(0x526b38),trunk=mat(0x574332);
+ for(let i=0;i<42;i++){
+  const a=rand()*Math.PI*2,r=8.6+rand()*1.3,x=Math.cos(a)*r,z=Math.sin(a)*r;
+  const h=.35+rand()*.55;
+  const stem=new T.Mesh(new T.CylinderGeometry(.035,.06,h,5),trunk);stem.position.set(x,h/2,z);G.ground.add(stem);
+  const crown=new T.Mesh(new T.IcosahedronGeometry(.25+rand()*.22,1),green);crown.position.set(x,h+.12,z);crown.scale.y=1.3;G.ground.add(crown);
+ }
+ const glow=new T.Mesh(new T.CircleGeometry(.72,64),new T.MeshBasicMaterial({color:0xff6a16,side:T.DoubleSide}));glow.rotation.x=-Math.PI/2;glow.position.y=1.78;G.mush=new T.Group();G.mush.add(glow);
+ const inner=new T.Mesh(new T.CircleGeometry(.47,64),new T.MeshBasicMaterial({color:0xffc04b,side:T.DoubleSide}));inner.rotation.x=-Math.PI/2;inner.position.y=1.8;G.mush.add(inner);
+ // A visible magma reservoir and a tapered central conduit, shown in cutaway mode.
+ const reservoir=new T.Mesh(new T.SphereGeometry(2.45,48,28),new T.MeshStandardMaterial({color:0x8e3827,emissive:0x361006,roughness:.65}));reservoir.scale.set(1,.48,.82);reservoir.position.y=-4.65;G.mush.add(reservoir);
+ G.conduit=new T.Group();
+ const pipe=new T.Mesh(new T.CylinderGeometry(.31,.55,6.1,32,1,true),new T.MeshStandardMaterial({color:0xff7625,emissive:0x742000,side:T.DoubleSide,roughness:.5}));pipe.position.y=-.15;G.conduit.add(pipe);
+ const pipeCore=new T.Mesh(new T.CylinderGeometry(.16,.29,6.15,24,1,true),new T.MeshBasicMaterial({color:0xffc14b,side:T.DoubleSide}));pipeCore.position.y=-.15;G.conduit.add(pipeCore);
+ // Cutaway hides the far half of the edifice while retaining a solid exterior in full view.
+ if(sec){G.cone.rotation.y=Math.PI/2;G.ground.rotation.y=Math.PI/2;G.mush.rotation.y=Math.PI/2;G.conduit.rotation.y=Math.PI/2;}
+ Object.keys(G).forEach(k=>model.add(G[k]));scene.add(model);
 }
 function buildLava() {
  if (lava) { scene.remove(lava); lava.geometry.dispose(); }
