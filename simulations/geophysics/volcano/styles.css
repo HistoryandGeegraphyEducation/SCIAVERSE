@@ -31,7 +31,8 @@ body.standalone-page:has(.volcano-stage) .model-intro{max-width:none;margin:0 0 
 body.standalone-page:has(.volcano-stage) .model-intro h1{font-size:clamp(20px,2.3vw,30px);letter-spacing:.02em;color:#eaf6ff}
 body.standalone-page:has(.volcano-stage) .model-layout{grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:14px;align-items:stretch}
 body.standalone-page:has(.volcano-stage) .model-visual{padding:0;border:0;background:transparent;min-height:0}
-body.standalone-page:has(.volcano-stage) .model-panel{order:0;padding:16px;border:1px solid #174c78;border-radius:18px;background:linear-gradient(155deg,#0b2947,#081b31 70%);box-shadow:0 12px 34px #00101f88}
+body.standalone-page:has(.volcano-stage) .model-layout--controls-left .model-panel{order:1}
+body.standalone-page:has(.volcano-stage) .model-panel{order:1;padding:16px;border:1px solid #174c78;border-radius:18px;background:linear-gradient(155deg,#0b2947,#081b31 70%);box-shadow:0 12px 34px #00101f88}
 body.standalone-page:has(.volcano-stage) .volcano-stage{height: min(72vh,760px);min-height:440px;border:1px solid #174c78;border-radius:18px;background:radial-gradient(ellipse at 50% 80%,#153a5b 0,#071b32 62%,#041124 100%)}
 body.standalone-page:has(.volcano-stage) .volcano-group{border-color:#1b4263}
 body.standalone-page:has(.volcano-stage) .volcano-group>summary{color:#e9f5ff;font-size:16px}
