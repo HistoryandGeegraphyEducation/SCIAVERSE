@@ -120,6 +120,18 @@ function build() {
  for(let j=0;j<cliffRows;j++)for(let i=0;i<cliffSeg;i++){const a=j*(cliffSeg+1)+i,b=a+cliffSeg+1;cliffIdx.push(a,b,a+1,b,b+1,a+1);}
  const cliffGeo=new T.BufferGeometry();cliffGeo.setAttribute('position',new T.Float32BufferAttribute(cliffPos,3));cliffGeo.setAttribute('color',new T.Float32BufferAttribute(cliffCols,3));cliffGeo.setIndex(cliffIdx);cliffGeo.computeVertexNormals();
  const cliff=new T.Mesh(cliffGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true,side:T.DoubleSide}));G.ground.add(cliff);
+ // Small fractured blocks on the exposed cliff face; varied scale avoids a clean cylindrical edge.
+ const faceGeo=new T.DodecahedronGeometry(1,0),faceMat=new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true});
+ const faceBits=new T.InstancedMesh(faceGeo,faceMat,520),faceDummy=new T.Object3D(),faceTone=new T.Color();
+ for(let i=0;i<520;i++){
+  const a=rand()*Math.PI*2,v=.08+rand()*.88,r=10.2+v*.55+.2*Math.sin(a*7)+.12*Math.sin(a*17+i*.01);
+  const y=-1.82+v*1.65+.18*Math.sin(a*9+i*.03)*(1-v),s=.035+rand()*.13;
+  faceDummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+  faceDummy.rotation.set(rand()*3,rand()*3,rand()*3);faceDummy.scale.set(s*(.8+rand()),s*(.5+rand()),s*(.7+rand()));
+  faceDummy.updateMatrix();faceBits.setMatrixAt(i,faceDummy.matrix);
+  faceTone.setHex([0x51463d,0x766456,0x92806d,0x3f3935][Math.floor(rand()*4)]);faceBits.setColorAt(i,faceTone);
+ }
+ faceBits.instanceMatrix.needsUpdate=true;if(faceBits.instanceColor)faceBits.instanceColor.needsUpdate=true;G.ground.add(faceBits);
  // Broken strata seams across the exposed cliff wall.
  for(let j=1;j<cliffRows;j+=2){const pts=[];for(let i=0;i<=cliffSeg;i+=2){const a=i/cliffSeg*Math.PI*2,r=10.2+(j/cliffRows)*.55+.2*Math.sin(a*7)+.12*Math.sin(a*17+j);pts.push(new T.Vector3(Math.cos(a)*r,-1.82+(j/cliffRows)*1.65+.18*Math.sin(a*9+j*.8),Math.sin(a)*r));}const curve=new T.CatmullRomCurve3(pts);G.ground.add(new T.Mesh(new T.TubeGeometry(curve,cliffSeg,.035,4,false),mat(0x302b28)));}
  const groundTop=makeSurface(10.8,160,32,(a,r)=>{const edge=Math.max(0,Math.min(1,(10.8-r)/.65));const shelf=.18*Math.sin(a*5)+.12*Math.sin(a*11)+.1*noise(a,r);return -.05+edge*(.35+shelf)+.2*noise(a,r)*Math.min(1,r/3);},mat(0x596044));G.ground.add(groundTop);
