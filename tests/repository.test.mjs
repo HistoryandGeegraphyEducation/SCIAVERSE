@@ -153,7 +153,7 @@ test('Registry acceptance records and simulation page inventory are consistent',
       assert.equal(model.scientificStatus,'validated',model.id+' has an acceptance record but is not scientifically validated');
       assert.equal(model.acceptanceRecord.status,'accepted',model.id+' acceptance record must be accepted');
       const date=model.acceptanceRecord.date;
-      assert.match(date,/^\\d{4}-\\d{2}-\\d{2}$/,model.id+' acceptance date must use YYYY-MM-DD');
+      assert.match(date,/^\d{4}-\d{2}-\d{2}$/,model.id+' acceptance date must use YYYY-MM-DD');
       assert.equal(new Date(date+'T00:00:00Z').toISOString().slice(0,10),date,model.id+' acceptance date must be a real calendar date');
       assert.ok(typeof model.acceptanceRecord.basis==='string'&&model.acceptanceRecord.basis.trim(),model.id+' acceptance record needs a basis');
     }
