@@ -387,7 +387,7 @@ try{
   assert.equal(await aModelPage.locator('#layerState').textContent(),'Rắn');
   await aModelPage.locator('[data-wave="s"]').click();
   assert.equal(await aModelPage.locator('[data-wave="s"]').getAttribute('aria-pressed'),'true');
-  assert.match(await aModelPage.locator('#waveExplanation').textContent(),/không truyền qua chất lỏng/);
+  assert.match(await aModelPage.locator('#waveExplanation').textContent(),/không truyền qua nhân ngoài lỏng/);
   await aModelPage.locator('[data-wave="p"]').click();
   assert.match(await aModelPage.locator('#waveExplanation').textContent(),/truyền được qua chất rắn và chất lỏng/);
 
