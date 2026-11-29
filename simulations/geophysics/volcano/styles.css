@@ -71,3 +71,24 @@ body.standalone-page:has(.volcano-stage) .volcano-legend{color:#c5d9e9}
 #morphologyChoice,#eruptionChoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #morphologyChoice button,#eruptionChoice button{min-width:0;min-height:42px;padding:7px 5px;font-size:13px;line-height:1.2}
 .volcano-playback #autoAnim[aria-pressed=true]{background:#075b91;border-color:#28c7ff;color:#fff}
+
+/* Compact volcano controls */
+body.standalone-page:has(.volcano-stage) .model-panel{display:grid;gap:10px;padding:12px}
+.volcano-controls{display:grid;gap:10px}
+.control-field{display:grid;gap:5px;color:#c8d9e8;font-size:13px;font-weight:600}
+.control-field select{width:100%;min-height:42px;padding:8px 34px 8px 11px;border:1px solid #315775;border-radius:9px;background:#0a2038;color:#edf6ff;font:inherit;font-size:14px}
+.control-field select:focus-visible{outline:2px solid #ffcf76;outline-offset:2px}
+.volcano-playback{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:0}
+.volcano-playback>button{min-width:0;padding:0 8px;min-height:42px}
+.volcano-playback .control-speed{grid-column:1/-1;grid-template-columns:auto minmax(100px,1fr);align-items:center}
+.volcano-group{padding:0 0 8px}
+.volcano-group>summary{min-height:40px;font-size:14px}
+.volcano-group .control-field{margin:9px 0}
+.volcano-group .model-results{margin-top:10px}
+.volcano-group .model-explanation{font-size:13px;line-height:1.45}
+.interior-visual-note{margin:0;font-size:12px;line-height:1.4}
+@media(max-width:760px){
+ body.standalone-page:has(.volcano-stage) .model-panel{gap:8px;padding:10px}
+ .volcano-playback{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .volcano-playback .control-speed{grid-column:1/-1}
+}
