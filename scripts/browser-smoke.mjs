@@ -490,8 +490,9 @@ try{
   await navigationPage.goto(base+'/',{waitUntil:'domcontentloaded'});
   const homepageImages=await navigationPage.locator('img.scene-photo').evaluateAll(images=>Promise.all(images.map(image=>new Promise(resolve=>{
     const probe=new Image();
-    probe.onload=()=>resolve({src:image.src,loaded:true});
-    probe.onerror=()=>resolve({src:image.src,loaded:false});
+    const timeout=window.setTimeout(()=>resolve({src:image.src,loaded:false,reason:'timeout'}),15000);
+    probe.onload=()=>{window.clearTimeout(timeout);resolve({src:image.src,loaded:true});};
+    probe.onerror=()=>{window.clearTimeout(timeout);resolve({src:image.src,loaded:false,reason:'network'});};
     probe.src=image.src;
   }))));
   for(const result of homepageImages)console.log('Homepage external image '+(result.loaded?'loaded: ':'unavailable: ')+result.src);
