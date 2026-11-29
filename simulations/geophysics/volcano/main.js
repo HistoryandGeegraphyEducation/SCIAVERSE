@@ -176,38 +176,38 @@ function build() {
   tone.setHex(rockMats[Math.floor(rand()*rockMats.length)].color.getHex()).multiplyScalar(.72+rand()*.55);talus.setColorAt(i,tone);
  }
  talus.instanceMatrix.needsUpdate=true;if(talus.instanceColor)talus.instanceColor.needsUpdate=true;G.cone.add(talus);
- // Microscopic-to-macroscopic construction: thousands of low-poly mineral grains form the visible rock skin.
- // Instancing keeps the grains as individual pieces while limiting draw calls.
- const grainGeo=new T.OctahedronGeometry(1,0);
+ // Fine-grained volcanic rock surface. Grains are partially embedded and color-matched
+ // to the host rock so they read as natural roughness, not isolated polka-dot particles.
+ const grainGeo=new T.IcosahedronGeometry(1,0);
  const grainMat=new T.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true,vertexColors:true});
- const grainCount=(navigator.hardwareConcurrency||4)<=4?5200:9800;
+ const grainCount=(navigator.hardwareConcurrency||4)<=4?2400:4200;
  const grains=new T.InstancedMesh(grainGeo,grainMat,grainCount),grainDummy=new T.Object3D(),grainColor=new T.Color();
- const grainPalette=[0x51463e,0x6e5d4e,0x897662,0x9b8a75,0x3d3935,0x756d60];
+ const grainPalette=[0x625449,0x69594b,0x716052,0x786957,0x5c5148,0x74685b];
  for(let i=0;i<grainCount;i++){
   const a=rand()*Math.PI*2;
   const r=1.72+Math.pow(rand(),.82)*7.95;
-  const y=radial(a,r)+.018+rand()*.025;
-  const s=.012+Math.pow(rand(),2.1)*.052;
+  const s=.018+Math.pow(rand(),1.7)*.048;
+  const y=radial(a,r)-s*.58;
   grainDummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
   grainDummy.rotation.set(rand()*Math.PI,rand()*Math.PI,rand()*Math.PI);
-  grainDummy.scale.set(s*(.55+rand()),s*(.45+rand()*.8),s*(.55+rand()));
+  grainDummy.scale.set(s*(.8+rand()*.5),s*(.55+rand()*.55),s*(.8+rand()*.5));
   grainDummy.updateMatrix();grains.setMatrixAt(i,grainDummy.matrix);
-  grainColor.setHex(grainPalette[Math.floor(rand()*grainPalette.length)]).multiplyScalar(.78+rand()*.42);
+  grainColor.setHex(grainPalette[Math.floor(rand()*grainPalette.length)]).multiplyScalar(.94+rand()*.12);
   grains.setColorAt(i,grainColor);
  }
  grains.instanceMatrix.needsUpdate=true;if(grains.instanceColor)grains.instanceColor.needsUpdate=true;G.cone.add(grains);
- // Fine mineral crystals are embedded between the larger grains, with restrained reflective highlights.
+ // A sparse number of subdued mineral flecks, embedded below the rock surface.
  const crystalGeo=new T.TetrahedronGeometry(1,0);
- const crystalMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.58,metalness:.06,vertexColors:true,flatShading:true});
- const crystalCount=(navigator.hardwareConcurrency||4)<=4?700:1450;
+ const crystalMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.9,metalness:0,vertexColors:true,flatShading:true});
+ const crystalCount=(navigator.hardwareConcurrency||4)<=4?90:180;
  const crystals=new T.InstancedMesh(crystalGeo,crystalMat,crystalCount),crystalDummy=new T.Object3D(),crystalColor=new T.Color();
  for(let i=0;i<crystalCount;i++){
-  const a=rand()*Math.PI*2,r=1.8+rand()*7.7,s=.012+rand()*.026;
-  crystalDummy.position.set(Math.cos(a)*r,radial(a,r)+.028,Math.sin(a)*r);
+  const a=rand()*Math.PI*2,r=2+rand()*7.5,s=.012+rand()*.014;
+  crystalDummy.position.set(Math.cos(a)*r,radial(a,r)-s*.35,Math.sin(a)*r);
   crystalDummy.rotation.set(rand()*3,rand()*3,rand()*3);
-  crystalDummy.scale.set(s*.7,s*(.7+rand()),s*.7);
+  crystalDummy.scale.set(s*.7,s*(.7+rand()*.5),s*.7);
   crystalDummy.updateMatrix();crystals.setMatrixAt(i,crystalDummy.matrix);
-  crystalColor.setHex([0xb5a58b,0x958d7c,0x6f7774,0xc1a17b][Math.floor(rand()*4)]);crystals.setColorAt(i,crystalColor);
+  crystalColor.setHex([0x887b6a,0x80796c,0x77756c][Math.floor(rand()*3)]);crystals.setColorAt(i,crystalColor);
  }
  crystals.instanceMatrix.needsUpdate=true;if(crystals.instanceColor)crystals.instanceColor.needsUpdate=true;G.cone.add(crystals);
  // Sparse vegetation at the foot only.
