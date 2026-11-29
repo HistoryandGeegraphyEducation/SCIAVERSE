@@ -45,7 +45,7 @@ function updateText() {
  else { t = 'Chưa thể phân loại chỉ từ hai biến'; e = m.description + ' Mức khí được chọn là ' + GAS[gas] + '. Cần thêm dữ liệu về nhiệt độ, tinh thể, hàm lượng nước, tốc độ giảm áp và tương tác với nước bên ngoài.'; }
  $('eruptionTendency').textContent = t;
  $('eruptionExplanation').textContent = e;
- $('stateNote').textContent = NOTE[state] + ' ' + ERUPTIONS[eruptionStyle].text;
+ $('stateNote').textContent = state==='quiet' ? NOTE.quiet : NOTE[state] + ' ' + ERUPTIONS[eruptionStyle].text;
 }
 function fail(phase, error) {
  if (diagnosticTimer) clearTimeout(diagnosticTimer);
@@ -525,7 +525,7 @@ onChoice('morphologyChoice','morphology',setMorphology);
 onChoice('eruptionChoice','eruption',setEruption);
 onChoice('magmaChoice', 'magma', v => { magma = v; setGroup('magmaChoice', 'magma', v); updateText(); if (ready) { buildLava(); prestep(); applyVis(); } });
 onChoice('gasChoice', 'gas', v => { gas = v; setGroup('gasChoice', 'gas', v); updateText(); if (ready) prestep(); });
-onChoice('stateChoice', 'state', v => { state = v; setGroup('stateChoice', 'state', v); updateText(); if (ready) { prestep(); applyVis(); } });
+onChoice('stateChoice', 'state', v => { state=v; if(v!=='quiet'){const match=COMPATIBLE[morphology].find(k=>ERUPTIONS[k].state===v);if(match)eruptionStyle=match;setGroup('eruptionChoice','eruption',eruptionStyle);} setGroup('stateChoice','state',v);updateText();if(ready){prestep();applyVis();} });
 onChoice('viewChoice', 'view', setView);
 $('playAnim').addEventListener('click', () => { animationPlaying = !animationPlaying; $('playAnim').textContent = animationPlaying ? 'Tạm dừng' : 'Tiếp tục'; $('playAnim').setAttribute('aria-pressed', String(animationPlaying)); needs = true; });
 $('autoAnim').addEventListener('click',()=>{autoMode=!autoMode;autoClock=0;$('autoAnim').setAttribute('aria-pressed',String(autoMode));$('autoAnim').textContent=autoMode?'Dừng tự động':'Tự động';if(autoMode){autoIndex=0;setMorphology(AUTO_SEQUENCE[0][0]);setEruption(AUTO_SEQUENCE[0][1]);}});
