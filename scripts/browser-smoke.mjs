@@ -366,17 +366,17 @@ try{
   assert.ok(await aModelPage.evaluate(()=>Boolean(window.THREE&&window.THREE.OrbitControls)),'coordinate pilot must initialize local WebGL runtime');
   await aModelPage.locator('#latitudeNumber').fill('12.34');
   await aModelPage.locator('#latitudeNumber').press('Tab');
-  assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/12\\.34° Bắc/);
+  assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/12\.34° Bắc/);
   await aModelPage.locator('#longitudeNumber').fill('-56.78');
   await aModelPage.locator('#longitudeNumber').press('Tab');
-  assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/56\\.78° Tây/);
+  assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/56\.78° Tây/);
   await aModelPage.locator('#latitudeNumber').fill('90');
   await aModelPage.locator('#latitudeNumber').press('Tab');
   assert.equal(await aModelPage.locator('#longitudeNumber').isDisabled(),true);
   assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/Kinh độ không xác định tại cực/);
   await aModelPage.locator('#resetPoint').click();
   assert.equal(await aModelPage.locator('#longitudeNumber').isDisabled(),false);
-  assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/0\\.00° \(Xích đạo\)/);
+  assert.match(await aModelPage.locator('#coordinateOutput').textContent(),/0\.00° \(Xích đạo\)/);
 
   await aModelPage.goto(base+'/simulations/earth/interior/index.html',{waitUntil:'domcontentloaded'});
   await aModelPage.locator('[data-layer="mantle"]').click();
