@@ -126,7 +126,7 @@ test('Registry schema and implementation states are internally consistent',()=>{
     }
     if(model.acceptanceRecord){
       for(const key of ['status','date','basis'])assert.ok(model.acceptanceRecord[key],model.id+' acceptanceRecord missing '+key);
-      assert.match(model.acceptanceRecord.date,/^\\d{4}-\\d{2}-\\d{2}$/);
+      assert.match(model.acceptanceRecord.date,/^\d{4}-\d{2}-\d{2}$/);
     }
   }
 });
