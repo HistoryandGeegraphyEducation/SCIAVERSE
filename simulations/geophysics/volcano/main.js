@@ -19,7 +19,7 @@ const top = r => r < RC ? 6.0 + (HT - 6.0) * Math.pow(Math.max(0,r/RC),.72) : HT
 let magma = 'basaltic', gas = 'low', state = 'quiet', sec = false, ready = false, needs = true, raf = 0, tween = null;
 const show = {ground:1, cone:1, conduit:1, mush:1, lava:1, ash:1};
 let T, renderer, scene, camera, controls, stage, model, G = {}, lava, mats, dots, ash, bombs, lp = 0, last = 0;
-let initPhase = 'chờ thư viện', firstFrameRendered = false, diagnosticTimer = 0;
+let initPhase = 'chờ thư viện', firstFrameRendered = false, diagnosticTimer = 0;\nlet animationPlaying = true, animationSpeed = 1;
 
 function setGroup(id, attr, value) {
  document.querySelectorAll('#' + id + ' button').forEach(b => {
@@ -379,7 +379,7 @@ function loop(ts) {
   const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
   if (tween) { tween.t += dt / .6; const k = Math.min(1, tween.t), e = k * k * (3 - 2 * k); camera.position.lerpVectors(tween.from, tween.to, e); if (k >= 1) tween = null; needs = true; }
   controls.update();
-  if (!RM) { step(dt); needs = true; }
+  if (!RM && animationPlaying) { step(dt * animationSpeed); needs = true; }
   if (needs) {
    renderer.render(scene, camera);
    needs = false;
@@ -476,7 +476,7 @@ function onChoice(id, attr, fn) {
 onChoice('magmaChoice', 'magma', v => { magma = v; setGroup('magmaChoice', 'magma', v); updateText(); if (ready) { buildLava(); prestep(); applyVis(); } });
 onChoice('gasChoice', 'gas', v => { gas = v; setGroup('gasChoice', 'gas', v); updateText(); if (ready) prestep(); });
 onChoice('stateChoice', 'state', v => { state = v; setGroup('stateChoice', 'state', v); updateText(); if (ready) { prestep(); applyVis(); } });
-onChoice('viewChoice', 'view', setView);
+onChoice('viewChoice', 'view', setView);\n$('playAnim').addEventListener('click', () => { animationPlaying = !animationPlaying; $('playAnim').textContent = animationPlaying ? 'Tạm dừng' : 'Tiếp tục'; $('playAnim').setAttribute('aria-pressed', String(animationPlaying)); needs = true; });\n$('resetAnim').addEventListener('click', () => { prestep(); animationPlaying = true; $('playAnim').textContent = 'Tạm dừng'; $('playAnim').setAttribute('aria-pressed', 'true'); needs = true; });\nonChoice('speedChoice', 'speed', v => { animationSpeed = Number(v); });
 $('secBtn').addEventListener('click', () => { sec = !sec; $('secBtn').setAttribute('aria-pressed', String(sec)); if (ready) build(); });
 $('showToggles').addEventListener('change', e => { const k = e.target.dataset.show; if (k) { show[k] = e.target.checked ? 1 : 0; applyVis(); } });
 if (matchMedia('(max-width:760px)').matches) document.querySelectorAll('.volcano-group').forEach((d, i) => { if (i > 0) d.open = false; });
