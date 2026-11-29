@@ -832,3 +832,40 @@ cho toàn dự án.
 ------------------------------------------------------------------------
 
 **KẾT THÚC BÁO CÁO KẾ HOẠCH**
+
+# XIV. CẬP NHẬT TIẾN ĐỘ GIAI ĐOẠN 0 — 30/11/2026
+
+## Trạng thái thực hiện
+
+| Bước | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Chuẩn bị và xác định đường cơ sở | Hoàn thành |
+| 2 | Rà soát cấu trúc repository | Hoàn thành |
+| 3 | Kiểm kê mô hình | Hoàn thành |
+| 4 | Kiểm tra chất lượng mô hình | Hoàn thành kiểm định |
+| 5 | Kiểm tra các khu vực chức năng | Hoàn thành 4 đợt A–D |
+| 6 | Kiểm tra điều hướng và phụ thuộc kỹ thuật | Đạt nghiệm thu kỹ thuật |
+
+## Bước 6 — Kết quả
+
+Đã đồng bộ bộ kiểm thử núi lửa với các điều khiển hiện hành; bổ sung kiểm tra ngăn điều hướng trên điện thoại, vòng tiêu điểm, cuộn trang và luồng chuyển giữa trang chủ, lĩnh vực, mô hình và không gian mô phỏng. Đã kiểm tra cơ chế lỗi và khôi phục dữ liệu USGS bằng GeoJSON kiểm thử. Three.js r128 và OrbitControls tiếp tục được xác nhận tải từ tệp cục bộ.
+
+Kết quả CI:
+- `npm test`: 6/6 bài kiểm tra đạt.
+- Kiểm thử trình duyệt: đạt; 25 trang mô hình tại 4 kích thước, 23 kiểm tra tương tác theo mô hình và các kiểm tra responsive, bàn phím, reduced motion, cảm ứng.
+- GitHub Pages build và deployment: đạt.
+
+Mã nguồn được kiểm tra tại commit `94ef76e6c276a1e91c6f99084f249c2c294e99a3`. Báo cáo nghiệm thu chi tiết: [SCIAVERSE-GIAI_DOAN_0_BUOC_6.md](audits/SCIAVERSE-GIAI_DOAN_0_BUOC_6.md).
+
+## Giới hạn cần chuyển sang Bước 7
+
+- Chưa xác nhận độ ổn định của USGS ComCat bằng yêu cầu trực tiếp trên các mạng và trình duyệt thực tế.
+- Chưa xác nhận khả năng tải trực tiếp của ảnh NASA và Wikimedia Commons.
+- Chưa kiểm thử trên điện thoại Android vật lý; kiểm tra cảm ứng hiện dùng mô phỏng thiết bị di động trong Chromium.
+- Chưa rà soát toàn bộ liên kết nguồn khoa học bên ngoài.
+
+## Bước tiếp theo
+
+**Bước 7 — Phân loại lỗi và xác định phạm vi xử lý.**
+
+Lập danh sách từng vấn đề còn lại, xác định mức P0–P4, tác động, bằng chứng, khu vực liên quan, phương án xử lý và tiêu chí hoàn thành. Chưa triển khai sửa chữa ngoài phạm vi đã được xác định. Sau khi hoàn thành Bước 7, cập nhật báo cáo và lộ trình trước khi chuyển sang Bước 8.
