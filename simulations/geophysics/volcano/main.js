@@ -14,7 +14,7 @@ const NOTE = {
  explosive:'Phun nổ (minh họa): khí giãn nở và magma vỡ thành vật liệu vụn. Tro và khí tạo cột bay lên rồi lan ra; mảnh lớn bay theo quỹ đạo cong.'
 };
 const VIEWS = {front:[0,10,25], back:[0,10,-25], left:[-25,10,0], right:[25,10,0], top:[.1,35,.1], bottom:[.1,-25,.1], tilt:[18,16,20]};
-const RB = 9.85, RC = 1.45, HT = 8.25, R0 = .35;
+const RB = 9.85, RC = 1.62, HT = 7.15, R0 = .35;
 const top = r => r < RC ? 6.0 + (HT - 6.0) * Math.pow(Math.max(0,r/RC),.72) : HT * Math.pow(Math.max(0,1-(r-RC)/(RB-RC)),1.32);
 let magma = 'basaltic', gas = 'low', state = 'quiet', sec = false, ready = false, needs = true, raf = 0, tween = null;
 const show = {ground:1, cone:1, conduit:1, mush:1, lava:1, ash:1};
