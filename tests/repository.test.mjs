@@ -106,7 +106,8 @@ test('No middle-dot separators in newly introduced space and knowledge files',()
   ];
   for(const relative of paths){
     const value=read(relative);
-    assert.ok(!value.includes('•')&&!value.includes('·'),relative+' contains a middle dot');
+    const prohibitedSeparators=[String.fromCodePoint(0x2022),String.fromCodePoint(0x00B7)];
+    assert.ok(!prohibitedSeparators.some(separator=>value.includes(separator)),relative+' contains a prohibited separator');
   }
 });
 
