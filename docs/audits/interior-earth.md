@@ -168,3 +168,16 @@ Có thể tiếp nhận cấu trúc lớp, nội dung kiến thức và ý tư�
 - Không tải ảnh nền ngoài và không cần WebGL; tương tác chọn lớp/sóng dùng HTML, SVG và bàn phím.
 
 Kiểm tra tĩnh: cú pháp JavaScript đạt; ID HTML không trùng; các nút có tên và trạng thái `aria-pressed`. Chưa kiểm tra trực quan trên trình duyệt/thiết bị. Trạng thái vẫn `needs-revision` cho đến khi xác nhận hình học, nội dung và tương tác trong runtime.
+
+## Cập nhật kiểm thử runtime — 30/11/2026
+
+Kiểm thử trình duyệt Chromium đã xác nhận:
+
+- Chọn lần lượt lớp phủ, nhân ngoài và nhân trong; tên lớp và trạng thái vật chất cập nhật đúng.
+- Chuyển giữa sóng S và sóng P; nội dung giải thích được cập nhật theo lựa chọn.
+- Trang nằm trong nhóm 25 mô hình được kiểm tra ở 320, 360, 390 và 430 CSS px; kiểm tra chung về bàn phím, focus và reduced motion đều đạt.
+- Mô hình dùng HTML/SVG, không phụ thuộc WebGL hoặc ảnh nền bên ngoài.
+
+Kết quả: Registry test 7/7 và browser smoke thành công tại workflow [46296256398](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46296256398).
+
+**Trạng thái triển khai được chuyển sang `verified-in-build`.** Trạng thái khoa học `validated` và hồ sơ nghiệm thu ngày 26/11/2026 được giữ nguyên. Việc kiểm thử bằng trình duyệt Chromium không được xem là kiểm thử trên điện thoại Android vật lý.

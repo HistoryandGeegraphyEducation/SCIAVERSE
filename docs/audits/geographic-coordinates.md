@@ -135,3 +135,17 @@ Mô hình chưa đạt điều kiện nghiệm thu vì chưa kiểm tra trực q
 - `simulations/geography/coordinates/main.js`
 - `simulations/geography/coordinates/styles.css`
 
+
+## Cập nhật kiểm thử runtime — 30/11/2026
+
+Bổ sung kiểm thử trình duyệt Chromium trong GitHub Actions:
+
+- Khởi tạo WebGL bằng Three.js và OrbitControls cục bộ; xác nhận canvas được tạo.
+- Nhập vĩ độ 12,34° Bắc và kinh độ 56,78° Tây qua ô số.
+- Đưa điểm đến vĩ độ 90°; kinh độ chuyển sang trạng thái không xác định và ô nhập kinh độ bị khóa.
+- Đặt lại điểm về 0°, 0°; điều khiển kinh độ hoạt động trở lại.
+- Mô hình nằm trong nhóm 25 trang được kiểm tra ở 320, 360, 390 và 430 CSS px, cùng kiểm tra bàn phím và reduced motion.
+
+Kết quả: bộ kiểm tra Registry 7/7; browser smoke thành công ở workflow [46296256398](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46296256398).
+
+**Trạng thái triển khai vẫn là `sciaverse-pilot-in-progress`.** Các bài kiểm tra trên chưa xác nhận hướng Đông/Tây của texture bằng landmark và chưa thay thế kiểm tra cảm ứng trên điện thoại Android thật. Không thay đổi trạng thái nghiệm thu khoa học.

@@ -77,3 +77,33 @@ Thứ tự trên là đề xuất cho giai đoạn tiếp theo, không phải c�
 ## 7. Kết luận Bước 7
 
 **Bước 7 hoàn thành.** Các giới hạn đã biết được phân loại, tách biệt giữa lỗi đã xác nhận và khoảng trống kiểm chứng, có khu vực liên quan và tiêu chí hoàn thành. Không có thay đổi mã nguồn mô phỏng hoặc trạng thái nghiệm thu khoa học.
+
+## 8. Cập nhật xử lý sau Bước 7 — 30/11/2026
+
+### Hạng mục đã xử lý
+
+1. Bổ sung kiểm tra cấu trúc Registry: trường bắt buộc, trạng thái khoa học, trạng thái triển khai, loại triển khai, tính nhất quán giữa `implementationPath` và trạng thái, định dạng ngày trong `acceptanceRecord`.
+2. Bổ sung browser smoke cho pilot tọa độ địa lí: khởi tạo WebGL, nhập tọa độ, xử lý hai cực và đặt lại điểm.
+3. Bổ sung browser smoke cho pilot cấu tạo bên trong Trái Đất: chọn lớp, kiểm tra trạng thái vật chất và chuyển đổi giải thích sóng P/S.
+4. Sau khi các kiểm tra đạt, chuyển riêng `cau-tao-ben-trong-trai-dat` sang `verified-in-build`. Không thay đổi `scientificStatus`.
+5. Sai lệch truy vết workflow của Bước 6 đã được hiệu chỉnh trong báo cáo Bước 6 trước đó.
+
+### Kết quả kiểm thử
+
+- `npm test`: 7/7 đạt.
+- Browser smoke: 25 trang mô hình tại 4 kích thước; kiểm tra nội dung nâng cao, bàn phím, reduced motion; các tương tác mô hình hiện có và hai pilot mới; kiểm tra 6 trang chức năng tại 4 kích thước.
+- Workflow validation: [46296256398](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46296256398), thành công.
+- GitHub Pages: [46296255635](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46296255635), thành công.
+
+### Các giới hạn còn mở
+
+- Pilot tọa độ địa lí vẫn cần xác nhận landmark để kiểm tra hướng texture và thao tác cảm ứng trên điện thoại Android thật.
+- USGS ComCat đã có kiểm thử lỗi và fixture phục hồi trong browser smoke. Tài liệu API chính thức truy cập được; kết quả feed xem qua công cụ web có mã 200 nhưng là bản dữ liệu lưu đệm, không thay thế truy vấn trực tiếp từ trình duyệt triển khai.
+- Nguồn NASA Blue Marble và trang tệp Wikimedia Commons được xác minh ở cấp trang nguồn. Chưa có bằng chứng runtime đầy đủ cho mọi ảnh ngoài trên website; một URL ảnh NASA ở trang chủ trả về cache miss khi kiểm tra, chưa đủ căn cứ kết luận URL hỏng.
+- Đã rà soát một phần nguồn của hai pilot, chưa hoàn tất kiểm tra tất cả liên kết khoa học của 25 mô hình.
+- 19 bản ghi `not-migrated` không phải lỗi đường dẫn. Chúng chưa có phạm vi triển khai được phê duyệt; không tự tạo mô hình hoặc đường dẫn thay thế.
+- Báo cáo độc lập Bước 1–3 không có trong repository hiện tại. Không thể phục hồi nội dung lịch sử nếu không có bản gốc hoặc bằng chứng bổ sung.
+
+Sau cập nhật, Registry có 44 bản ghi: 24 `verified-in-build`, 1 `sciaverse-pilot-in-progress`, 19 `not-migrated`. Trạng thái khoa học vẫn là 12 `validated`, 13 `in-review`, 19 `not-reviewed`.
+
+Các mục còn mở được giữ lại thay vì đánh dấu hoàn thành khi chưa có bằng chứng.

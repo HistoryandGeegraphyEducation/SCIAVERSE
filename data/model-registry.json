@@ -8,7 +8,7 @@
     "implementationType": "independent-module",
     "scientificStatus": "validated",
     "implementationStatus": "sciaverse-pilot-in-progress",
-    "notes": "Đã dựng pilot độc lập. Còn kiểm tra landmark, WebGL và thao tác cảm ứng; mô hình cầu giản lược, không thay thế tọa độ trắc địa WGS 84.",
+    "notes": "Đã dựng pilot độc lập. Kiểm thử Chromium xác nhận WebGL, nhập tọa độ, xử lý hai cực và đặt lại điểm. Còn kiểm tra landmark để xác nhận hướng texture và thao tác cảm ứng trên Android thật; mô hình cầu giản lược, không thay thế tọa độ trắc địa WGS 84.",
     "implementationPath": "simulations/geography/coordinates/index.html",
     "acceptanceRecord": {
       "status": "accepted",
@@ -182,8 +182,8 @@
     "sourcePath": "js/sims/interior-earth.js",
     "implementationType": "independent-module",
     "scientificStatus": "validated",
-    "implementationStatus": "sciaverse-pilot-in-progress",
-    "notes": "Pilot mặt cắt tương tác bốn lớp, phân biệt trạng thái vật chất và truyền sóng P/S. Vỏ phóng đại; không mô phỏng đối lưu định lượng hoặc cấu trúc địa vật lí chi tiết.",
+    "implementationStatus": "verified-in-build",
+    "notes": "Mặt cắt tương tác bốn lớp, phân biệt trạng thái vật chất và truyền sóng P/S. Đã kiểm thử tương tác, responsive, bàn phím và reduced motion trong CI. Vỏ phóng đại; không mô phỏng đối lưu định lượng hoặc cấu trúc địa vật lí chi tiết.",
     "implementationPath": "simulations/earth/interior/index.html",
     "acceptanceRecord": {
       "status": "accepted",

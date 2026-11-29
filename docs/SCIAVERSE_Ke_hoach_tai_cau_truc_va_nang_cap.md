@@ -891,3 +891,16 @@ Báo cáo: [SCIAVERSE-GIAI_DOAN_0_BUOC_8.md](audits/SCIAVERSE-GIAI_DOAN_0_BUOC_8
 5. Xác định phạm vi chuyển đổi 19 bản ghi chưa triển khai.
 
 Các nội dung này là phạm vi đề xuất cho Giai đoạn 1, chưa được thực hiện trong Bước 7 và Bước 8.
+
+ 
+## Cập nhật xử lý tồn đọng Giai đoạn 0 — 30/11/2026
+
+Đã bổ sung Registry validation và kiểm thử trình duyệt cho hai pilot. Kết quả:
+
+- Registry: 44 bản ghi, 24 `verified-in-build`, 1 `sciaverse-pilot-in-progress`, 19 `not-migrated`.
+- Khoa học: 12 `validated`, 13 `in-review`, 19 `not-reviewed`; không tự thay đổi trạng thái khoa học.
+- Cấu tạo bên trong Trái Đất: đã kiểm thử tương tác lớp và sóng P/S, chuyển sang `verified-in-build`.
+- Tọa độ địa lí: WebGL và nhập tọa độ đạt trong Chromium; còn kiểm tra landmark và cảm ứng trên Android thật.
+- Validation và Pages đều thành công ở commit cập nhật xử lý tồn đọng.
+
+Các việc chưa thể đóng: kiểm thử Android vật lý, kiểm chứng tải ảnh ngoài trên môi trường triển khai, truy vấn USGS trực tiếp từ trình duyệt triển khai, rà soát toàn bộ liên kết nguồn khoa học, quyết định phạm vi chuyển đổi 19 bản ghi và bổ sung hồ sơ gốc Bước 1–3 nếu còn lưu trữ. Không dùng kiểm thử giả lập để thay thế bằng chứng thiết bị thật.
