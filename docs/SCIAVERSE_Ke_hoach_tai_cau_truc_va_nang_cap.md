@@ -835,7 +835,7 @@ cho toàn dự án.
 
 # XIV. CẬP NHẬT TIẾN ĐỘ GIAI ĐOẠN 0 — 30/11/2026
 
-## Trạng thái thực hiện
+## Trạng thái tám bước
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
@@ -843,29 +843,51 @@ cho toàn dự án.
 | 2 | Rà soát cấu trúc repository | Hoàn thành |
 | 3 | Kiểm kê mô hình | Hoàn thành |
 | 4 | Kiểm tra chất lượng mô hình | Hoàn thành kiểm định |
-| 5 | Kiểm tra các khu vực chức năng | Hoàn thành 4 đợt A–D |
+| 5 | Kiểm tra các khu vực chức năng | Hoàn thành bốn đợt A–D |
 | 6 | Kiểm tra điều hướng và phụ thuộc kỹ thuật | Đạt nghiệm thu kỹ thuật |
+| 7 | Phân loại lỗi và xác định phạm vi xử lý | Hoàn thành |
+| 8 | Tổng hợp báo cáo và kiểm tra cổng hoàn thành | Hoàn thành |
 
-## Bước 6 — Kết quả
+## Đường cơ sở Registry
 
-Đã đồng bộ bộ kiểm thử núi lửa với các điều khiển hiện hành; bổ sung kiểm tra ngăn điều hướng trên điện thoại, vòng tiêu điểm, cuộn trang và luồng chuyển giữa trang chủ, lĩnh vực, mô hình và không gian mô phỏng. Đã kiểm tra cơ chế lỗi và khôi phục dữ liệu USGS bằng GeoJSON kiểm thử. Three.js r128 và OrbitControls tiếp tục được xác nhận tải từ tệp cục bộ.
+Đối chiếu `data/model-registry.json` tại commit `708e62cd7bf968929bc2e4f88f73ee1b74be4c8e`:
 
-Kết quả CI:
-- `npm test`: 6/6 bài kiểm tra đạt.
-- Kiểm thử trình duyệt: đạt; 25 trang mô hình tại 4 kích thước, 23 kiểm tra tương tác theo mô hình và các kiểm tra responsive, bàn phím, reduced motion, cảm ứng.
-- GitHub Pages build và deployment: đạt.
+- 44 bản ghi.
+- 25 bản ghi có đường dẫn triển khai; cả 25 đường dẫn đều tồn tại.
+- 23 bản ghi `verified-in-build`, 2 bản ghi `sciaverse-pilot-in-progress`.
+- Trạng thái khoa học: 12 `validated`, 13 `in-review`, 19 `not-reviewed`.
+- 19 bản ghi chưa có đường dẫn triển khai.
 
-Mã nguồn được kiểm tra tại commit `94ef76e6c276a1e91c6f99084f249c2c294e99a3`. Báo cáo nghiệm thu chi tiết: [SCIAVERSE-GIAI_DOAN_0_BUOC_6.md](audits/SCIAVERSE-GIAI_DOAN_0_BUOC_6.md).
+Không đồng nhất trạng thái kỹ thuật với nghiệm thu khoa học. Hai pilot và 19 bản ghi chưa chuyển đổi vẫn giữ trạng thái hiện hành.
 
-## Giới hạn cần chuyển sang Bước 7
+## Bước 6 — Kết quả đã đối chiếu
 
-- Chưa xác nhận độ ổn định của USGS ComCat bằng yêu cầu trực tiếp trên các mạng và trình duyệt thực tế.
-- Chưa xác nhận khả năng tải trực tiếp của ảnh NASA và Wikimedia Commons.
-- Chưa kiểm thử trên điện thoại Android vật lý; kiểm tra cảm ứng hiện dùng mô phỏng thiết bị di động trong Chromium.
-- Chưa rà soát toàn bộ liên kết nguồn khoa học bên ngoài.
+- `npm test`: 6/6 bài kiểm tra đạt trong workflow validation.
+- Kiểm thử trình duyệt: 25 trang mô hình tại bốn kích thước; 23 kiểm tra tương tác theo mô hình; kiểm tra responsive, bàn phím, reduced motion, cảm ứng và điều hướng.
+- GitHub Actions validation: [Run 46292916831](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46292916831).
+- GitHub Pages build và deployment: [Run 46292917062](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46292917062).
+- Commit được kiểm tra: `708e62cd7bf968929bc2e4f88f73ee1b74be4c8e`.
 
-## Bước tiếp theo
+Báo cáo Bước 6 đã được hiệu chỉnh để khớp commit và workflow cuối cùng.
 
-**Bước 7 — Phân loại lỗi và xác định phạm vi xử lý.**
+## Bước 7 — Kết quả phân loại
 
-Lập danh sách từng vấn đề còn lại, xác định mức P0–P4, tác động, bằng chứng, khu vực liên quan, phương án xử lý và tiêu chí hoàn thành. Chưa triển khai sửa chữa ngoài phạm vi đã được xác định. Sau khi hoàn thành Bước 7, cập nhật báo cáo và lộ trình trước khi chuyển sang Bước 8.
+Không phát hiện lỗi P0/P1 đã được xác nhận trong phạm vi bằng chứng hiện có. Bốn hạng mục P2 cần kiểm chứng tiếp: USGS ComCat trực tiếp, ảnh NASA/Wikimedia, Android vật lý và hai pilot. Bốn hạng mục P3 gồm rà soát nguồn khoa học, 19 bản ghi chưa triển khai, truy vết hồ sơ và thiếu báo cáo riêng cho Bước 1–3.
+
+Báo cáo: [SCIAVERSE-GIAI_DOAN_0_BUOC_7.md](audits/SCIAVERSE-GIAI_DOAN_0_BUOC_7.md).
+
+## Bước 8 — Kết quả tổng kết
+
+Giai đoạn 0 hoàn thành về kiểm kê, thiết lập đường cơ sở và xác định phạm vi xử lý. Cổng chuyển sang Giai đoạn 1 đạt với các điều kiện theo dõi đã ghi nhận. Kết luận này không xác nhận toàn bộ mô hình đã triển khai hoặc nghiệm thu khoa học.
+
+Báo cáo: [SCIAVERSE-GIAI_DOAN_0_BUOC_8.md](audits/SCIAVERSE-GIAI_DOAN_0_BUOC_8.md).
+
+## Công việc chuyển tiếp
+
+1. Hoàn tất kiểm thử hai pilot và kiểm tra Android vật lý.
+2. Kiểm tra Registry Validator và tính nhất quán dữ liệu.
+3. Kiểm chứng nguồn dữ liệu, ảnh và các phụ thuộc bên ngoài.
+4. Rà soát liên kết nguồn khoa học.
+5. Xác định phạm vi chuyển đổi 19 bản ghi chưa triển khai.
+
+Các nội dung này là phạm vi đề xuất cho Giai đoạn 1, chưa được thực hiện trong Bước 7 và Bước 8.
