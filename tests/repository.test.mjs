@@ -105,3 +105,28 @@ test('No middle-dot separators in newly introduced space and knowledge files',()
     assert.ok(!value.includes('•')&&!value.includes('·'),relative+' contains a middle dot');
   }
 });
+
+
+test('Registry schema and implementation states are internally consistent',()=>{
+  const registry=json('data/model-registry.json');
+  const scientificStates=new Set(['validated','in-review','not-reviewed']);
+  const implementationStates=new Set(['verified-in-build','sciaverse-pilot-in-progress','not-migrated']);
+  const implementationTypes=new Set(['independent-module','shared-catalog','shared-process-engine']);
+  for(const model of registry){
+    for(const key of ['id','title','fieldId','sourceProject','sourcePath','implementationType','scientificStatus','implementationStatus','notes']){
+      assert.ok(typeof model[key]==='string'&&model[key].trim(),model.id+' missing '+key);
+    }
+    assert.ok(scientificStates.has(model.scientificStatus),model.id+' has unknown scientificStatus');
+    assert.ok(implementationStates.has(model.implementationStatus),model.id+' has unknown implementationStatus');
+    assert.ok(implementationTypes.has(model.implementationType),model.id+' has unknown implementationType');
+    if(model.implementationStatus==='not-migrated'){
+      assert.equal(model.implementationPath,undefined,model.id+' must not claim an implementation path before migration');
+    }else{
+      assert.ok(typeof model.implementationPath==='string'&&model.implementationPath.trim(),model.id+' needs an implementation path');
+    }
+    if(model.acceptanceRecord){
+      for(const key of ['status','date','basis'])assert.ok(model.acceptanceRecord[key],model.id+' acceptanceRecord missing '+key);
+      assert.match(model.acceptanceRecord.date,/^\\d{4}-\\d{2}-\\d{2}$/);
+    }
+  }
+});
