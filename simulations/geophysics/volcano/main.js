@@ -75,10 +75,11 @@ function mkMats() {
 
 function buildMorphology(){
  if(!model||!T)return;
- for(const key of ['morph','water','morphFlows'])if(G[key]){model.remove(G[key]);G[key].traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ for(const key of ['morph','water','waterJet','morphFlows'])if(G[key]){const old=G[key];model.remove(old);old.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});}
  G.morph=new T.Group();G.water=new T.Group();G.waterJet=new T.Group();G.morphFlows=new T.Group();
  const rock=new T.MeshStandardMaterial({color:0x76695b,roughness:.96,flatShading:true}),dark=new T.MeshStandardMaterial({color:0x403b36,roughness:1}),hot=new T.MeshStandardMaterial({color:0xd95725,emissive:0x5a1605});
  const lathe=p=>{const m=new T.Mesh(new T.LatheGeometry(p.map(v=>new T.Vector2(v[0],v[1])),112),rock);G.morph.add(m);};
+ if(morphology!=='submarine'){const base=new T.Mesh(new T.CircleGeometry(13,128),new T.MeshStandardMaterial({color:0x343b3b,roughness:1}));base.rotation.x=-Math.PI/2;base.position.y=-.22;G.morph.add(base);}
  const ring=(r,t,y)=>{const m=new T.Mesh(new T.TorusGeometry(r,t,10,128),dark);m.rotation.x=Math.PI/2;m.position.y=y;G.morph.add(m);};
  const ball=(x,y,z,sx,sy,sz,mat=rock)=>{const m=new T.Mesh(new T.SphereGeometry(1,24,16),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);G.morph.add(m);};
  G.cone.visible=morphology==='strato';G.ground.visible=morphology!=='submarine';
@@ -102,6 +103,7 @@ function buildMorphology(){
  }
  model.add(G.morph);model.add(G.water);model.add(G.waterJet);model.add(G.morphFlows);G.water.visible=morphology==='submarine';G.waterJet.visible=false;G.morph.visible=true;
  if(morphology!=='submarine'){G.mush.position.y=0;G.conduit.position.y=0;}
+ G.ground.visible=morphology==='strato';G.cone.visible=morphology==='strato';G.mush.visible=sec&&morphology==='strato';G.conduit.visible=sec&&morphology==='strato';
  updateEruptionAvailability();
  applyVis();
 }
@@ -110,7 +112,7 @@ function updateEruptionAvailability(){const select=$('eruptionSelect');Array.fro
 function setEruption(v){if(!ERUPTIONS[v]||!COMPATIBLE[morphology].includes(v))return;eruptionStyle=v;state=ERUPTIONS[v].state;$('eruptionSelect').value=v;updateText();if(ready){prestep();applyVis();}}
 
 function build() {
- if (model) { scene.remove(model); model.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+ if (model) { scene.remove(model); model.traverse(o => { if (o.geometry) o.geometry.dispose(); if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();} }); }
  model = new T.Group(); G = {};
  const rand = (() => { let s = 481516; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })();
  const noise = (a,b) => Math.sin(a*2.17 + Math.cos(b*3.11))*0.48 + Math.sin(a*5.3-b*1.7)*0.22 + Math.cos(a*8.1+b*4.2)*0.12 + Math.sin(a*13.7+b*2.8)*.075;
@@ -139,7 +141,8 @@ function build() {
  const mat=(color,rough=.94)=>new T.MeshStandardMaterial({color,roughness:rough,metalness:.02,flatShading:true});
  const rockMats=[mat(0x574b43),mat(0x766457),mat(0x8b7764),mat(0x4d4540),mat(0x9a8873)];
  const groundMats=[mat(0x4b5140),mat(0x66614e),mat(0x3d4438)];
- G.ground=new T.Group();
+ G.ground=new T.Group();G.cone=new T.Group();
+ if(morphology==='strato'){
  // Deep-water disk and irregular shoreline around the volcanic island.
  const ocean=new T.Mesh(new T.CircleGeometry(14.2,160),new T.MeshStandardMaterial({color:0x063c61,roughness:.28,metalness:.24,transparent:true,opacity:.92}));
  ocean.rotation.x=-Math.PI/2;ocean.position.y=-1.92;G.ground.add(ocean);
@@ -184,7 +187,6 @@ function build() {
   const rock=new T.Mesh(new T.DodecahedronGeometry(s,0),rockMats[Math.floor(rand()*rockMats.length)]);
   rock.position.set(x,.08+s*.25,z);rock.rotation.set(rand()*2,rand()*3,rand()*2);rock.scale.set(1+rand(),.55+rand()*.5,.8+rand()*.7);G.ground.add(rock);
  }
- G.cone=new T.Group();
  const terrain=makeSurface(9.85,220,112,(a,r)=>radial(a,r)+.12*noise(a*1.4,r*.9)+.045*Math.sin(a*22+r*1.7),mat(0x66584b));G.cone.add(terrain);
  // Exposed alternating volcanic strata follow the irregular outer slope.
  for(let band=0;band<7;band++){
@@ -262,6 +264,7 @@ function build() {
   const stem=new T.Mesh(new T.CylinderGeometry(.025,.065,h,6),trunk);stem.position.set(x,h/2,z);G.ground.add(stem);
   const crown=new T.Mesh(new T.IcosahedronGeometry(.10+rand()*.14,1),greenMats[Math.floor(rand()*greenMats.length)]);crown.position.set(x,h+.12,z);crown.scale.set(.9+rand()*.45,1.15+rand()*.6,.9+rand()*.45);G.ground.add(crown);
  }
+ }
  const glow=new T.Mesh(new T.CircleGeometry(.72,64),new T.MeshBasicMaterial({color:0xff6a16,side:T.DoubleSide}));glow.rotation.x=-Math.PI/2;glow.position.y=5.05;G.mush=new T.Group();G.mush.add(glow);
  const inner=new T.Mesh(new T.CircleGeometry(.47,64),new T.MeshBasicMaterial({color:0xffc04b,side:T.DoubleSide}));inner.rotation.x=-Math.PI/2;inner.position.y=5.07;G.mush.add(inner);
  // A visible magma reservoir and a tapered central conduit, shown in cutaway mode.
@@ -286,7 +289,7 @@ function build() {
  buildMorphology();
 }
 function buildLava() {
- if(lava){scene.remove(lava);lava.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ if(lava){scene.remove(lava);lava.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});}
  const group=new T.Group(),m=MAGMA[magma],hotMat=new T.MeshStandardMaterial({color:0xff6a16,emissive:0xff3b00,emissiveIntensity:1.8,roughness:.42}),crustMat=new T.MeshStandardMaterial({color:0x342b27,roughness:.96});
  // Crater lake: nested glowing discs with a dark, irregular crust rim.
  const lake=new T.Mesh(new T.CircleGeometry(.78,72),hotMat);lake.rotation.x=-Math.PI/2;lake.position.y=5.16;group.add(lake);
@@ -333,7 +336,7 @@ function radialHeightForLava(a,r){
  const t=Math.max(0,Math.min(1,(r-1.62)/(9.85-1.62)));
  return Math.max(0,rim*Math.pow(1-t,1.18)*(1+.075*Math.sin(a*9+1.4)*Math.sin(Math.PI*t))+.34*n*Math.sin(Math.PI*t));
 }
-function setLava() { if (lava) lava.visible = !!show.lava && (state === 'effusive' || eruptionStyle==='pelean') && lp > 0; }
+function setLava() { if (lava) lava.visible = morphology==='strato' && (state === 'effusive' || eruptionStyle==='pelean') && lp > 0; }
 function mkPts(n, color, size, op) {
  const g = new T.BufferGeometry(), p = new Float32Array(n * 3);
  for (let i = 0; i < n; i++) p[i * 3 + 1] = -999;
@@ -350,7 +353,7 @@ function resetPts() {
 }
 function step(dt) {
  const k = GK[gas], ex = state === 'explosive';
- if(autoMode){autoClock+=dt;if(autoClock>=8){autoClock=0;autoIndex=(autoIndex+1)%AUTO_SEQUENCE.length;const pair=AUTO_SEQUENCE[autoIndex];morphology=pair[0];setGroup('morphologyChoice','morphology',morphology);buildMorphology();setEruption(pair[1]);}}
+ if(autoMode){autoClock+=dt;if(autoClock>=8){autoClock=0;autoIndex=(autoIndex+1)%AUTO_SEQUENCE.length;const pair=AUTO_SEQUENCE[autoIndex];setMorphology(pair[0]);setEruption(pair[1]);}}
  if (state !== 'quiet') for (let i = 0; i < dots.n; i++) {
   let y = dots.p[i * 3 + 1];
   y += (ex ? 2 + (y + 4.6) * .45 : 1.2) * dt;
@@ -388,7 +391,7 @@ function step(dt) {
 }
 function applyVis() {
  if (!ready) return;
- Object.keys(G).forEach(k=>{if(['mush','conduit'].includes(k))G[k].visible=!!show[k];});G.ground.visible=!!show.ground&&morphology!=='submarine';G.cone.visible=!!show.cone&&morphology==='strato';if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';if(G.morphFlows)G.morphFlows.visible=!!show.lava&&((state==='effusive'&&['shield','fissure'].includes(morphology))||(eruptionStyle==='pelean'&&morphology==='dome'));
+ G.ground.visible=morphology==='strato';G.cone.visible=morphology==='strato';G.mush.visible=sec&&morphology==='strato';G.conduit.visible=sec&&morphology==='strato';if(G.morph)G.morph.visible=true;if(G.water)G.water.visible=morphology==='submarine';if(G.morphFlows)G.morphFlows.visible=(morphology==='shield'&&eruptionStyle==='hawaiian')||(morphology==='fissure'&&eruptionStyle==='icelandic')||(morphology==='dome'&&eruptionStyle==='pelean');
  if(G.waterJet)G.waterJet.visible=morphology==='submarine'&&['surtseyan','phreatomagmatic'].includes(eruptionStyle);
  if(G.plume){const height=eruptionStyle==='plinian'?1.85:eruptionStyle==='vulcanian'?1.05:eruptionStyle==='pelean'?1.2:.78;G.plume.scale.set(1,height,1);}
  const act = state !== 'quiet', ex = state === 'explosive';
@@ -396,7 +399,7 @@ function applyVis() {
  mats.mush.color.set(act ? 0xc9502a : 0xb0482c); mats.mush.emissive.set(act ? 0x3a1200 : 0x000000);
  dots.o.visible = !!show.conduit && act && !['phreatic','phreatomagmatic','pillow'].includes(eruptionStyle);
  ash.o.visible=!!show.ash&&ex&&eruptionStyle!=='pillow'&&(morphology!=='submarine'||eruptionStyle==='surtseyan'||eruptionStyle==='phreatomagmatic');bombs.o.visible=!!show.ash&&ex&&!['phreatic','pillow','surtseyan','phreatomagmatic'].includes(eruptionStyle)&&morphology!=='submarine';
- if(G.plume)G.plume.visible=!!show.ash&&ex&&morphology!=='submarine'&&!['strombolian','hawaiian','icelandic','pillow'].includes(eruptionStyle);
+ if(G.plume)G.plume.visible=ex&&morphology!=='submarine'&&['plinian','vulcanian','phreatic','phreatomagmatic','surtseyan'].includes(eruptionStyle);
  if(lava){setLava();if(eruptionStyle==='phreatic'||eruptionStyle==='pillow')lava.visible=false;}
  needs = true;
 }
@@ -531,7 +534,6 @@ $('autoAnim').addEventListener('click',()=>{autoMode=!autoMode;autoClock=0;$('au
 $('resetAnim').addEventListener('click', () => { autoMode=false;$('autoAnim').setAttribute('aria-pressed','false');$('autoAnim').textContent='Tự động';prestep(); animationPlaying = true; $('playAnim').textContent = 'Tạm dừng'; $('playAnim').setAttribute('aria-pressed', 'true'); needs = true; });
 $('speedSelect').addEventListener('change',e=>{animationSpeed=Number(e.target.value);});
 $('secBtn').addEventListener('click', () => { sec = !sec; $('secBtn').setAttribute('aria-pressed', String(sec)); if (ready) build(); });
-$('showToggles').addEventListener('change', e => { const k = e.target.dataset.show; if (k) { show[k] = e.target.checked ? 1 : 0; applyVis(); } });
 document.querySelectorAll('.volcano-group').forEach(d=>d.open=false);
 updateText();
 diagnosticTimer = setTimeout(() => {
