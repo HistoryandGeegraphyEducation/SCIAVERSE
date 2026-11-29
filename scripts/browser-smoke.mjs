@@ -313,6 +313,7 @@ try{
 
   await aModelPage.goto(base+'/simulations/geophysics/volcano/index.html',{waitUntil:'domcontentloaded'});
   await aModelPage.waitForFunction(()=>document.querySelector('#stage canvas')?.width>0,{timeout:30000});
+  await aModelPage.locator('.volcano-group').nth(0).locator('summary').click();
   await aModelPage.locator('#magmaSelect').selectOption('andesitic');
   await aModelPage.locator('#gasSelect').selectOption('high');
   assert.equal(await aModelPage.locator('#eruptionTendency').textContent(),'Xu hướng phun nổ tăng');
@@ -325,6 +326,7 @@ try{
   await aModelPage.locator('#morphologySelect').selectOption('shield');
   assert.equal(await aModelPage.locator('#morphologySelect').inputValue(),'shield');
   await aModelPage.locator('#eruptionSelect').selectOption('hawaiian');
+  await aModelPage.locator('.volcano-group').nth(1).locator('summary').click();
   await aModelPage.locator('#secBtn').click();
   assert.equal(await aModelPage.locator('#secBtn').getAttribute('aria-pressed'),'true');
   await aModelPage.locator('#secBtn').click();
