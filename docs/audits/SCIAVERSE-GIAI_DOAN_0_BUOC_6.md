@@ -53,8 +53,8 @@ Nguồn Three.js r128 và OrbitControls được tải từ các tệp cục b�
 | Kiểm tra thao tác cảm ứng và điều khiển mô hình | Đạt |
 | GitHub Pages build và deployment | Đạt |
 
-**GitHub Actions validation:** [Run 46292916831](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46292664503)  
-**GitHub Pages deployment:** [Run 46292917062](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46292664305)
+**GitHub Actions validation:** [Run 46292916831](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46292916831)  
+**GitHub Pages deployment:** [Run 46292917062](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46292917062)
 
 ## 4. Phụ thuộc và giới hạn còn lại
 
