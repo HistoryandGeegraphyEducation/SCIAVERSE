@@ -5,9 +5,9 @@
 <meta name="description" content="Mô hình 3D tương tác về các dạng núi lửa, kiểu phun trào và núi lửa dưới biển.">
 <meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b">
 <title>SCIAVERSE — Núi lửa</title>
-<link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css?v=20261129-volcano11">
+<link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css?v=20261130-volcano12">
 <script src="../../../three-loader.js" defer></script>
-<script src="main.js?v=20261129-volcano11" defer></script>
+<script src="main.js?v=20261130-volcano12" defer></script>
 </head>
 <body class="standalone-page">
 <a class="skip-link" href="#modelMain">Bỏ qua điều hướng</a>
@@ -21,81 +21,30 @@
 </div>
 </div>
 <aside class="model-panel">
-<details class="volcano-group" open><summary>Hoạt động</summary>
-<div class="model-choice" id="morphologyChoice" role="group" aria-label="Dạng núi lửa"><button type="button" data-morphology="strato" class="is-selected" aria-pressed="true">Nón tầng</button><button type="button" data-morphology="shield" aria-pressed="false">Khiên</button><button type="button" data-morphology="cinder" aria-pressed="false">Nón xỉ</button><button type="button" data-morphology="dome" aria-pressed="false">Mái vòm dung nham</button><button type="button" data-morphology="fissure" aria-pressed="false">Khe nứt</button><button type="button" data-morphology="caldera" aria-pressed="false">Caldera</button><button type="button" data-morphology="maar" aria-pressed="false">Maar</button><button type="button" data-morphology="submarine" aria-pressed="false">Dưới biển</button></div>
-<div class="model-label">Kiểu phun trào</div><div class="model-choice" id="eruptionChoice" role="group" aria-label="Kiểu phun trào"><button type="button" data-eruption="hawaiian" class="is-selected" aria-pressed="true">Hawaii</button><button type="button" data-eruption="strombolian" aria-pressed="false">Stromboli</button><button type="button" data-eruption="vulcanian" aria-pressed="false">Vulcan</button><button type="button" data-eruption="plinian" aria-pressed="false">Plinian</button><button type="button" data-eruption="pelean" aria-pressed="false">Peléan</button><button type="button" data-eruption="icelandic" aria-pressed="false">Iceland</button><button type="button" data-eruption="surtseyan" aria-pressed="false">Surtseyan</button><button type="button" data-eruption="phreatic" aria-pressed="false">Phreatic</button><button type="button" data-eruption="phreatomagmatic" aria-pressed="false">Phreatomagmatic</button><button type="button" data-eruption="pillow" aria-pressed="false">Dung nham gối</button></div>
-<div class="model-choice" id="stateChoice" role="group" aria-label="Trạng thái hoạt động">
-<button type="button" data-state="quiet" class="is-selected" aria-pressed="true">Yên tĩnh</button>
-<button type="button" data-state="effusive" aria-pressed="false">Phun tràn</button>
-<button type="button" data-state="explosive" aria-pressed="false">Phun nổ</button>
-</div>
+<section class="volcano-controls" aria-label="Điều khiển mô hình">
+<label class="control-field">Dạng núi lửa<select id="morphologySelect">
+<option value="strato">Nón tầng</option><option value="shield">Khiên</option><option value="cinder">Nón xỉ</option><option value="dome">Mái vòm dung nham</option><option value="fissure">Khe nứt</option><option value="caldera">Caldera</option><option value="maar">Maar</option><option value="submarine">Dưới biển</option>
+</select></label>
+<label class="control-field">Kiểu phun trào<select id="eruptionSelect">
+<option value="hawaiian">Hawaii</option><option value="strombolian">Strombolian</option><option value="vulcanian">Vulcanian</option><option value="plinian">Plinian</option><option value="pelean">Peléan</option><option value="icelandic">Icelandic</option><option value="surtseyan">Surtseyan</option><option value="phreatic">Phreatic</option><option value="phreatomagmatic">Phreatomagmatic</option><option value="pillow">Dung nham gối</option>
+</select></label>
 <div class="volcano-playback">
 <button type="button" id="playAnim" aria-pressed="true">Tạm dừng</button>
-<button type="button" id="resetAnim">Phát lại</button><button type="button" id="autoAnim" aria-pressed="false">Tự động</button>
-<div class="model-choice" id="speedChoice" role="group" aria-label="Tốc độ hoạt ảnh">
-<button type="button" data-speed="0.5">0,5×</button>
-<button type="button" data-speed="1" class="is-selected" aria-pressed="true">1×</button>
-<button type="button" data-speed="2">2×</button>
-</div>
+<button type="button" id="autoAnim" aria-pressed="false">Tự động</button>
+<button type="button" id="resetAnim">Đặt lại</button>
+<label class="control-field control-speed">Tốc độ<select id="speedSelect"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
 </div>
 <p class="interior-visual-note" id="stateNote" aria-live="polite"></p>
-</details>
-<details class="volcano-group" open><summary>Magma và khí</summary>
-<p class="model-label">Nhóm thành phần</p>
-<div class="model-choice" id="magmaChoice" role="group" aria-label="Chọn nhóm magma">
-<button type="button" data-magma="basaltic" class="is-selected" aria-pressed="true">Bazơ (basalt)</button>
-<button type="button" data-magma="andesitic" aria-pressed="false">Trung tính (andesite)</button>
-<button type="button" data-magma="rhyolitic" aria-pressed="false">Axit (rhyolite)</button>
-</div>
-<p class="model-label">Khí hòa tan trong magma</p>
-<div class="model-choice" id="gasChoice" role="group" aria-label="Chọn mức khí hòa tan">
-<button type="button" data-gas="low" class="is-selected" aria-pressed="true">Thấp</button>
-<button type="button" data-gas="medium" aria-pressed="false">Trung bình</button>
-<button type="button" data-gas="high" aria-pressed="false">Cao</button>
-</div>
-<div class="model-results">
-<div class="model-result"><small>Hàm lượng SiO₂ điển hình</small><strong id="silicaValue">45–53%</strong></div>
-<div class="model-result"><small>Độ nhớt tương đối</small><strong id="viscosityValue">Thấp</strong></div>
-</div>
-<section class="model-explanation" aria-live="polite" aria-atomic="true">
-<strong id="eruptionTendency"></strong>
-<p id="eruptionExplanation"></p>
 </section>
+<details class="volcano-group"><summary>Thông số magma</summary>
+<label class="control-field">Thành phần magma<select id="magmaSelect"><option value="basaltic">Bazơ (basalt)</option><option value="andesitic">Trung tính (andesite)</option><option value="rhyolitic">Axit (rhyolite)</option></select></label>
+<label class="control-field">Khí hòa tan<select id="gasSelect"><option value="low">Thấp</option><option value="medium">Trung bình</option><option value="high">Cao</option></select></label>
+<div class="model-results"><div class="model-result"><small>SiO₂ điển hình</small><strong id="silicaValue">45–53%</strong></div><div class="model-result"><small>Độ nhớt tương đối</small><strong id="viscosityValue">Thấp</strong></div></div>
+<section class="model-explanation"><strong id="eruptionTendency"></strong><p id="eruptionExplanation"></p></section>
 </details>
-<details class="volcano-group"><summary>Quan sát</summary>
-<div class="volcano-actions">
-<button type="button" id="secBtn" aria-pressed="false">Mặt cắt</button>
-</div>
-<div class="volcano-actions" id="viewChoice" role="group" aria-label="Góc nhìn mô hình">
-<button type="button" data-view="front">Trước</button>
-<button type="button" data-view="back">Sau</button>
-<button type="button" data-view="left">Trái</button>
-<button type="button" data-view="right">Phải</button>
-<button type="button" data-view="top">Trên</button>
-<button type="button" data-view="bottom">Dưới</button>
-</div>
-</details>
-<details class="volcano-group"><summary>Thành phần</summary>
-<div class="volcano-toggles" id="showToggles">
-<label><input type="checkbox" data-show="ground" checked>Đá nền</label>
-<label><input type="checkbox" data-show="cone" checked>Nón và các lớp</label>
-<label><input type="checkbox" data-show="conduit" checked>Ống dẫn magma</label>
-<label><input type="checkbox" data-show="mush" checked>Vùng magma</label>
-<label><input type="checkbox" data-show="lava" checked>Dung nham</label>
-<label><input type="checkbox" data-show="ash" checked>Tro, khí, mảnh phun</label>
-</div>
-</details>
-<details class="volcano-group"><summary>Chú giải</summary>
-<ul class="volcano-legend">
-<li><i style="background:#7a6a58"></i>Đá nền</li>
-<li><i style="background:#b9b2a6"></i>Lớp tro và vật liệu vụn</li>
-<li><i style="background:#5b4b44"></i>Lớp dung nham đã đông đặc</li>
-<li><i style="background:#ff7a1a"></i>Magma trong ống dẫn</li>
-<li><i style="background:#b0482c"></i>Vùng magma lẫn tinh thể</li>
-<li><i style="background:#ffa63a"></i>Dung nham trên bề mặt</li>
-<li><i style="background:#9a9a96"></i>Tro và khí</li>
-</ul>
-
+<details class="volcano-group"><summary>Góc nhìn</summary>
+<div class="volcano-actions"><button type="button" id="secBtn" aria-pressed="false">Mặt cắt</button></div>
+<label class="control-field">Hướng quan sát<select id="viewSelect"><option value="front">Trước</option><option value="back">Sau</option><option value="left">Trái</option><option value="right">Phải</option><option value="top">Trên</option><option value="bottom">Dưới</option></select></label>
 </details>
 </aside>
 </section>
