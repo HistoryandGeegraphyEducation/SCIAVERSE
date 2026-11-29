@@ -19,6 +19,7 @@ const top = r => r < .6 ? 3.9 : r < RC ? 3.9 + (r - .6) / (RC - .6) * (HT - 3.9)
 let magma = 'basaltic', gas = 'low', state = 'quiet', sec = true, ready = false, needs = true, raf = 0, tween = null;
 const show = {ground:1, cone:1, conduit:1, mush:1, lava:1, ash:1};
 let T, renderer, scene, camera, controls, stage, model, G = {}, lava, mats, dots, ash, bombs, lp = 0, last = 0;
+let initPhase = 'chờ thư viện';
 
 function setGroup(id, attr, value) {
  document.querySelectorAll('#' + id + ' button').forEach(b => {
@@ -39,7 +40,13 @@ function updateText() {
  $('eruptionExplanation').textContent = e;
  $('stateNote').textContent = NOTE[state];
 }
-function fail() { const m = $('stageMsg'); if (m) m.hidden = false; }
+function fail(phase, error) {
+ const m = $('stageMsg');
+ if (!m) return;
+ const detail = error && error.message ? ': ' + error.message : '';
+ m.textContent = 'Lỗi mô hình 3D tại bước ' + phase + detail;
+ m.hidden = false;
+}
 
 function solid(pts, mat, order) {
  const v = pts.map(p => new T.Vector2(p[0], p[1])); v.push(v[0].clone());
@@ -188,7 +195,7 @@ function loop(ts) {
   controls.update();
   if (!RM) { step(dt); needs = true; }
   if (needs) { renderer.render(scene, camera); needs = false; }
- } catch (e) { cancelAnimationFrame(raf); console.error(e); fail(); }
+ } catch (e) { cancelAnimationFrame(raf); console.error('[Volcano] Lỗi khi kết xuất khung hình:', e); fail('kết xuất khung hình', e); }
 }
 function dispose() {
  cancelAnimationFrame(raf);
@@ -199,31 +206,62 @@ function dispose() {
  if (renderer) renderer.dispose();
 }
 function init() {
- T = window.THREE; stage = $('stage');
- if (!T || !T.OrbitControls) { fail(); return; }
- try { renderer = new T.WebGLRenderer({antialias:true, alpha:true}); } catch (e) { fail(); return; }
- renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
- stage.appendChild(renderer.domElement);
- scene = new T.Scene();
- camera = new T.PerspectiveCamera(40, 1, .1, 200);
- camera.position.set(VIEWS.tilt[0], VIEWS.tilt[1], VIEWS.tilt[2]);
- controls = new T.OrbitControls(camera, renderer.domElement);
- controls.target.set(0, 3, 0); controls.enableDamping = !RM; controls.screenSpacePanning = true;
- controls.minDistance = 8; controls.maxDistance = 70; controls.maxPolarAngle = Math.PI * .62;
- controls.addEventListener('change', () => { needs = true; });
- scene.add(new T.HemisphereLight(0xffffff, 0x445566, .85));
- const dl = new T.DirectionalLight(0xffffff, .8); dl.position.set(10, 18, 8); scene.add(dl);
- const low = (navigator.hardwareConcurrency || 4) <= 4;
- mkMats();
- dots = mkPts(50, 0xffd27a, .22, 1);
- ash = mkPts(low ? 220 : 450, 0x9a9a96, .5, .6);
- bombs = mkPts(low ? 20 : 36, 0xff6a2a, .32, 1);
- ready = true;
- build(); buildLava(); prestep(); applyVis(); resize();
- if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
- renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); fail(); });
- window.addEventListener('pagehide', dispose);
- raf = requestAnimationFrame(loop);
+ stage = $('stage');
+ try {
+  initPhase = 'kiểm tra thư viện';
+  T = window.THREE;
+  if (!T || !T.OrbitControls) throw new Error('Thiếu Three.js hoặc OrbitControls.');
+
+  initPhase = 'tạo bộ kết xuất WebGL';
+  renderer = new T.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  stage.appendChild(renderer.domElement);
+
+  initPhase = 'khởi tạo cảnh và camera';
+  scene = new T.Scene();
+  camera = new T.PerspectiveCamera(40, 1, .1, 200);
+  camera.position.set(VIEWS.tilt[0], VIEWS.tilt[1], VIEWS.tilt[2]);
+
+  initPhase = 'khởi tạo điều khiển camera';
+  controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 3, 0); controls.enableDamping = !RM; controls.screenSpacePanning = true;
+  controls.minDistance = 8; controls.maxDistance = 70; controls.maxPolarAngle = Math.PI * .62;
+  controls.addEventListener('change', () => { needs = true; });
+
+  initPhase = 'tạo ánh sáng và vật liệu';
+  scene.add(new T.HemisphereLight(0xffffff, 0x445566, .85));
+  const dl = new T.DirectionalLight(0xffffff, .8); dl.position.set(10, 18, 8); scene.add(dl);
+  const low = (navigator.hardwareConcurrency || 4) <= 4;
+  mkMats();
+  dots = mkPts(50, 0xffd27a, .22, 1);
+  ash = mkPts(low ? 220 : 450, 0x9a9a96, .5, .6);
+  bombs = mkPts(low ? 20 : 36, 0xff6a2a, .32, 1);
+
+  initPhase = 'dựng hình học núi lửa';
+  ready = true;
+  build();
+  buildLava();
+  prestep();
+  applyVis();
+
+  initPhase = 'thiết lập kích thước khung hình';
+  resize();
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(stage);
+  else window.addEventListener('resize', resize);
+
+  renderer.domElement.addEventListener('webglcontextlost', e => {
+   e.preventDefault();
+   cancelAnimationFrame(raf);
+   fail('mất kết nối WebGL', new Error('Ngữ cảnh đồ họa đã bị trình duyệt thu hồi.'));
+  });
+  window.addEventListener('pagehide', dispose);
+
+  initPhase = 'bắt đầu kết xuất';
+  raf = requestAnimationFrame(loop);
+ } catch (e) {
+  console.error('[Volcano] Lỗi tại bước ' + initPhase + ':', e);
+  fail(initPhase, e);
+ }
 }
 function onChoice(id, attr, fn) {
  $(id).addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (b) fn(b.dataset[attr]); });
@@ -236,5 +274,5 @@ $('secBtn').addEventListener('click', () => { sec = !sec; $('secBtn').setAttribu
 $('showToggles').addEventListener('change', e => { const k = e.target.dataset.show; if (k) { show[k] = e.target.checked ? 1 : 0; applyVis(); } });
 if (matchMedia('(max-width:760px)').matches) document.querySelectorAll('.volcano-group').forEach((d, i) => { if (i > 0) d.open = false; });
 updateText();
-Promise.all([window.SCIAVERSE_THREE_READY, window.SCIAVERSE_ORBIT_CONTROLS_READY]).then(init).catch(e => { console.error(e); fail(); });
+Promise.all([window.SCIAVERSE_THREE_READY, window.SCIAVERSE_ORBIT_CONTROLS_READY]).then(init).catch(e => { console.error('[Volcano] Không tải được thư viện 3D:', e); fail('tải thư viện Three.js hoặc OrbitControls', e); });
 })();
