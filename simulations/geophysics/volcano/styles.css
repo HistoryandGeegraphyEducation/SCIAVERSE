@@ -92,3 +92,5 @@ body.standalone-page:has(.volcano-stage) .model-panel{display:grid;gap:10px;padd
  .volcano-playback{grid-template-columns:repeat(3,minmax(0,1fr))}
  .volcano-playback .control-speed{grid-column:1/-1}
 }
+
+.volcano-stage{isolation:isolate;contain:layout paint}
