@@ -7,6 +7,10 @@ const root=process.cwd();
 const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');
 const json=relative=>JSON.parse(read(relative));
 const exists=relative=>fs.existsSync(path.join(root,relative));
+const filesUnder=directory=>fs.readdirSync(path.join(root,directory),{withFileTypes:true}).flatMap(entry=>{
+  const relative=path.posix.join(directory,entry.name);
+  return entry.isDirectory()?filesUnder(relative):[relative];
+});
 
 test('Registry IDs and implementation paths are unique and present',()=>{
   const registry=json('data/model-registry.json');
@@ -129,4 +133,34 @@ test('Registry schema and implementation states are internally consistent',()=>{
       assert.match(model.acceptanceRecord.date,/^\d{4}-\d{2}-\d{2}$/);
     }
   }
+});
+
+
+test('Registry acceptance records and simulation page inventory are consistent',()=>{
+  const registry=json('data/model-registry.json');
+  const implemented=registry.filter(model=>model.implementationPath);
+  const registeredPaths=new Set(implemented.map(model=>model.implementationPath));
+  for(const model of registry){
+    if(model.implementationPath){
+      assert.ok(!path.isAbsolute(model.implementationPath),model.id+' implementation path must be relative');
+      assert.ok(!model.implementationPath.split('/').includes('..'),model.id+' implementation path must stay inside the repository');
+      assert.equal(path.extname(model.implementationPath),'.html',model.id+' implementation path must point to an HTML entry page');
+    }
+    if(model.scientificStatus==='validated'){
+      assert.ok(model.acceptanceRecord,model.id+' validated model needs an acceptance record');
+    }
+    if(model.acceptanceRecord){
+      assert.equal(model.scientificStatus,'validated',model.id+' has an acceptance record but is not scientifically validated');
+      assert.equal(model.acceptanceRecord.status,'accepted',model.id+' acceptance record must be accepted');
+      const date=model.acceptanceRecord.date;
+      assert.match(date,/^\\d{4}-\\d{2}-\\d{2}$/,model.id+' acceptance date must use YYYY-MM-DD');
+      assert.equal(new Date(date+'T00:00:00Z').toISOString().slice(0,10),date,model.id+' acceptance date must be a real calendar date');
+      assert.ok(typeof model.acceptanceRecord.basis==='string'&&model.acceptanceRecord.basis.trim(),model.id+' acceptance record needs a basis');
+    }
+  }
+  const simulationPages=filesUnder('simulations').filter(relative=>path.basename(relative)==='index.html');
+  for(const relative of simulationPages){
+    assert.ok(registeredPaths.has(relative),'unregistered simulation page: '+relative);
+  }
+  assert.equal(simulationPages.length,implemented.length,'Registry and simulation page inventory must have the same number of entries');
 });
