@@ -17,8 +17,8 @@
   const resetCameraButton = document.getElementById('resetCamera');
 
   const TEXTURE_URLS = [
-    'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x5400x2700.jpg',
-    'https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/bluemarble-2048.png'
+    'https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/bluemarble-2048.png',
+    'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x5400x2700.jpg'
   ];
   const RADIUS = 1.8;
   const SELECTED_RADIUS = 1.825;
