@@ -134,7 +134,9 @@ function build() {
  const pipeCore=new T.Mesh(new T.CylinderGeometry(.16,.29,6.15,24,1,true),new T.MeshBasicMaterial({color:0xffc14b,side:T.DoubleSide}));pipeCore.position.y=-.15;G.conduit.add(pipeCore);
  // Cutaway hides the far half of the edifice while retaining a solid exterior in full view.
  if(sec){G.cone.rotation.y=Math.PI/2;G.ground.rotation.y=Math.PI/2;G.mush.rotation.y=Math.PI/2;G.conduit.rotation.y=Math.PI/2;}
- Object.keys(G).forEach(k=>model.add(G[k]));scene.add(model);
+ Object.keys(G).forEach(k=>model.add(G[k]));
+ model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ scene.add(model);
 }
 function buildLava() {
  if(lava){scene.remove(lava);lava.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
@@ -291,11 +293,18 @@ function init() {
 
   initPhase = 'tạo bộ kết xuất WebGL';
   renderer = new T.WebGLRenderer({antialias:true, alpha:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  if (T.SRGBColorSpace) renderer.outputColorSpace = T.SRGBColorSpace;
+  if (T.ACESFilmicToneMapping) renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   stage.appendChild(renderer.domElement);
 
   initPhase = 'khởi tạo cảnh và camera';
   scene = new T.Scene();
+  scene.background = new T.Color(0x182328);
+  scene.fog = new T.Fog(0x182328, 26, 58);
   camera = new T.PerspectiveCamera(40, 1, .1, 200);
   camera.position.set(VIEWS.tilt[0], VIEWS.tilt[1], VIEWS.tilt[2]);
 
@@ -307,7 +316,7 @@ function init() {
 
   initPhase = 'tạo ánh sáng và vật liệu';
   scene.add(new T.HemisphereLight(0xffffff, 0x445566, .85));
-  const dl = new T.DirectionalLight(0xffffff, .8); dl.position.set(10, 18, 8); scene.add(dl);
+  const dl = new T.DirectionalLight(0xffe2c1, 2.1); dl.position.set(-9, 16, 11); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024); dl.shadow.camera.left = -16; dl.shadow.camera.right = 16; dl.shadow.camera.top = 16; dl.shadow.camera.bottom = -16; scene.add(dl);
   const low = (navigator.hardwareConcurrency || 4) <= 4;
   mkMats();
   dots = mkPts(50, 0xffd27a, .22, 1);
