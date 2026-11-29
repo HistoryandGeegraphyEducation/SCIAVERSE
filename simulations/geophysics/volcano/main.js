@@ -195,8 +195,24 @@ function buildLava() {
    core.push(new T.Vector3(Math.cos(aa)*r,y+.105,Math.sin(aa)*r));
   }
   const curve=new T.CatmullRomCurve3(pts),c2=new T.CatmullRomCurve3(core);
-  group.add(new T.Mesh(new T.TubeGeometry(curve,100,.095+(k%2)*.035,7,false),streamMat));
-  group.add(new T.Mesh(new T.TubeGeometry(c2,100,.025,5,false),coreMat));
+  // A lava flow is a broad, uneven sheet conforming to the volcano flank, not a thin pipe.
+  const ribbonPos=[],ribbonIdx=[],corePos=[],coreIdx=[];
+  const samples=100;
+  for(let j=0;j<=samples;j++){
+   const t=j/samples,p=curve.getPoint(t),tangent=curve.getTangent(t);
+   const side=new T.Vector3(-tangent.z,0,tangent.x).normalize();
+   const width=(.17+(k%3)*.055)*(0.52+Math.sin(Math.PI*t)*.72)*(0.82+.18*Math.sin(t*31+k));
+   const left=p.clone().addScaledVector(side,width),right=p.clone().addScaledVector(side,-width);
+   left.y+=.025;right.y+=.025;
+   ribbonPos.push(left.x,left.y,left.z,right.x,right.y,right.z);
+   if(j<samples){const a=j*2,b=a+1;ribbonIdx.push(a,b,a+2,b,b+2,a+2);}
+   const cp=c2.getPoint(t),cw=width*.26,cl=cp.clone().addScaledVector(side,cw),cr=cp.clone().addScaledVector(side,-cw);
+   cl.y+=.045;cr.y+=.045;corePos.push(cl.x,cl.y,cl.z,cr.x,cr.y,cr.z);
+   if(j<samples){const a=j*2,b=a+1;coreIdx.push(a,b,a+2,b,b+2,a+2);}
+  }
+  const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(ribbonPos,3));rg.setIndex(ribbonIdx);rg.computeVertexNormals();
+  const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(corePos,3));cg.setIndex(coreIdx);cg.computeVertexNormals();
+  group.add(new T.Mesh(rg,streamMat));group.add(new T.Mesh(cg,coreMat));
  }
  lava=group;lava.userData.N=100;scene.add(lava);lp=RM?1:0;setLava();
 }
