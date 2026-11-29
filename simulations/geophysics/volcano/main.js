@@ -164,7 +164,7 @@ function applyVis() {
  mats.mush.color.set(act ? 0xc9502a : 0xb0482c); mats.mush.emissive.set(act ? 0x3a1200 : 0x000000);
  dots.o.visible = !!show.conduit && act;
  ash.o.visible = bombs.o.visible = !!show.ash && ex;
- lava.visible = !!show.lava && state === 'effusive';
+ if (lava) lava.visible = !!show.lava && state === 'effusive';
  needs = true;
 }
 function prestep() {
