@@ -149,3 +149,18 @@ Bổ sung kiểm thử trình duyệt Chromium trong GitHub Actions:
 Kết quả: bộ kiểm tra Registry 7/7; browser smoke thành công ở workflow [46296256398](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46296256398).
 
 **Trạng thái triển khai vẫn là `sciaverse-pilot-in-progress`.** Các bài kiểm tra trên chưa xác nhận hướng Đông/Tây của texture bằng landmark và chưa thay thế kiểm tra cảm ứng trên điện thoại Android thật. Không thay đổi trạng thái nghiệm thu khoa học.
+
+
+## Cập nhật phạm vi kiểm thử — 30/11/2026
+
+Chủ dự án quyết định bỏ qua kiểm chứng trên thiết bị Android vật lý. Hạng mục này không còn là điều kiện chặn để chuyển sang các đợt mở rộng; không ghi nhận là đã thực hiện hoặc đã đạt.
+
+Đã bổ sung browser smoke để chờ trạng thái tải texture NASA và xác nhận các điều khiển tọa độ vẫn dùng được khi texture ngoài không tải. Nguồn Blue Marble từ NASA SVS được đưa lên vị trí ưu tiên; nguồn NASA thứ hai vẫn là dự phòng. Browser smoke cũng kiểm tra ảnh trang chủ và các feed USGS ngày, tuần, tháng. Các kết quả workflow của bộ kiểm thử mới chưa được xác nhận tại thời điểm cập nhật này.
+
+Vì vậy:
+- Kiểm thử Chromium hiện có xác nhận WebGL, nhập tọa độ, xử lý cực và đặt lại điểm.
+- Kiểm tra tải texture thật và fallback đang chờ kết quả workflow mới.
+- Không yêu cầu kiểm thử Android vật lý.
+- Trạng thái kỹ thuật tiếp tục là `sciaverse-pilot-in-progress` cho đến khi browser smoke mới có kết quả xác nhận.
+- Trạng thái khoa học `validated` không thay đổi; việc chuyển trạng thái kỹ thuật không thay thế nghiệm thu khoa học.
+
