@@ -312,17 +312,23 @@ try{
   assert.equal(await aModelPage.locator('#faultLength').inputValue(),'40');
 
   await aModelPage.goto(base+'/simulations/geophysics/volcano/index.html',{waitUntil:'domcontentloaded'});
-  await aModelPage.locator('#magmaChoice [data-magma="andesitic"]').click();
-  await aModelPage.locator('#gasChoice [data-gas="high"]').click();
+  await aModelPage.waitForFunction(()=>document.querySelector('#stage canvas')?.width>0,{timeout:30000});
+  await aModelPage.locator('#magmaSelect').selectOption('andesitic');
+  await aModelPage.locator('#gasSelect').selectOption('high');
   assert.equal(await aModelPage.locator('#eruptionTendency').textContent(),'Xu hướng phun nổ tăng');
-  assert.equal(await aModelPage.locator('#volcanoDiagram').getAttribute('data-style'),'explosive');
-  await aModelPage.locator('#magmaChoice [data-magma="basaltic"]').click();
-  await aModelPage.locator('#gasChoice [data-gas="low"]').click();
+  await aModelPage.locator('#magmaSelect').selectOption('basaltic');
+  await aModelPage.locator('#gasSelect').selectOption('low');
   assert.match(await aModelPage.locator('#eruptionTendency').textContent(),/phun tràn/);
-  assert.equal(await aModelPage.locator('#volcanoDiagram').getAttribute('data-style'),'effusive');
-  await aModelPage.locator('#magmaChoice [data-magma="andesitic"]').click();
-  await aModelPage.locator('#gasChoice [data-gas="medium"]').click();
+  await aModelPage.locator('#magmaSelect').selectOption('andesitic');
+  await aModelPage.locator('#gasSelect').selectOption('medium');
   assert.match(await aModelPage.locator('#eruptionTendency').textContent(),/Chưa thể phân loại/);
+  await aModelPage.locator('#morphologySelect').selectOption('shield');
+  assert.equal(await aModelPage.locator('#morphologySelect').inputValue(),'shield');
+  await aModelPage.locator('#eruptionSelect').selectOption('hawaiian');
+  await aModelPage.locator('#secBtn').click();
+  assert.equal(await aModelPage.locator('#secBtn').getAttribute('aria-pressed'),'true');
+  await aModelPage.locator('#secBtn').click();
+  assert.equal(await aModelPage.locator('#secBtn').getAttribute('aria-pressed'),'false');
 
   await aModelPage.goto(base+'/simulations/geotechnical/landslide/index.html',{waitUntil:'domcontentloaded'});
   assert.equal(await aModelPage.locator('#safetyFactor').textContent(),'1,14');
@@ -437,6 +443,53 @@ try{
   await page.locator('.model-knowledge-switch button').nth(1).click();
   await page.waitForFunction(()=>document.querySelector('.model-knowledge-panel h3'),{timeout:10000});
   await page.close();
+
+  const navigationPage=await browser.newPage({viewport:{width:390,height:844}});
+  await navigationPage.goto(base+'/',{waitUntil:'domcontentloaded'});
+  await navigationPage.locator('#openMenu').click();
+  assert.equal(await navigationPage.locator('#openMenu').getAttribute('aria-expanded'),'true');
+  assert.equal(await navigationPage.locator('#mobileDrawer').getAttribute('aria-hidden'),'false');
+  assert.equal(await navigationPage.locator('.app-shell').evaluate(element=>element.inert),true);
+  await navigationPage.keyboard.press('Escape');
+  assert.equal(await navigationPage.locator('#openMenu').getAttribute('aria-expanded'),'false');
+  assert.equal(await navigationPage.locator('#openMenu').evaluate(element=>element===document.activeElement),true);
+  await navigationPage.locator('#openMenu').click();
+  await navigationPage.locator('#mobileDrawer a[href="#fields"]').click();
+  assert.equal(new URL(navigationPage.url()).hash,'#fields');
+  assert.equal(await navigationPage.locator('#mobileDrawer').getAttribute('aria-hidden'),'true');
+  await navigationPage.locator('#fieldGrid a[href^="field.html"]').first().click();
+  await navigationPage.waitForFunction(()=>document.querySelector('#fieldTitle')?.textContent!=='Đang tải lĩnh vực…');
+  assert.equal(await navigationPage.locator('#fieldTitle').textContent(),'Trái Đất và môi trường');
+  await navigationPage.waitForSelector('#fieldModels a');
+  await navigationPage.locator('#fieldModels a').first().click();
+  await navigationPage.waitForURL(/\\/simulations\\//);
+  await navigationPage.locator('.standalone-back').click();
+  await navigationPage.waitForURL(/space\\.html\\?id=simulations/);
+  await navigationPage.waitForFunction(()=>document.querySelector('#spaceTitle')?.textContent==='Mô phỏng khoa học');
+  await navigationPage.locator('.standalone-back').click();
+  await navigationPage.waitForURL(/index\\.html#spaces/);
+  await navigationPage.close();
+
+  const dataPage=await browser.newPage({viewport:{width:390,height:844}});
+  const usgsFeed='https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';
+  await dataPage.route(usgsFeed,route=>route.abort());
+  await dataPage.goto(base+'/space.html?id=scientific-data',{waitUntil:'domcontentloaded'});
+  await dataPage.waitForSelector('.space-data-status[data-state="error"]');
+  assert.match(await dataPage.locator('.space-data-status').textContent(),/Không tải được dữ liệu USGS/);
+  assert.equal(await dataPage.locator('.space-data-explorer a').getAttribute('href'),'https://earthquake.usgs.gov/earthquakes/feed/v1.0/');
+  await dataPage.unroute(usgsFeed);
+  await dataPage.route(usgsFeed,route=>route.fulfill({
+    status:200,
+    contentType:'application/geo+json',
+    body:JSON.stringify({
+      metadata:{generated:Date.now()},
+      features:[{properties:{mag:4.2,time:Date.now(),magType:'mb',place:'Kiểm thử dữ liệu',url:'https://earthquake.usgs.gov/earthquakes/eventpage/test'},geometry:{coordinates:[106.7,10.8,12]}}]
+    })
+  }));
+  await dataPage.locator('.space-data-explorer button').click();
+  await dataPage.waitForSelector('.space-data-status[data-state="ready"]');
+  assert.equal(await dataPage.locator('.space-data-table tbody tr').count(),1);
+  await dataPage.close();
 
   const touchContext=await browser.newContext({
     viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2
