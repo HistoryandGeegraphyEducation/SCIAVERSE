@@ -123,8 +123,8 @@ function build() {
  // Broken strata seams across the exposed cliff wall.
  for(let j=1;j<cliffRows;j+=2){const pts=[];for(let i=0;i<=cliffSeg;i+=2){const a=i/cliffSeg*Math.PI*2,r=10.2+(j/cliffRows)*.55+.2*Math.sin(a*7)+.12*Math.sin(a*17+j);pts.push(new T.Vector3(Math.cos(a)*r,-1.82+(j/cliffRows)*1.65+.18*Math.sin(a*9+j*.8),Math.sin(a)*r));}const curve=new T.CatmullRomCurve3(pts);G.ground.add(new T.Mesh(new T.TubeGeometry(curve,cliffSeg,.035,4,false),mat(0x302b28)));}
  const groundTop=makeSurface(10.8,160,32,(a,r)=>{const edge=Math.max(0,Math.min(1,(10.8-r)/.65));const shelf=.18*Math.sin(a*5)+.12*Math.sin(a*11)+.1*noise(a,r);return -.05+edge*(.35+shelf)+.2*noise(a,r)*Math.min(1,r/3);},mat(0x596044));G.ground.add(groundTop);
- for(let i=0;i<115;i++){
-  const a=rand()*Math.PI*2,r=8.5+rand()*2.2,x=Math.cos(a)*r,z=Math.sin(a)*r,s=.12+rand()*.48;
+ for(let i=0;i<170;i++){
+  const a=rand()*Math.PI*2,r=8.5+rand()*2.2,x=Math.cos(a)*r,z=Math.sin(a)*r,s=.055+rand()*.22;
   const rock=new T.Mesh(new T.DodecahedronGeometry(s,0),rockMats[Math.floor(rand()*rockMats.length)]);
   rock.position.set(x,.08+s*.25,z);rock.rotation.set(rand()*2,rand()*3,rand()*2);rock.scale.set(1+rand(),.55+rand()*.5,.8+rand()*.7);G.ground.add(rock);
  }
@@ -146,18 +146,31 @@ function build() {
   const c=new T.CatmullRomCurve3(pts);G.cone.add(new T.Mesh(new T.TubeGeometry(c,90,.065+rand()*.075,5,false),mat(0x302d2a)));
  }
  // Angular rock outcrops scattered over the cone.
- for(let i=0;i<190;i++){
-  const a=rand()*Math.PI*2,r=1.65+rand()*7.9,y=radial(a,r),s=.09+rand()*.31;
+ for(let i=0;i<300;i++){
+  const a=rand()*Math.PI*2,r=1.65+rand()*7.9,y=radial(a,r),s=.035+rand()*.17;
   const b=new T.Mesh(new T.IcosahedronGeometry(s,0),rockMats[Math.floor(rand()*rockMats.length)]);
   b.position.set(Math.cos(a)*r,y+s*.2,Math.sin(a)*r);b.rotation.set(rand()*3,rand()*3,rand()*3);b.scale.set(.7+rand(),.5+rand(),.7+rand());G.cone.add(b);
  }
+ // Fine talus: hundreds of small, irregular fragments break up the mathematically smooth flank.
+ const talusGeo=new T.IcosahedronGeometry(1,0);
+ const talusMat=new T.MeshStandardMaterial({color:0xffffff,roughness:1,vertexColors:true,flatShading:true});
+ const talus=new T.InstancedMesh(talusGeo,talusMat,1250),dummy=new T.Object3D(),tone=new T.Color();
+ for(let i=0;i<1250;i++){
+  const a=rand()*Math.PI*2,r=2.0+rand()*7.7,y=radial(a,r),s=.018+Math.pow(rand(),2)*.105;
+  dummy.position.set(Math.cos(a)*r,y+s*.25,Math.sin(a)*r);
+  dummy.rotation.set(rand()*Math.PI,rand()*Math.PI,rand()*Math.PI);
+  dummy.scale.set(s*(.65+rand()),s*(.45+rand()*.7),s*(.6+rand()));
+  dummy.updateMatrix();talus.setMatrixAt(i,dummy.matrix);
+  tone.setHex(rockMats[Math.floor(rand()*rockMats.length)].color.getHex()).multiplyScalar(.72+rand()*.55);talus.setColorAt(i,tone);
+ }
+ talus.instanceMatrix.needsUpdate=true;if(talus.instanceColor)talus.instanceColor.needsUpdate=true;G.cone.add(talus);
  // Sparse vegetation at the foot only.
  const greenMats=[mat(0x526b38),mat(0x6d8145),mat(0x405c35)],trunk=mat(0x574332);
- for(let i=0;i<64;i++){
+ for(let i=0;i<92;i++){
   const a=rand()*Math.PI*2,r=7.8+rand()*2.65,x=Math.cos(a)*r,z=Math.sin(a)*r;
-  const h=.28+rand()*.68;
+  const h=.16+rand()*.34;
   const stem=new T.Mesh(new T.CylinderGeometry(.025,.065,h,6),trunk);stem.position.set(x,h/2,z);G.ground.add(stem);
-  const crown=new T.Mesh(new T.IcosahedronGeometry(.2+rand()*.25,1),greenMats[Math.floor(rand()*greenMats.length)]);crown.position.set(x,h+.12,z);crown.scale.set(.9+rand()*.45,1.15+rand()*.6,.9+rand()*.45);G.ground.add(crown);
+  const crown=new T.Mesh(new T.IcosahedronGeometry(.10+rand()*.14,1),greenMats[Math.floor(rand()*greenMats.length)]);crown.position.set(x,h+.12,z);crown.scale.set(.9+rand()*.45,1.15+rand()*.6,.9+rand()*.45);G.ground.add(crown);
  }
  const glow=new T.Mesh(new T.CircleGeometry(.72,64),new T.MeshBasicMaterial({color:0xff6a16,side:T.DoubleSide}));glow.rotation.x=-Math.PI/2;glow.position.y=5.05;G.mush=new T.Group();G.mush.add(glow);
  const inner=new T.Mesh(new T.CircleGeometry(.47,64),new T.MeshBasicMaterial({color:0xffc04b,side:T.DoubleSide}));inner.rotation.x=-Math.PI/2;inner.position.y=5.07;G.mush.add(inner);
@@ -191,7 +204,7 @@ function buildLava() {
  // Several separate channels descend along irregular paths instead of one flat ribbon.
  const streamMat=new T.MeshStandardMaterial({color:0xff7b18,emissive:0xd93600,emissiveIntensity:1.35,roughness:.38});
  const coreMat=new T.MeshBasicMaterial({color:0xffc24a});
- for(let k=0;k<7;k++){
+ for(let k=0;k<5;k++){
   const a=k/7*Math.PI*2+.16*Math.sin(k*4.1),pts=[],core=[];
   const length=4.8+(k%3)*1.05;
   for(let j=0;j<=34;j++){
@@ -207,7 +220,7 @@ function buildLava() {
   for(let j=0;j<=samples;j++){
    const t=j/samples,p=curve.getPoint(t),tangent=curve.getTangent(t);
    const side=new T.Vector3(-tangent.z,0,tangent.x).normalize();
-   const width=(.17+(k%3)*.055)*(0.52+Math.sin(Math.PI*t)*.72)*(0.82+.18*Math.sin(t*31+k));
+   const width=(.075+(k%3)*.025)*(0.48+Math.sin(Math.PI*t)*.62)*(0.78+.22*Math.sin(t*31+k));
    const left=p.clone().addScaledVector(side,width),right=p.clone().addScaledVector(side,-width);
    left.y+=.025;right.y+=.025;
    ribbonPos.push(left.x,left.y,left.z,right.x,right.y,right.z);
