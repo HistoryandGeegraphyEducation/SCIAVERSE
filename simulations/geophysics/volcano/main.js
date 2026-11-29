@@ -137,25 +137,37 @@ function build() {
  Object.keys(G).forEach(k=>model.add(G[k]));scene.add(model);
 }
 function buildLava() {
- if (lava) { scene.remove(lava); lava.geometry.dispose(); }
- const m = MAGMA[magma], N = 28, ph = 5.4, sn = Math.sin(ph), cs = Math.cos(ph), pos = [], col = [], idx = [];
- const hot = new T.Color(0xffa63a), crust = new T.Color(0x4a2f25);
- for (let i = 0; i <= N; i++) {
-  const s = i / N, r = RC + s * (m.reach - RC), y = top(r) + .05, w = m.w * (1 - .35 * s) / 2, c = hot.clone().lerp(crust, s);
-  pos.push(r * sn + w * cs, y, r * cs - w * sn, r * sn - w * cs, y, r * cs + w * sn);
-  col.push(c.r, c.g, c.b, c.r, c.g, c.b);
-  if (i < N) { const a = 2 * i; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+ if(lava){scene.remove(lava);lava.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ const group=new T.Group(),m=MAGMA[magma],hotMat=new T.MeshStandardMaterial({color:0xff6a16,emissive:0xff3b00,emissiveIntensity:1.8,roughness:.42}),crustMat=new T.MeshStandardMaterial({color:0x342b27,roughness:.96});
+ // Crater lake: nested glowing discs with a dark, irregular crust rim.
+ const lake=new T.Mesh(new T.CircleGeometry(.82,72),hotMat);lake.rotation.x=-Math.PI/2;lake.position.y=1.86;group.add(lake);
+ const lakeCore=new T.Mesh(new T.CircleGeometry(.48,64),new T.MeshBasicMaterial({color:0xffc04b}));lakeCore.rotation.x=-Math.PI/2;lakeCore.position.y=1.88;group.add(lakeCore);
+ const rim=new T.Mesh(new T.TorusGeometry(.91,.13,8,80),crustMat);rim.rotation.x=Math.PI/2;rim.position.y=1.9;group.add(rim);
+ // Several separate channels descend along irregular paths instead of one flat ribbon.
+ const streamMat=new T.MeshStandardMaterial({color:0xff7b18,emissive:0xd93600,emissiveIntensity:1.35,roughness:.38});
+ const coreMat=new T.MeshBasicMaterial({color:0xffc24a});
+ for(let k=0;k<7;k++){
+  const a=k/7*Math.PI*2+.16*Math.sin(k*4.1),pts=[],core=[];
+  const length=4.8+(k%3)*1.05;
+  for(let j=0;j<=34;j++){
+   const t=j/34,r=1.1+t*length,aa=a+.10*Math.sin(t*8+k)*t;
+   const y=radialHeightForLava(aa,r);
+   pts.push(new T.Vector3(Math.cos(aa)*r,y+.075,Math.sin(aa)*r));
+   core.push(new T.Vector3(Math.cos(aa)*r,y+.105,Math.sin(aa)*r));
+  }
+  const curve=new T.CatmullRomCurve3(pts),c2=new T.CatmullRomCurve3(core);
+  group.add(new T.Mesh(new T.TubeGeometry(curve,100,.095+(k%2)*.035,7,false),streamMat));
+  group.add(new T.Mesh(new T.TubeGeometry(c2,100,.025,5,false),coreMat));
  }
- const g = new T.BufferGeometry();
- g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
- g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
- g.setIndex(idx);
- lava = new T.Mesh(g, new T.MeshBasicMaterial({vertexColors:true, side:T.DoubleSide}));
- lava.userData.N = N;
- scene.add(lava);
- lp = RM ? 1 : 0; setLava();
+ lava=group;lava.userData.N=100;scene.add(lava);lp=RM?1:0;setLava();
 }
-function setLava() { if (lava) lava.geometry.setDrawRange(0, Math.floor(Math.min(1, lp) * lava.userData.N) * 6); }
+function radialHeightForLava(a,r){
+ const n=Math.sin(a*2.17+Math.cos(r*3.11))*.48+Math.sin(a*5.3-r*1.7)*.22+Math.cos(a*8.1+r*4.2)*.12;
+ const rim=4.15+.34*n+.13*Math.sin(a*5);
+ const t=Math.max(0,Math.min(1,(r-1.18)/(9.8-1.18)));
+ return Math.max(0,rim*Math.pow(1-t,1.34)+.22*n*Math.sin(Math.PI*t));
+}
+function setLava() { if (lava) lava.visible = state === 'effusive' && lp > 0; }
 function mkPts(n, color, size, op) {
  const g = new T.BufferGeometry(), p = new Float32Array(n * 3);
  for (let i = 0; i < n; i++) p[i * 3 + 1] = -999;
