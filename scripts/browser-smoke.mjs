@@ -484,7 +484,7 @@ try{
   await dataPage.goto(base+'/space.html?id=scientific-data',{waitUntil:'domcontentloaded'});
   await dataPage.waitForSelector('.space-data-status[data-state="error"]');
   assert.match(await dataPage.locator('.space-data-status').textContent(),/Không tải được dữ liệu USGS/);
-  assert.equal(await dataPage.locator('.space-data-explorer a').getAttribute('href'),'https://earthquake.usgs.gov/earthquakes/feed/v1.0/');
+  assert.equal(await dataPage.getByRole('link',{name:'Mở nguồn dữ liệu USGS'}).getAttribute('href'),'https://earthquake.usgs.gov/earthquakes/feed/v1.0/');
   await dataPage.unroute(usgsFeed);
   await dataPage.route(usgsFeed,route=>route.fulfill({
     status:200,
