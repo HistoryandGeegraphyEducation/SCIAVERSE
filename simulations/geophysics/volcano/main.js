@@ -19,7 +19,7 @@ const top = r => r < .6 ? 3.9 : r < RC ? 3.9 + (r - .6) / (RC - .6) * (HT - 3.9)
 let magma = 'basaltic', gas = 'low', state = 'quiet', sec = true, ready = false, needs = true, raf = 0, tween = null;
 const show = {ground:1, cone:1, conduit:1, mush:1, lava:1, ash:1};
 let T, renderer, scene, camera, controls, stage, model, G = {}, lava, mats, dots, ash, bombs, lp = 0, last = 0;
-let initPhase = 'chờ thư viện';
+let initPhase = 'chờ thư viện', firstFrameRendered = false, diagnosticTimer = 0;
 
 function setGroup(id, attr, value) {
  document.querySelectorAll('#' + id + ' button').forEach(b => {
@@ -41,6 +41,7 @@ function updateText() {
  $('stateNote').textContent = NOTE[state];
 }
 function fail(phase, error) {
+ if (diagnosticTimer) clearTimeout(diagnosticTimer);
  const m = $('stageMsg');
  if (!m) return;
  const detail = error && error.message ? ': ' + error.message : '';
@@ -194,7 +195,20 @@ function loop(ts) {
   if (tween) { tween.t += dt / .6; const k = Math.min(1, tween.t), e = k * k * (3 - 2 * k); camera.position.lerpVectors(tween.from, tween.to, e); if (k >= 1) tween = null; needs = true; }
   controls.update();
   if (!RM) { step(dt); needs = true; }
-  if (needs) { renderer.render(scene, camera); needs = false; }
+  if (needs) {
+   renderer.render(scene, camera);
+   needs = false;
+   if (!firstFrameRendered) {
+    firstFrameRendered = true;
+    if (diagnosticTimer) clearTimeout(diagnosticTimer);
+    const stats = renderer.info && renderer.info.render;
+    if (!stats || stats.calls === 0 || stats.triangles === 0) {
+     cancelAnimationFrame(raf);
+     fail('khung hình đầu tiên không có hình học', new Error('Three.js đã kết xuất nhưng không ghi nhận đối tượng hình học.'));
+     return;
+    }
+   }
+  }
  } catch (e) { cancelAnimationFrame(raf); console.error('[Volcano] Lỗi khi kết xuất khung hình:', e); fail('kết xuất khung hình', e); }
 }
 function dispose() {
@@ -274,5 +288,11 @@ $('secBtn').addEventListener('click', () => { sec = !sec; $('secBtn').setAttribu
 $('showToggles').addEventListener('change', e => { const k = e.target.dataset.show; if (k) { show[k] = e.target.checked ? 1 : 0; applyVis(); } });
 if (matchMedia('(max-width:760px)').matches) document.querySelectorAll('.volcano-group').forEach((d, i) => { if (i > 0) d.open = false; });
 updateText();
+diagnosticTimer = setTimeout(() => {
+ if (!firstFrameRendered) {
+  console.error('[Volcano] Chưa có khung hình đầu tiên. Giai đoạn hiện tại:', initPhase);
+  fail('khởi tạo hoặc kết xuất khung hình đầu tiên', new Error('Quá 12 giây nhưng chưa có khung hình 3D đầu tiên. Giai đoạn: ' + initPhase + '.'));
+ }
+}, 12000);
 Promise.all([window.SCIAVERSE_THREE_READY, window.SCIAVERSE_ORBIT_CONTROLS_READY]).then(init).catch(e => { console.error('[Volcano] Không tải được thư viện 3D:', e); fail('tải thư viện Three.js hoặc OrbitControls', e); });
 })();
