@@ -80,7 +80,7 @@ function build() {
  const makeSurface = (rMax, segments, rings, heightFn, material, yOffset=0) => {
   const p=[], uv=[], idx=[], angleStart=sec?Math.PI/2:0, angleLength=sec?Math.PI*1.5:Math.PI*2;
   for(let j=0;j<=rings;j++){const r=rMax*j/rings;for(let i=0;i<=segments;i++){const a=angleStart+i/segments*angleLength; p.push(Math.cos(a)*r,heightFn(a,r)+yOffset,Math.sin(a)*r);uv.push(i/segments,j/rings);}}
-  for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;idx.push(a,b,a+1,b,b+1,a+1);}
+  for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;idx.push(a,a+1,b,b,a+1,b+1);}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return new T.Mesh(g,material);
  };
  const mat=(color,rough=.94)=>new T.MeshStandardMaterial({color,roughness:rough,metalness:.02,flatShading:true});
