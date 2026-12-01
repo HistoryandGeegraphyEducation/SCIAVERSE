@@ -42,10 +42,12 @@
       { date:'17-9-1939', label:'Liên Xô tiến vào miền đông Ba Lan', from:'USSR', to:'POLAND', side:'soviet', width:3.7, curve:24, priority:2 }
     ],
     1940: [
-      { date:'9-4-1940', label:'Đức tấn công Đan Mạch và Na Uy', from:'GERMANY', to:'NORWAY', side:'german', width:5, curve:36, priority:1 },
-      { date:'10-5-1940', label:'Đức tiến công Hà Lan, Bỉ và Pháp', from:'GERMANY', to:'FRANCE', side:'german', width:4.4, curve:-18, priority:2 },
-      { date:'10-5-1940', label:'Hướng tiến công vào Hà Lan', from:'GERMANY', to:'NETHERLANDS', side:'german', width:3.5, curve:-16, priority:3 },
-      { date:'10-5-1940', label:'Hướng tiến công vào Bỉ', from:'GERMANY', to:'BELGIUM', side:'german', width:2.8, curve:20, priority:4 }
+      { date:'9-4-1940', label:'Đức tấn công Na Uy', from:'GERMANY', to:'NORWAY', side:'german', width:5, curve:36, priority:1 },
+      { date:'9-4-1940', label:'Đức chiếm Đan Mạch', from:'GERMANY', to:'DENMARK', side:'german', width:4.4, curve:-10, priority:2 },
+      { date:'10-5-1940', label:'Đức tiến công Hà Lan, Bỉ và Pháp', from:'GERMANY', to:'FRANCE', side:'german', width:3.8, curve:-18, priority:3 },
+      { date:'10-5-1940', label:'Hướng tiến công vào Hà Lan', from:'GERMANY', to:'NETHERLANDS', side:'german', width:3.2, curve:-16, priority:4 },
+      { date:'10-5-1940', label:'Hướng tiến công vào Bỉ', from:'GERMANY', to:'BELGIUM', side:'german', width:2.6, curve:20, priority:5 },
+      { date:'28-10-1940', label:'Italia tấn công Hy Lạp', from:'ITALY', to:'GREECE', side:'italian', width:2.3, curve:18, priority:6 }
     ],
     1941: [
       { date:'22-6-1941', label:'Đức tấn công Liên Xô', from:'GERMANY', to:'USSR', side:'german', width:5, curve:-32, priority:1 },
@@ -53,11 +55,12 @@
       { date:'6-4-1941', label:'Đức tiến công Hy Lạp', from:'GERMANY', to:'GREECE', side:'german', width:3, curve:52, priority:3 }
     ],
     1942: [
-      { date:'28-6-1942', label:'Đức mở cuộc tiến công mùa hè hướng Stalingrad', from:'GERMANY', to:'USSR', side:'german', width:5, curve:-18, priority:1, toOffset:{x:178,y:42} },
-      { date:'1942', label:'Hướng tiến công về Kavkaz', from:'GERMANY', to:'USSR', side:'german', width:3.4, curve:38, priority:2, toOffset:{x:150,y:150} }
+      { date:'28-6-1942', label:'Đức mở cuộc tiến công mùa hè hướng Stalingrad', from:'GERMANY', to:'USSR', side:'german', width:5, curve:-18, priority:1, toOffset:{x:178,y:42}, endLabel:'Stalingrad' },
+      { date:'1942', label:'Hướng tiến công về Kavkaz', from:'GERMANY', to:'USSR', side:'german', width:3.4, curve:38, priority:2, toOffset:{x:150,y:150}, endLabel:'Kavkaz' }
     ]
   };
 
+  let mapInitialized = false;
   let mapDocument = null;
   let mapRoot = null;
   let mapLayer = null;
@@ -436,6 +439,21 @@
     const title = mapDocument.createElementNS('http://www.w3.org/2000/svg','title');
     title.textContent = eventData.date + ': ' + eventData.label;
     path.appendChild(title);
+    if (eventData.endLabel) {
+      const label = mapDocument.createElementNS('http://www.w3.org/2000/svg','text');
+      label.setAttribute('x',String(end.x + 12));
+      label.setAttribute('y',String(end.y - 12));
+      label.setAttribute('font-family','Arial, sans-serif');
+      label.setAttribute('font-size','18');
+      label.setAttribute('font-weight','bold');
+      label.setAttribute('fill','#17272a');
+      label.setAttribute('stroke','#f5f7f5');
+      label.setAttribute('stroke-width','4');
+      label.setAttribute('paint-order','stroke');
+      label.textContent = eventData.endLabel;
+      path.dataset.endLabel = eventData.endLabel;
+      path.appendChild(label);
+    }
     return path;
   }
 
@@ -485,6 +503,7 @@
   }
 
   function initializeMap() {
+    if (mapInitialized) return;
     mapDocument = mapObject.contentDocument;
     if (!mapDocument) {
       mapStatus.textContent = 'Không tải được lược đồ';
@@ -492,7 +511,7 @@
     }
 
     mapRoot = mapDocument.documentElement;
-    mapRoot.setAttribute('viewBox','0 0 1255.7856 1258.6741');
+    mapRoot.setAttribute('viewBox','0 0 1255.7856 1075.4692');
     mapRoot.setAttribute('preserveAspectRatio','xMidYMid meet');
     mapLayer = mapDocument.getElementById('layer1');
     if (!mapLayer) {
@@ -500,6 +519,7 @@
       return;
     }
 
+    mapInitialized = true;
     injectMapStyles();
     hideSourceArrowsAndLegend();
     translateMapLabels();
