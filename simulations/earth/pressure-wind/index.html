@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Mô hình cân bằng địa chuyển giữa lực gradien khí áp và lực Coriolis theo vĩ độ."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Khí áp và hướng gió</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#windMain">Bỏ qua điều hướng</a><header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main wind-main" id="windMain"><header class="model-intro"><h1>Khí áp và hướng gió</h1><p>Khảo sát cân bằng địa chuyển lí tưởng giữa lực gradien khí áp và lực Coriolis ở các vĩ độ khác nhau.</p></header>
+<section class="model-layout"><div class="model-visual">
+<svg id="windDiagram" viewBox="0 0 440 360" role="img" aria-label="Sơ đồ lực gradien khí áp, lực Coriolis và gió địa chuyển">
+<defs><marker id="windArrowBlue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#7faec1"/></marker><marker id="windArrowGold" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#d5ad72"/></marker><marker id="windArrowGreen" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#91b79a"/></marker></defs>
+<ellipse cx="220" cy="180" rx="155" ry="105" fill="none" stroke="#70857f" stroke-dasharray="5 6"/>
+<text x="220" y="34" text-anchor="middle" fill="#d7e2dd" font-size="15">Áp thấp</text><text x="220" y="335" text-anchor="middle" fill="#d7e2dd" font-size="15">Áp cao</text>
+<path id="pressureForce" d="M220 286V78" stroke="#d5ad72" stroke-width="4" marker-end="url(#windArrowGold)"/>
+<path id="coriolisForce" d="M220 90V270" stroke="#7faec1" stroke-width="4" marker-end="url(#windArrowBlue)"/>
+<path id="geostrophicWind" d="M112 180H328" stroke="#91b79a" stroke-width="5" marker-end="url(#windArrowGreen)"/>
+<text x="238" y="100" fill="#d5ad72" font-size="12">Gradien khí áp</text><text id="coriolisLabel" x="238" y="258" fill="#7faec1" font-size="12">Coriolis</text><text id="windLabel" x="220" y="160" fill="#91b79a" text-anchor="middle" font-size="13">Gió địa chuyển</text>
+</svg>
+<div class="wind-results"><div class="model-result"><small>Tham số Coriolis f</small><strong id="coriolisParameter">—</strong></div><div class="model-result"><small>Gradien khí áp</small><strong id="pressureGradient">—</strong></div><div class="model-result"><small>Tốc độ địa chuyển</small><strong id="geostrophicSpeed">—</strong></div><div class="model-result"><small>Hướng gió</small><strong id="geostrophicDirection">—</strong></div></div>
+<div id="windStatus" class="wind-status" role="status"></div>
+</div>
+<aside class="model-panel"><h2>Điều kiện khí quyển</h2>
+<div class="model-control"><label for="windLatitude"><span>Vĩ độ</span><output id="windLatitudeValue" for="windLatitude">30° Bắc</output></label><input id="windLatitude" type="range" min="-60" max="60" step="1" value="30"></div>
+<div class="model-control"><label for="windPressureDifference"><span>Chênh lệch khí áp</span><output id="windPressureDifferenceValue" for="windPressureDifference">5 hPa</output></label><input id="windPressureDifference" type="range" min="0.5" max="10" step="0.5" value="5"></div>
+<div class="model-control"><label for="windDistance"><span>Khoảng cách giữa hai vùng áp</span><output id="windDistanceValue" for="windDistance">500 km</output></label><input id="windDistance" type="range" min="100" max="1000" step="50" value="500"></div>
+<div class="wind-assumptions">Mô hình giả định dòng khí ổn định, đường đẳng áp thẳng, mật độ không khí 1,2 kg/m³ và bỏ qua ma sát bề mặt, độ cong dòng khí cùng các lực khác.</div>
+</aside></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html" target="_blank" rel="noopener noreferrer">NOAA — The Coriolis Effect</a>; <a href="https://edu.ametsoc.org/CTIDS/Edition1/6.4.html" target="_blank" rel="noopener noreferrer">American Meteorological Society — Geostrophic Equilibrium</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth1" defer></script></body></html>
