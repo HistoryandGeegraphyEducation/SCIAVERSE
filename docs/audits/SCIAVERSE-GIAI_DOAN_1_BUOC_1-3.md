@@ -258,4 +258,13 @@ Browser smoke đã được mở rộng để bao phủ 35 trang mô hình ở b
 
 Đã đăng ký ba pilot độc lập và thêm hồ sơ khoa học tương ứng. Kiểm thử browser bổ sung cân bằng khối lượng dương/âm của băng hà, chuyển tab và biến số sóng–triều–dòng, cùng thay đổi các nhân tố CLORPT và tác động trực quan của lớp phủ thực vật lên dòng chảy.
 
-Registry hiện có 38 đường dẫn triển khai, 24 `verified-in-build`, 14 `sciaverse-pilot-in-progress`; hàng đợi còn 5 mô hình duy nhất. Kết quả CI của các thay đổi mới vẫn cần xác nhận.
+Registry hiện có 38 đường dẫn triển khai, 24 `verified-in-build`, 14 `sciaverse-pilot-in-progress`; không còn mô hình duy nhất nào thiếu đường dẫn triển khai. Kết quả CI của các thay đổi mới vẫn cần xác nhận.
+
+
+## Kết quả Đợt 4C — Hoàn tất danh mục đường dẫn
+
+Đã bổ sung năm mô hình cuối: định hướng thực địa, cảnh quan theo vĩ độ, phân bố dân cư, biến đổi lớp phủ do con người và khai thác tài nguyên bền vững. Mỗi mô hình có mã nguồn, trang riêng, hồ sơ khoa học và kiểm thử tương tác.
+
+Registry hiện có 44 bản ghi, 43 đường dẫn triển khai, một alias; 24 `verified-in-build` và 19 `sciaverse-pilot-in-progress`. Không còn bản ghi mô hình duy nhất nào thiếu đường dẫn. Trạng thái khoa học giữ nguyên 12 `validated`, 13 `in-review`, 19 `not-reviewed`.
+
+Browser smoke hiện bao phủ 43 trang mô hình ở bốn kích thước và 43 nhóm tương tác. Chưa xác nhận CI trên commit mới nhất trong báo cáo này; các pilot không được chuyển thành `verified-in-build` cho đến khi có kết quả workflow. Không thực hiện kiểm chứng Android vật lý theo phạm vi đã thống nhất.
