@@ -98,7 +98,7 @@ test('Model playback and lab controls are present',()=>{
 
 test('No middle-dot separators in newly introduced space and knowledge files',()=>{
   const paths=[
-    'space.js','space.html','spaces.css','simulations/model-levels.js',
+    'space.js','space.html','spaces.css','field.html','field.js','field-profile.css','data/fields.json','simulations/model-levels.js',
     'data/virtual-labs.json','data/scientific-datasets.json',
     'data/learning-resources.json','data/model-knowledge-index.json',
     'labs/simple-pendulum/index.html','labs/simple-pendulum/main.js',
