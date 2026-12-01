@@ -11,9 +11,10 @@
   const arrowColors = { german:'#202625', soviet:'#202625', italian:'#202625' };
 
   const categories = [
-    { fill:'#a9c98e', name:'Nước trung lập', keys:['SWEDEN','SWITZERLAND','SPAIN','PORTUGAL','IRELAND','TÜRKIYE'] },
-    { fill:'#efb17e', name:'Những vùng bị phát xít Đức chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ROMANIA','BULGARIA'] },
-    { fill:'#9da3a5', name:'Lãnh thổ Đức, Italia và đồng minh của Đức trước chiến tranh', keys:['GERMANY','ITALY','FINLAND','SLOVAKIA','HUNGARY','ALBANIA','AUSTRIA','CZECHOSLOVAKIA'] }
+    { fill:'#a9c98e', name:'Các nước trung lập', keys:['SWEDEN','SWITZERLAND','TÜRKIYE'] },
+    { fill:'#efb17e', name:'Những vùng bị chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ROMANIA','BULGARIA'] },
+    { fill:'#9da3a5', name:'Đức, Italia và các quốc gia đồng minh', keys:['GERMANY','ITALY','FINLAND','ALBANIA','AUSTRIA','CZECHOSLOVAKIA'] },
+    { fill:'#f0dc83', name:'Các quốc gia không liên quan đến chiến trường chính', keys:['USSR','SPAIN','PORTUGAL','UNITED KINGDOM','IRELAND'] }
   ];
 
   const translations = {
@@ -162,7 +163,7 @@
   }
 
   function buildCountryGroups() {
-    const sourceFills = new Set(['#df4a4d','#cdc045','#ce974a','#afa239','#82bd59','#e0e0e0']);
+    const sourceFills = new Set(['#df4a4d','#cdc045','#ce974a','#afa239','#82bd59','#e0e0e0','#dd8686']);
     const labels = [...mapDocument.querySelectorAll('text[data-country-key]')].map(element => ({
       key:element.getAttribute('data-country-key'),element,center:centerInLayer(element)
     }));
@@ -188,18 +189,17 @@
           }
         } catch {}
       });
-      if (!owner) return;
-      const category=categories.find(item=>item.keys.includes(owner.key));
+      const category=owner
+        ? categories.find(item=>item.keys.includes(owner.key)) || categories[3]
+        : categories[3];
       path.classList.add('territory-shape');
-      path.setAttribute('data-country-key',owner.key);
-      path.setAttribute('data-category',category ? category.fill : 'unassigned');
-      if (!category) {
-        path.style.setProperty('fill','#e6e7e3','important');
-        return;
+      if(owner) path.setAttribute('data-country-key',owner.key);
+      path.setAttribute('data-category',category.fill);
+      if(owner && category.keys.includes(owner.key)) {
+        const group=groups.get(category.fill);
+        if(!group.has(owner.key)) group.set(owner.key,{key:owner.key,name:translations[owner.key],label:owner.element,paths:[]});
+        group.get(owner.key).paths.push(path);
       }
-      const group=groups.get(category.fill);
-      if(!group.has(owner.key)) group.set(owner.key,{key:owner.key,name:translations[owner.key],label:owner.element,paths:[]});
-      group.get(owner.key).paths.push(path);
       path.style.setProperty('fill',category.fill,'important');
     });
 
