@@ -4,9 +4,10 @@ Trang độc lập tại labs/history-world-war-ii/, tập trung vào chiến s�
 
 ## Bản đồ và quyền sử dụng
 
-Tài sản nền assets/wwii-europe-1939-1941.svg được giữ nguyên từ bản đồ của Historicair, bản tiếng Anh của Arsene842, được lưu trữ trên Wikimedia Commons theo giấy phép CC BY-SA 3.0. Khi phân phối bản đồ, phải giữ ghi công và điều kiện chia sẻ tương tự.
+Tài sản nền assets/wwii-europe-1939-1941.svg được giữ nguyên từ bản đồ của Historicair, bản tiếng Anh của Arsene842, được lưu trữ trên Wikimedia Commons theo giấy phép CC BY-SA 3.0. SCIAVERSE dịch nhãn địa danh, thay lớp mũi tên và chú giải bằng các lớp tương tác. Khi phân phối bản đồ hoặc phần chuyển thể, phải giữ ghi công, liên kết giấy phép và điều kiện chia sẻ tương tự.
 
 Nguồn: https://commons.wikimedia.org/wiki/File:WWII_in_Europe_1939-1941-en.svg
+Giấy phép: https://creativecommons.org/licenses/by-sa/3.0/
 
 ## Phạm vi dữ liệu
 
