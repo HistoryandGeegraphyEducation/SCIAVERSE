@@ -1,0 +1,25 @@
+# History Lab: Chiến tranh thế giới thứ hai
+
+Trang độc lập tại labs/history-world-war-ii/, tập trung vào chiến sự và sự mở rộng chiếm đóng tại châu Âu trong giai đoạn 1939–1942.
+
+## Bản đồ và quyền sử dụng
+
+Tài sản nền assets/wwii-europe-1939-1941.svg được giữ nguyên từ bản đồ của Historicair, bản tiếng Anh của Arsene842, được lưu trữ trên Wikimedia Commons theo giấy phép CC BY-SA 3.0. Khi phân phối bản đồ, phải giữ ghi công và điều kiện chia sẻ tương tự.
+
+Nguồn: https://commons.wikimedia.org/wiki/File:WWII_in_Europe_1939-1941-en.svg
+
+## Phạm vi dữ liệu
+
+- Bản đồ nền thể hiện châu Âu giai đoạn 1939–1941.
+- Bốn bộ mũi tên 1939, 1940, 1941 và 1942 là lớp tương tác bổ sung. Các mũi tên năm 1942 biểu diễn khái quát hướng tiến công mùa hè của Đức về Stalingrad và Kavkaz.
+- Độ dày mũi tên dùng để phân cấp thứ tự trình bày, không biểu thị quân số hoặc quy mô lực lượng.
+- Các nhóm màu lãnh thổ giữ theo chú giải của bản đồ nền. Đây không phải bản sao bảng màu của Hình 4.3 trong SGK.
+- Việc liên kết một số vùng tô màu với nhãn quốc gia được xác định từ vị trí hình học trên SVG. Cần rà soát thủ công từng vùng trước khi nghiệm thu khoa học.
+
+## Tách biệt với Giai đoạn 1 của SCIAVERSE
+
+Toàn bộ mã và tài sản của History Lab nằm trong thư mục này. Không sửa các tệp nền tảng như index.html, app.js, styles.css, data/fields.json, data/model-registry.json, data/virtual-labs.json, các trang lĩnh vực, quy trình CI hoặc bộ kiểm thử hiện hành.
+
+Nhánh triển khai: feature/history-lab-wwii-phase-1.
+
+Trang chưa được đăng ký vào danh mục sáu lĩnh vực hoặc thanh điều hướng nền tảng. Việc tích hợp điều hướng được để riêng để không làm thay đổi phạm vi Giai đoạn 1 đang thực hiện.
