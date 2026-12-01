@@ -95,7 +95,9 @@
       'text.is-country-label.is-muted{opacity:.32}',
       'text.is-country-label.is-current{fill:#0d5b52!important;stroke:#f3f6f2!important;stroke-width:3!important;font-weight:bold!important}',
       '.attack-arrow{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 760ms cubic-bezier(.2,.75,.25,1),opacity 180ms ease}',
-      '.attack-arrow.is-visible{stroke-dashoffset:0;opacity:1}'
+      '.attack-arrow.is-visible{stroke-dashoffset:0;opacity:1}',
+      '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:#17272a;stroke:#f5f7f5;stroke-width:4px;paint-order:stroke;opacity:0;transition:opacity 180ms ease}',
+      '.attack-arrow-label.is-visible{opacity:1}'
     ].join('');
     mapRoot.appendChild(style);
   }
@@ -436,25 +438,16 @@
     path.style.strokeDasharray = '1';
     path.style.strokeDashoffset = '1';
 
-    const title = mapDocument.createElementNS('http://www.w3.org/2000/svg','title');
-    title.textContent = eventData.date + ': ' + eventData.label;
-    path.appendChild(title);
+    path.setAttribute('aria-label',eventData.date + ': ' + eventData.label);
+    let label = null;
     if (eventData.endLabel) {
-      const label = mapDocument.createElementNS('http://www.w3.org/2000/svg','text');
+      label = mapDocument.createElementNS('http://www.w3.org/2000/svg','text');
+      label.setAttribute('class','attack-arrow-label');
       label.setAttribute('x',String(end.x + 12));
       label.setAttribute('y',String(end.y - 12));
-      label.setAttribute('font-family','Arial, sans-serif');
-      label.setAttribute('font-size','18');
-      label.setAttribute('font-weight','bold');
-      label.setAttribute('fill','#17272a');
-      label.setAttribute('stroke','#f5f7f5');
-      label.setAttribute('stroke-width','4');
-      label.setAttribute('paint-order','stroke');
       label.textContent = eventData.endLabel;
-      path.dataset.endLabel = eventData.endLabel;
-      path.appendChild(label);
     }
-    return path;
+    return {path,label};
   }
 
   function clearArrowTimers() {
@@ -486,16 +479,19 @@
     });
 
     events.forEach((eventData,index) => {
-      const path = arrowPath(eventData);
-      if (!path) return;
-      arrowLayer.appendChild(path);
+      const arrow = arrowPath(eventData);
+      if (!arrow) return;
+      arrowLayer.appendChild(arrow.path);
+      if (arrow.label) arrowLayer.appendChild(arrow.label);
       if (reducedMotion.matches) {
-        path.classList.add('is-visible');
-        path.style.strokeDashoffset = '0';
+        arrow.path.classList.add('is-visible');
+        arrow.path.style.strokeDashoffset = '0';
+        if (arrow.label) arrow.label.classList.add('is-visible');
       } else {
         const timer = window.setTimeout(() => {
-          path.classList.add('is-visible');
-          path.style.strokeDashoffset = '0';
+          arrow.path.classList.add('is-visible');
+          arrow.path.style.strokeDashoffset = '0';
+          if (arrow.label) arrow.label.classList.add('is-visible');
         },index * 540 + 80);
         arrowTimers.push(timer);
       }
