@@ -23,5 +23,6 @@
   "lu-quet": "docs/audits/flash-flood.md",
   "sat-lo-dat": "docs/audits/landslide.md",
   "xam-nhap-man": "docs/audits/saltwater-intrusion.md",
-  "nuoc-bien-dang": "docs/audits/sea-level-rise.md"
+  "nuoc-bien-dang": "docs/audits/sea-level-rise.md",
+  "ngay-va-dem": "docs/audits/day-night.md"
 }
