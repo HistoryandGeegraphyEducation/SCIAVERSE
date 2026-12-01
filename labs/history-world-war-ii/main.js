@@ -109,7 +109,7 @@
       'text.is-country-label.is-hidden-context{display:none}',
       '@keyframes history-arrow-draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}',
       '@keyframes history-arrow-flow{to{stroke-dashoffset:-32}}',
-      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label{animation:none!important;transition:none!important}}'
+      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label,.attack-arrow-flow{animation:none!important;transition:none!important}}'
     ].join('');
     mapRoot.appendChild(style);
   }
@@ -462,6 +462,8 @@
 
     territorySelect.addEventListener('change',syncTerritorySelection);
     eventSelect.addEventListener('change',syncEventSelection);
+
+    reducedMotion.addEventListener?.('change',applyArrowState);
 
     soundToggle.addEventListener('click',() => {
       soundEnabled = !soundEnabled;
