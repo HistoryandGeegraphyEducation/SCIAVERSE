@@ -87,3 +87,8 @@ Nếu biểu thức trong arccos nằm ngoài miền [-1, 1], mô hình phân lo
 ## 8. Kết quả kiểm tra
 
 Chờ workflow SCIAVERSE validation trên commit triển khai. Không thay đổi trạng thái khoa học khi kiểm thử kỹ thuật đạt.
+
+
+## Kết quả xác minh kỹ thuật — 01/12/2026
+
+Các tương tác ngày đêm và trạng thái biên được xác minh trong browser smoke. Trang thuộc bộ 43 mô hình đã qua browser smoke ở bốn kích thước và 43 nhóm tương tác trên commit `48b177658a72108864b1dd5f7360c22e24e5564b`. Validation [46565801530](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565801530) và GitHub Pages [46565800165](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565800165) đều thành công. Không thực hiện kiểm chứng Android vật lý theo phạm vi đã thống nhất. Trạng thái khoa học không thay đổi.
