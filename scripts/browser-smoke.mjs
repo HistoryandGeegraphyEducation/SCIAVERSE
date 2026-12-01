@@ -294,12 +294,12 @@ try{
   assert.equal(await aModelPage.locator('#climateRainDays').textContent(),'18,0 ngày');
 
   await aModelPage.goto(base+'/simulations/biology/food-web/index.html',{waitUntil:'domcontentloaded'});
-  await aModelPage.waitForSelector('#foodWebDesktop .food-web-node',{timeout:10000});
-  assert.equal(await aModelPage.locator('#foodWebDesktop .food-web-node').count(),10);
+  await aModelPage.waitForSelector('#foodWebMobile .food-web-node',{timeout:10000});
+  assert.equal(await aModelPage.locator('#foodWebMobile .food-web-node').count(),10);
   await aModelPage.locator('#foodWebSpecies button[data-species="grass"]').click();
-  assert.equal(await aModelPage.locator('#foodWebDesktop [data-species="grass"]').getAttribute('aria-pressed'),'false');
+  assert.equal(await aModelPage.locator('#foodWebMobile [data-species="grass"]').getAttribute('aria-pressed'),'false');
   await aModelPage.locator('#foodWebReset').click();
-  assert.equal(await aModelPage.locator('#foodWebDesktop [data-species="grass"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await aModelPage.locator('#foodWebMobile [data-species="grass"]').getAttribute('aria-pressed'),'true');
   await aModelPage.locator('#producerEnergy').evaluate(element=>{element.value='15000';element.dispatchEvent(new Event('input',{bubbles:true}));});
   await aModelPage.locator('#transferEfficiency').evaluate(element=>{element.value='20';element.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.equal(await aModelPage.locator('#energyPrimary').textContent(),'3.000');
