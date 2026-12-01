@@ -7,7 +7,7 @@
     "sourcePath": "js/sims/geo-01-coordinates/main.js",
     "implementationType": "independent-module",
     "scientificStatus": "validated",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Đã dựng pilot độc lập. Kiểm thử Chromium xác nhận WebGL, nhập tọa độ, xử lý hai cực và đặt lại điểm. Đang kiểm tra tải texture NASA trong browser smoke; kiểm chứng Android vật lý được loại khỏi phạm vi theo quyết định của chủ dự án. Mô hình cầu giản lược, không thay thế tọa độ trắc địa WGS 84.",
     "implementationPath": "simulations/geography/coordinates/index.html",
     "acceptanceRecord": {
@@ -113,7 +113,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "shared-catalog",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Pilot SCIAVERSE độc lập dùng góc giờ, xích vĩ Mặt Trời và vĩ độ để tính độ cao Mặt Trời, giờ mọc/lặn hình học và thời lượng ban ngày; dùng công thức xích vĩ xấp xỉ NOAA. Chưa nghiệm thu khoa học; không tính khúc xạ, múi giờ hoặc chạng vạng khí quyển.",
     "implementationPath": "simulations/astronomy/day-night/index.html",
     "sciaversePath": "simulations/astronomy/day-night/main.js"
@@ -126,7 +126,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình múi giờ lí thuyết 15° theo kinh độ, giờ Mặt Trời trung bình và giờ dân sự theo IANA. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/time-zones/index.html",
     "sciaversePath": "simulations/earth/time-zones/main.js"
@@ -152,7 +152,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình chuyển động quỹ đạo tròn giản lược, trục nghiêng 23,44° và xích vĩ Mặt Trời gần đúng. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/seasons/index.html",
     "sciaversePath": "simulations/earth/seasons/main.js"
@@ -178,7 +178,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Tính phương vị đường tròn lớn, khoảng cách cầu và hiệu chỉnh độ từ thiên do người dùng nhập. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/field-orientation/index.html",
     "sciaversePath": "simulations/earth/field-orientation/main.js"
@@ -273,7 +273,7 @@
     "sourcePath": "js/sims/geo-processes.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình cân bằng địa chuyển lí tưởng với tham số Coriolis, chênh lệch áp suất và khoảng cách vùng áp. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/pressure-wind/index.html",
     "sciaversePath": "simulations/earth/pressure-wind/main.js"
@@ -286,7 +286,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình nâng khối khí, suất giảm nhiệt đoạn nhiệt khô, mực ngưng kết nâng và giới hạn hình thành mưa. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/clouds-rain/index.html",
     "sciaversePath": "simulations/earth/clouds-rain/main.js"
@@ -299,7 +299,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Thí nghiệm số dùng công thức Magnus để tính điểm sương và điều kiện ngưng tụ trên bề mặt lạnh. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/condensation/index.html",
     "sciaversePath": "simulations/earth/condensation/main.js"
@@ -312,7 +312,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình cân bằng năng lượng một lớp khí quyển xám; tham số phát xạ hồng ngoại không quy đổi trực tiếp thành CO2. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/greenhouse/index.html",
     "sciaversePath": "simulations/earth/greenhouse/main.js"
@@ -325,7 +325,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Biểu đồ dữ liệu chuẩn khí hậu WMO 1991–2020 tại Thành phố Hồ Chí Minh; không phải dự báo. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/climate-chart/index.html",
     "sciaversePath": "simulations/earth/climate-chart/main.js"
@@ -351,7 +351,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình cân bằng khối lượng sông băng từ tích tụ và bào mòn; không suy ra tốc độ đầu băng. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/glacier/index.html",
     "sciaversePath": "simulations/earth/glacier/main.js"
@@ -364,7 +364,7 @@
     "sourcePath": "js/sims/geo-processes.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Ba mô hình riêng: sóng nước sâu, thủy triều điều hòa M2 và vectơ dòng biển do người dùng nhập. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/ocean-motion/index.html",
     "sciaversePath": "simulations/earth/ocean-motion/main.js"
@@ -377,7 +377,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình CLORPT và mặt cắt đất; điều khiển xói mòn chỉ có ý nghĩa trực quan định tính. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/soil/index.html",
     "sciaversePath": "simulations/earth/soil/main.js"
@@ -390,7 +390,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Pilot SCIAVERSE độc lập; có đặc tả khoa học, giả định và giới hạn trong hồ sơ kiểm tra. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/biology/food-web/index.html",
     "sciaversePath": "simulations/biology/food-web/main.js"
@@ -403,7 +403,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Pilot SCIAVERSE độc lập; có đặc tả khoa học, giả định và giới hạn trong hồ sơ kiểm tra. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/biology/rainforest/index.html",
     "sciaversePath": "simulations/biology/rainforest/main.js"
@@ -416,7 +416,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình 3D vĩ tuyến và các đới vĩ độ khái quát; không coi vĩ độ là yếu tố duy nhất quyết định biome. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/latitude-landscape/index.html",
     "sciaversePath": "simulations/earth/latitude-landscape/main.js"
@@ -429,7 +429,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Dữ liệu dân số khu vực UN 2024 và mật độ quốc gia World Bank 2024; phân biệt tổng dân số với mật độ. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/population/index.html",
     "sciaversePath": "simulations/earth/population/main.js"
@@ -442,7 +442,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Kịch bản lớp phủ đất trước/sau do người dùng chọn; lưới minh họa, không phải bản đồ hiện trạng. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/land-change/index.html",
     "sciaversePath": "simulations/earth/land-change/main.js"
@@ -455,7 +455,7 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "sciaverse-pilot-in-progress",
+    "implementationStatus": "verified-in-build",
     "notes": "Mô hình logistic trữ lượng tái tạo và suy giảm tuyến tính tài nguyên không tái tạo; đơn vị giả định. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
     "implementationPath": "simulations/earth/sustainable-resources/index.html",
     "sciaversePath": "simulations/earth/sustainable-resources/main.js"
