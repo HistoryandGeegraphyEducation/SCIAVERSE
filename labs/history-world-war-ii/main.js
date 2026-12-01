@@ -99,7 +99,8 @@
       '.attack-arrow{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 760ms cubic-bezier(.2,.75,.25,1),opacity 180ms ease}',
       '.attack-arrow.is-visible{stroke-dashoffset:0;opacity:1}',
       '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:#17272a;stroke:#f5f7f5;stroke-width:4px;paint-order:stroke;opacity:0;transition:opacity 180ms ease}',
-      '.attack-arrow-label.is-visible{opacity:1}'
+      '.attack-arrow-label.is-visible{opacity:1}',
+      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label{transition:none!important}}'
     ].join('');
     mapRoot.appendChild(style);
   }
@@ -261,6 +262,7 @@
     mapDocument.querySelectorAll('text.is-country-label').forEach(label => {
       label.classList.add('is-muted');
       label.classList.remove('is-current');
+      label.setAttribute('aria-pressed','false');
     });
 
     const group = countriesByCategory.get(activeCategory);
@@ -282,6 +284,7 @@
     });
     country.label.classList.remove('is-muted');
     country.label.classList.add('is-current');
+    country.label.setAttribute('aria-pressed','true');
 
     countryList.querySelectorAll('button').forEach(button => {
       const selected = button.dataset.country === country.key;
