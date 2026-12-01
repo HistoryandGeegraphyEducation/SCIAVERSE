@@ -12,7 +12,7 @@
 
   const categories = [
     { fill:'#a9c98e', name:'Nước trung lập', keys:['SWEDEN','SWITZERLAND','SPAIN','PORTUGAL','IRELAND','TÜRKIYE'] },
-    { fill:'#efb17e', name:'Những vùng bị phát xít Đức chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ROMANIA','BULGARIA','ESTONIA','LATVIA','LITHUANIA'] },
+    { fill:'#efb17e', name:'Những vùng bị phát xít Đức chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ROMANIA','BULGARIA'] },
     { fill:'#9da3a5', name:'Lãnh thổ Đức, Italia và đồng minh của Đức trước chiến tranh', keys:['GERMANY','ITALY','FINLAND','SLOVAKIA','HUNGARY','ALBANIA','AUSTRIA','CZECHOSLOVAKIA'] }
   ];
 
@@ -128,10 +128,7 @@
       const element = mapDocument.getElementById(id);
       if (element) element.style.display = 'none';
     });
-    ['path3165','path7084'].forEach(id => {
-      const border = mapDocument.getElementById(id);
-      if (border) border.classList.add('historical-border');
-    });
+
 
     const arrowFills = new Set([
       '#a01a1e','#ae731f','#92862a','#928731','#9f292c',
@@ -142,7 +139,11 @@
       const fill = fillOf(path);
       const style = path.getAttribute('style') || '';
       const stroke = (style.match(/(?:^|;)\s*stroke:\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
-      if (arrowFills.has(fill)) path.style.display = 'none';
+      if (arrowFills.has(fill)) {
+        path.style.display = 'none';
+      } else if (fill === 'none' && stroke === '#787878') {
+        path.classList.add('historical-border');
+      }
     });
   }
 
@@ -312,7 +313,7 @@
       const motion=mapDocument.createElementNS('http://www.w3.org/2000/svg','animateMotion');
       motion.setAttribute('dur',eventData.routeType==='sea'?'2.8s':'2.1s');
       motion.setAttribute('repeatCount','indefinite');
-      motion.setAttribute('begin','indefinite');
+      motion.setAttribute('begin','0s');
       const motionPath=mapDocument.createElementNS('http://www.w3.org/2000/svg','mpath');
       motionPath.setAttributeNS('http://www.w3.org/1999/xlink','href','#'+arrow.path.id);
       motion.appendChild(motionPath);
