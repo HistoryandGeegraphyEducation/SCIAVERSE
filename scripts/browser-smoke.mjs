@@ -82,6 +82,23 @@ try{
   }
   await modelPage.close();
 
+  const fieldData=JSON.parse(fs.readFileSync(path.join(root,'data/fields.json'),'utf8'));
+  const fieldRegistry=JSON.parse(fs.readFileSync(path.join(root,'data/model-registry.json'),'utf8'));
+  const fieldLabs=JSON.parse(fs.readFileSync(path.join(root,'data/virtual-labs.json'),'utf8'));
+  const fieldPage=await browser.newPage({viewport:{width:390,height:844}});
+  for(const field of fieldData){
+    for(const width of [320,360,390,430]){
+      const metrics=await inspect(fieldPage,'/field.html?id='+encodeURIComponent(field.id),width,844);
+      assert.ok(metrics.title.includes(field.name),'field title must match the selected discipline');
+      assert.equal(await fieldPage.locator('.field-profile-block').count(),7,'field-specific science profile must render all seven content groups');
+      const displayed=await fieldPage.locator('#fieldModels a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
+      const expected=fieldRegistry.filter(model=>model.fieldId===field.id&&model.scientificStatus==='validated'&&model.implementationStatus==='verified-in-build').map(model=>model.implementationPath)
+        .concat(fieldLabs.filter(lab=>lab.fieldId===field.id&&lab.implementationPath).map(lab=>lab.implementationPath));
+      assert.deepEqual(displayed.sort(),expected.sort(),'field page must show only accepted models and implemented labs: '+field.id);
+    }
+  }
+  await fieldPage.close();
+
   const aModelPage=await browser.newPage({viewport:{width:390,height:844}});
   await aModelPage.goto(base+'/simulations/astronomy/solar-system/index.html',{waitUntil:'domcontentloaded'});
   await aModelPage.waitForFunction(()=>document.querySelector('#solarLoading')?.hidden===true,{timeout:30000});
