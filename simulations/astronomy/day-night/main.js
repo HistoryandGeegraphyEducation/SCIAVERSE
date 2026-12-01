@@ -224,7 +224,7 @@
         return;
       }
       texture = loadedTexture;
-      texture.colorSpace = T.SRGBColorSpace || texture.colorSpace;
+      if (T.sRGBEncoding) texture.encoding = T.sRGBEncoding;
       earth.material.map = texture;
       earth.material.color.set(0xffffff);
       earth.material.needsUpdate = true;
