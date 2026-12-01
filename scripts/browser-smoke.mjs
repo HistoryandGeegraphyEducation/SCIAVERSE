@@ -766,7 +766,7 @@ try{
   await touchPage.waitForFunction(()=>document.querySelector('#solarPlay')?.getAttribute('aria-pressed')==='false',{timeout:30000});
   assert.equal(touchErrors.length,0,'touch interaction page errors: '+touchErrors.join(' | '));
   await touchContext.close();
-  console.log('Browser smoke test passed: 35 model pages at 4 widths with advanced content, keyboard focus and reduced motion; 35 model-specific interaction checks; 6 field pages and 6 key pages at 4 widths, live data analysis, lab and 3D controls, touch input.');
+  console.log('Browser smoke test passed: 43 model pages at 4 widths with advanced content, keyboard focus and reduced motion; 43 model-specific interaction checks; 6 field pages and 6 key pages at 4 widths, live data analysis, lab and 3D controls, touch input.');
 }finally{
   await browser.close();
   await new Promise(resolve=>server.close(resolve));
