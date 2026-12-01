@@ -223,3 +223,14 @@ Các bài kiểm tra Registry và browser smoke cho sáu trang lĩnh vực đã 
 Đã tạo mô hình 3D ngày và đêm với điều khiển giờ Mặt Trời địa phương, vĩ độ và ngày trong năm. Mô hình tính xích vĩ Mặt Trời theo công thức xấp xỉ NOAA, độ cao Mặt Trời, giờ mọc/lặn hình học, thời lượng ban ngày và trạng thái ngày cực/đêm cực. Hồ sơ khoa học: [day-night.md](day-night.md).
 
 Trạng thái Registry: `scientificStatus: not-reviewed`, `implementationStatus: sciaverse-pilot-in-progress`. Bộ kiểm thử browser đã bổ sung các trường hợp xích đạo gần xuân phân, ngày cực và đêm cực; chưa ghi nhận đạt cho đến khi workflow mới chạy xong.
+
+
+## Cập nhật Đợt 3 — Hai pilot Sinh học
+
+Đã tạo:
+- `simulations/biology/food-web/`: mạng lưới quan hệ dinh dưỡng và phép tính năng lượng theo tham số người dùng đặt.
+- `simulations/biology/rainforest/`: mô hình 3D bốn tầng rừng, chọn tầng, điều khiển độ dày tán định tính và hiệu ứng mưa.
+
+Đã thêm hồ sơ riêng `docs/audits/food-web.md` và `docs/audits/rainforest.md`, đăng ký hai đường dẫn và liên kết hồ sơ trong `data/model-knowledge-index.json`. Bộ browser smoke đã bổ sung kiểm tra mắt xích, dòng năng lượng, bốn tầng rừng, điều khiển tán và mưa.
+
+Trạng thái khoa học của hai mô hình là `not-reviewed`; trạng thái kỹ thuật là `sciaverse-pilot-in-progress` cho đến khi CI mới xác nhận. Hàng đợi triển khai duy nhất còn 15 mô hình.
