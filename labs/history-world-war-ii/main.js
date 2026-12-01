@@ -147,15 +147,22 @@
         borderPaths.push(path);
       }
     });
-    borderPaths.forEach(path => {
+    const boundaryOverlay = mapDocument.createElementNS('http://www.w3.org/2000/svg','g');
+    boundaryOverlay.setAttribute('id','historical-boundary-overlay');
+    boundaryOverlay.setAttribute('pointer-events','none');
+    borderPaths.forEach(sourcePath => {
       try {
-        const relative = mapLayer.getCTM().inverse().multiply(path.getCTM());
+        const path = sourcePath.cloneNode(true);
+        const relative = mapRoot.getCTM().inverse().multiply(sourcePath.getCTM());
         path.setAttribute('transform',
           'matrix(' + [relative.a,relative.b,relative.c,relative.d,relative.e,relative.f].join(' ') + ')');
-        path.classList.add('historical-border');
-        mapLayer.appendChild(path);
+        path.setAttribute('class','historical-border');
+        path.setAttribute('style',
+          'fill:none!important;stroke:#45413b!important;stroke-width:2.8px!important;stroke-linecap:round!important;stroke-linejoin:round!important;stroke-opacity:1!important;opacity:1!important;display:inline!important;visibility:visible!important;vector-effect:non-scaling-stroke');
+        boundaryOverlay.appendChild(path);
       } catch {}
     });
+    mapRoot.appendChild(boundaryOverlay);
   }
 
   function translateMapLabels() {
