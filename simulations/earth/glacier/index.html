@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Khảo sát vùng tích tụ, vùng bào mòn và cân bằng khối lượng của sông băng."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Quá trình hình thành và vận động của băng hà</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#glacierMain">Bỏ qua điều hướng</a><header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main glacier-main" id="glacierMain"><header class="model-intro"><h1>Quá trình hình thành và vận động của băng hà</h1><p>Khảo sát tích tụ tuyết, biến đổi thành băng, dòng chảy băng và quá trình mất khối lượng ở vùng thấp.</p></header>
+<section class="model-layout"><div class="model-visual">
+<svg id="glacierDiagram" viewBox="0 0 760 410" role="img" aria-label="Mặt cắt sông băng với vùng tích tụ, đường cân bằng và vùng bào mòn">
+<path d="M0 320L120 245L230 120L320 165L425 205L550 270L760 330V410H0Z" fill="#5b5c50"/>
+<path d="M0 320L120 245L230 120L320 165L425 205L550 270L760 330" fill="none" stroke="#9caa91" stroke-width="4"/>
+<path d="M120 245L230 120L320 165L425 205L550 270L650 302L760 330L760 370L650 345L550 315L425 265L320 225L230 180L160 270Z" fill="#8fc3d2" opacity=".88"/>
+<path d="M120 245L230 120L320 165L360 182L310 203L230 180L160 270Z" fill="#e2edf0" opacity=".85"/>
+<path d="M425 205L550 270L650 302L760 330L760 370L650 345L550 315L425 265Z" fill="#77aabd"/>
+<path d="M385 150V310" stroke="#f0c879" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="190" y="68" fill="#edf4f1" font-size="15" text-anchor="middle">Vùng tích tụ</text><text x="570" y="210" fill="#edf4f1" font-size="15" text-anchor="middle">Vùng bào mòn</text>
+<text x="385" y="136" fill="#f0d3a2" font-size="12" text-anchor="middle">Đường cân bằng</text>
+<path d="M285 220Q400 245 520 295" stroke="#edf4f1" stroke-width="3" fill="none" stroke-dasharray="9 6"/>
+<path d="M510 282L527 299L503 301" fill="none" stroke="#edf4f1" stroke-width="3"/>
+<text x="420" y="350" fill="#edf4f1" font-size="13" text-anchor="middle">Hướng dòng chảy của băng</text>
+<g id="glacierSnowfall" stroke="#eaf4f6" stroke-width="3" stroke-linecap="round"><path d="M145 45v12M165 28v12M190 48v12M220 20v12M250 42v12"/></g>
+<g id="glacierMelt" stroke="#8fc3d2" stroke-width="3" stroke-linecap="round"><path d="M570 250v18M600 266v18M630 280v18M660 293v18"/></g>
+</svg>
+<div class="glacier-results"><div class="model-result"><small>Cân bằng khối lượng năm</small><strong id="glacierBalance">—</strong></div><div class="model-result"><small>Trạng thái khối lượng</small><strong id="glacierState">—</strong></div></div>
+</div>
+<aside class="model-panel"><h2>Điều kiện khí hậu</h2>
+<div class="model-control"><label for="glacierAccumulation"><span>Tích tụ tuyết</span><output id="glacierAccumulationValue" for="glacierAccumulation">1,5 m w.e./năm</output></label><input id="glacierAccumulation" type="range" min="0" max="4" step="0.1" value="1.5"></div>
+<div class="model-control"><label for="glacierAblation"><span>Bào mòn / tan chảy</span><output id="glacierAblationValue" for="glacierAblation">2,0 m w.e./năm</output></label><input id="glacierAblation" type="range" min="0" max="4" step="0.1" value="2"></div>
+<p class="glacier-note">w.e. là độ sâu tương đương nước. Cân bằng khối lượng bằng tích tụ trừ bào mòn. Dấu cân bằng không trực tiếp cho biết tốc độ dịch chuyển đầu băng.</p>
+</aside></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://nsidc.org/learn/parts-cryosphere/glaciers" target="_blank" rel="noopener noreferrer">NSIDC — Glaciers</a>; <a href="https://www.usgs.gov/programs/ecosystems-land-change-science-program/science/mass-balance-methods-measuring-glacier" target="_blank" rel="noopener noreferrer">USGS — Mass Balance Methods</a>; <a href="https://public.wmo.int/themes/glaciers-and-ice-caps" target="_blank" rel="noopener noreferrer">WMO — Glaciers and Ice Caps</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth2" defer></script></body></html>
