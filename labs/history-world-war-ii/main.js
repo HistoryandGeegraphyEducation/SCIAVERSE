@@ -67,6 +67,7 @@
   let arrowLayer = null;
   let countryCenters = new Map();
   let countriesByCategory = new Map();
+  let categoriesByCountry = new Map();
   let arrowElements = new Map();
   const selectedCategories = new Set();
   const selectedEvents = new Set();
@@ -219,6 +220,11 @@
     });
 
     countriesByCategory = groups;
+    categoriesByCountry = new Map();
+    groups.forEach((group,fill) => group.forEach((country,key) => {
+      if (!categoriesByCountry.has(key)) categoriesByCountry.set(key,new Set());
+      categoriesByCountry.get(key).add(fill);
+    }));
     countryCenters = new Map(labels.map(label => [label.key,label.center]));
 
     const mappedKeys = new Set([...groups.values()].flatMap(group => [...group.keys()]));
@@ -284,8 +290,8 @@
 
     mapDocument.querySelectorAll('text.is-country-label').forEach(label => {
       const key = label.getAttribute('data-country-key');
-      const category = [...countriesByCategory.entries()].find(([,group]) => group.has(key))?.[0];
-      const selected = category ? selectedCategories.has(category) : false;
+      const categoryFills = categoriesByCountry.get(key) || new Set();
+      const selected = [...categoryFills].some(fill => selectedCategories.has(fill));
       label.classList.toggle('is-dimmed',hasSelection && !selected);
       label.classList.toggle('is-highlighted',selected);
       label.classList.toggle('is-country-focus',key === selectedCountryKey);
