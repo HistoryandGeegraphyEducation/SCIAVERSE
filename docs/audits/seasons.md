@@ -1,7 +1,7 @@
 # Sự hình thành bốn mùa — Phiếu đặc tả và kiểm tra
 
 Trạng thái khoa học: `not-reviewed`  
-Trạng thái kỹ thuật: `sciaverse-pilot-in-progress`  
+Trạng thái kỹ thuật: `verified-in-build`  
 Lĩnh vực chính: Trái Đất và môi trường
 
 ## Cơ sở khoa học
@@ -31,3 +31,8 @@ trong đó `n` là thứ tự ngày trong năm. Đây là xấp xỉ hình học
 ## Kiểm thử
 
 Chọn ngày 172 phải cho bán cầu Bắc mùa hạ và bán cầu Nam mùa đông; ngày 355 cho kết quả ngược lại. Mốc 80 và 266 cho xích vĩ gần 0°. Kiểm tra WebGL, responsive, bàn phím và cleanup.
+
+
+## Kết quả xác minh kỹ thuật — 01/12/2026
+
+Các mốc hạ chí và đông chí cho mùa đối nghịch ở hai bán cầu; kiểm thử 3D và responsive đạt trong browser smoke. Trang thuộc bộ 43 mô hình đã qua browser smoke ở bốn kích thước và 43 nhóm tương tác trên commit `48b177658a72108864b1dd5f7360c22e24e5564b`. Validation [46565801530](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565801530) và GitHub Pages [46565800165](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565800165) đều thành công. Không thực hiện kiểm chứng Android vật lý theo phạm vi đã thống nhất. Trạng thái khoa học không thay đổi.
