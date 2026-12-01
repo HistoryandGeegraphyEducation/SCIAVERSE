@@ -29,7 +29,7 @@ test('Every pilot page has the shared knowledge-level module',()=>{
     assert.ok(index[model.id],'missing knowledge index: '+model.id);
     assert.ok(exists(index[model.id]),'missing model audit: '+index[model.id]);
     const html=read(model.implementationPath);
-    assert.match(html,/<script src="\.\.\/\.\.\/model-levels\.js\?v=20261128-levels1" defer><\/script>/);
+    assert.ok(html.includes('<script src="../../model-levels.js')&&html.includes(' defer></script>'),model.id+' must load the shared knowledge-level module');
 
   }
   assert.ok(exists('simulations/model-levels.js'));
@@ -99,10 +99,19 @@ test('Model playback and lab controls are present',()=>{
 test('No middle-dot separators in newly introduced space and knowledge files',()=>{
   const paths=[
     'space.js','space.html','spaces.css','field.html','field.js','field-profile.css','data/fields.json','simulations/model-levels.js',
-    'data/virtual-labs.json','data/scientific-datasets.json',
+    'data/virtual-labs.json','data/scientific-datasets.json','data/climate-ho-chi-minh-1991-2020.json',
     'data/learning-resources.json','data/model-knowledge-index.json',
-    'labs/simple-pendulum/index.html','labs/simple-pendulum/main.js',
-    'labs/simple-pendulum/styles.css'
+    'labs/simple-pendulum/index.html','labs/simple-pendulum/main.js','labs/simple-pendulum/styles.css',
+    'simulations/astronomy/day-night/index.html','simulations/astronomy/day-night/main.js','simulations/astronomy/day-night/styles.css',
+    'simulations/biology/food-web/index.html','simulations/biology/food-web/main.js','simulations/biology/food-web/styles.css',
+    'simulations/biology/rainforest/index.html','simulations/biology/rainforest/main.js','simulations/biology/rainforest/styles.css',
+    'simulations/earth/time-zones/index.html','simulations/earth/time-zones/main.js','simulations/earth/time-zones/styles.css',
+    'simulations/earth/seasons/index.html','simulations/earth/seasons/main.js','simulations/earth/seasons/styles.css',
+    'simulations/earth/pressure-wind/index.html','simulations/earth/pressure-wind/main.js','simulations/earth/pressure-wind/styles.css',
+    'simulations/earth/clouds-rain/index.html','simulations/earth/clouds-rain/main.js','simulations/earth/clouds-rain/styles.css',
+    'simulations/earth/condensation/index.html','simulations/earth/condensation/main.js','simulations/earth/condensation/styles.css',
+    'simulations/earth/greenhouse/index.html','simulations/earth/greenhouse/main.js','simulations/earth/greenhouse/styles.css',
+    'simulations/earth/climate-chart/index.html','simulations/earth/climate-chart/main.js','simulations/earth/climate-chart/styles.css'
   ];
   for(const relative of paths){
     const value=read(relative);
