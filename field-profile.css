@@ -1,0 +1,9 @@
+.field-profile{margin:24px 0 36px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.field-profile>h2{margin:0 0 18px;font-size:clamp(20px,2.4vw,26px);font-weight:500}
+#fieldProfileContent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.field-profile-block{min-width:0;padding-top:12px;border-top:1px solid var(--line)}
+.field-profile-block h3{margin:0 0 8px;font-size:16px;font-weight:500}
+.field-profile-block p,.field-profile-list{margin:0;color:var(--text-soft);font-size:15px;line-height:1.65}
+.field-profile-list{padding-left:20px}
+.field-profile-list li+li{margin-top:4px}
+@media(max-width:680px){.field-profile{margin:20px 0 28px;padding:16px 0}.field-profile>h2{margin-bottom:14px}#fieldProfileContent{grid-template-columns:1fr;gap:14px}.field-profile-block{padding-top:10px}.field-profile-block p,.field-profile-list{font-size:14px}}
