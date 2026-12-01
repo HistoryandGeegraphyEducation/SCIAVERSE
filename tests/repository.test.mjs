@@ -99,7 +99,7 @@ test('Model playback and lab controls are present',()=>{
 test('No middle-dot separators in newly introduced space and knowledge files',()=>{
   const paths=[
     'space.js','space.html','spaces.css','field.html','field.js','field-profile.css','data/fields.json','simulations/model-levels.js',
-    'data/virtual-labs.json','data/scientific-datasets.json','data/climate-ho-chi-minh-1991-2020.json',
+    'data/virtual-labs.json','data/scientific-datasets.json','data/climate-ho-chi-minh-1991-2020.json','data/population-regions-2024.json','data/population-density-2024.json',
     'data/learning-resources.json','data/model-knowledge-index.json',
     'labs/simple-pendulum/index.html','labs/simple-pendulum/main.js','labs/simple-pendulum/styles.css',
     'simulations/astronomy/day-night/index.html','simulations/astronomy/day-night/main.js','simulations/astronomy/day-night/styles.css',
@@ -114,7 +114,12 @@ test('No middle-dot separators in newly introduced space and knowledge files',()
     'simulations/earth/climate-chart/index.html','simulations/earth/climate-chart/main.js','simulations/earth/climate-chart/styles.css',
 'simulations/earth/glacier/index.html','simulations/earth/glacier/main.js','simulations/earth/glacier/styles.css',
     'simulations/earth/ocean-motion/index.html','simulations/earth/ocean-motion/main.js','simulations/earth/ocean-motion/styles.css',
-    'simulations/earth/soil/index.html','simulations/earth/soil/main.js','simulations/earth/soil/styles.css'
+    'simulations/earth/soil/index.html','simulations/earth/soil/main.js','simulations/earth/soil/styles.css',
+    'simulations/earth/field-orientation/index.html','simulations/earth/field-orientation/main.js','simulations/earth/field-orientation/styles.css',
+    'simulations/earth/latitude-landscape/index.html','simulations/earth/latitude-landscape/main.js','simulations/earth/latitude-landscape/styles.css',
+    'simulations/earth/population/index.html','simulations/earth/population/main.js','simulations/earth/population/styles.css',
+    'simulations/earth/land-change/index.html','simulations/earth/land-change/main.js','simulations/earth/land-change/styles.css',
+    'simulations/earth/sustainable-resources/index.html','simulations/earth/sustainable-resources/main.js','simulations/earth/sustainable-resources/styles.css'
   ];
   for(const relative of paths){
     const value=read(relative);
@@ -206,7 +211,7 @@ test('Superseded Registry entries resolve to one existing implementation',()=>{
     assert.equal(model.implementationPath,undefined);
   }
   const pending=registry.filter(model=>model.implementationStatus==='not-migrated'&&!model.supersededBy);
-  assert.equal(pending.length,5,'pending implementation count must exclude superseded aliases');
+  assert.equal(pending.length,0,'pending implementation count must exclude superseded aliases');
 });
 
 
@@ -220,4 +225,18 @@ test('Ho Chi Minh City climate normals retain source metadata and all months',()
   assert.equal(september.tmax,32.6);
   assert.equal(september.precipitation,273.0);
   assert.equal(september.rainDays,18.0);
+});
+
+
+test('Population datasets retain source metadata and internally consistent regional totals',()=>{
+  const regions=json('data/population-regions-2024.json');
+  const density=json('data/population-density-2024.json');
+  assert.equal(regions.year,2024);
+  assert.equal(regions.regions.reduce((sum,item)=>sum+item.population,0),regions.world);
+  assert.equal(regions.regions[1].population,4806898000);
+  assert.match(regions.sourceUrl,/population\.un\.org/);
+  assert.equal(density.year,2024);
+  assert.equal(density.countries.length,10);
+  assert.equal(density.countries.find(item=>item.code==='BGD').density,1333.35);
+  assert.match(density.sourceUrl,/data\.worldbank\.org/);
 });
