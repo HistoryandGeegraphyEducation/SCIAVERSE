@@ -166,6 +166,23 @@
     });
   }
 
+  function localCenterIsNorway(path) {
+    try {
+      const box=path.getBBox();
+      const center=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
+        .matrixTransform(path.getCTM())
+        .matrixTransform(mapLayer.getCTM().inverse());
+      const norway=countryCenters.get('NORWAY');
+      if(!norway) return false;
+      return center.x >= norway.x - 72 &&
+        center.x <= norway.x + 58 &&
+        center.y >= norway.y - 118 &&
+        center.y <= norway.y + 142;
+    } catch {
+      return false;
+    }
+  }
+
   function localCenterIsNorthernPoland(path, polandCenter) {
     try {
       const box=path.getBBox();
@@ -214,6 +231,8 @@
           if(distance<nearest){nearest=distance;owner=label;}
         });
       } catch {}
+      const norwaySector=owner && localCenterIsNorway(path);
+      if(norwaySector) owner=labels.find(label=>label.key==='NORWAY') || owner;
       const polandNorthernSector=owner?.key==='POLAND' && localCenterIsNorthernPoland(path,owner.center);
       const category=polandNorthernSector
         ? categories[2]
