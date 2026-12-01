@@ -972,7 +972,7 @@ Mỗi đợt phải có đặc tả khoa học, đặc tả kỹ thuật, kiểm
 
 Trang lĩnh vực hiển thị hồ sơ theo lĩnh vực được chọn. Danh mục mô hình chỉ hiển thị mô hình đồng thời `validated` và `verified-in-build`; các mô hình `in-review`, pilot hoặc chưa chuyển đổi không xuất hiện như nội dung đã nghiệm thu.
 
-Rà soát Registry phát hiện bản ghi `traidat-tu-quay-quanh-truc` trùng đối tượng với mô hình `traidat` đã có trang triển khai. Bản ghi nguồn được đánh dấu `supersededBy: traidat`; không tạo mô hình thứ hai. Vì vậy hàng đợi có 18 mô hình duy nhất cần triển khai, không phải 19 mô hình mới.
+Rà soát Registry phát hiện bản ghi `traidat-tu-quay-quanh-truc` trùng đối tượng với mô hình `traidat` đã có trang triển khai. Bản ghi nguồn được đánh dấu `supersededBy: traidat`; không tạo mô hình thứ hai. Vì vậy hàng đợi ban đầu có 18 mô hình duy nhất; sau khi triển khai các pilot Thiên văn, Sinh học và Khí quyển–khí hậu, hiện còn 8 mô hình duy nhất chưa có đường dẫn.
 
 
 
