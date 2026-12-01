@@ -194,5 +194,5 @@ test('Superseded Registry entries resolve to one existing implementation',()=>{
     assert.equal(model.implementationPath,undefined);
   }
   const pending=registry.filter(model=>model.implementationStatus==='not-migrated'&&!model.supersededBy);
-  assert.equal(pending.length,18,'pending implementation count must exclude superseded aliases');
+  assert.equal(pending.length,17,'pending implementation count must exclude superseded aliases');
 });
