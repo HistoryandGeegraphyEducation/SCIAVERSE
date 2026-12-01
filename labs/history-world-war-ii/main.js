@@ -232,6 +232,15 @@
       try {
         const layerMatrix=mapLayer.getCTM();
         const pathInverse=path.getCTM().inverse();
+        const box=path.getBBox();
+        const localCenter=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
+          .matrixTransform(path.getCTM())
+          .matrixTransform(mapLayer.getCTM().inverse());
+        let nearestOwner=null;
+        ownershipLabels.forEach(label=>{
+          const distance=Math.hypot(localCenter.x-label.center.x,localCenter.y-label.center.y);
+          if(distance<nearest){nearest=distance;nearestOwner=label;}
+        });
         owner=ownershipLabels.find(label=>{
           try {
             const point=new DOMPoint(label.center.x,label.center.y)
@@ -242,16 +251,8 @@
             return false;
           }
         }) || null;
-        if(!owner){
-          const box=path.getBBox();
-          const localCenter=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
-            .matrixTransform(path.getCTM())
-            .matrixTransform(mapLayer.getCTM().inverse());
-          ownershipLabels.forEach(label=>{
-            const distance=Math.hypot(localCenter.x-label.center.x,localCenter.y-label.center.y);
-            if(distance<nearest){nearest=distance;owner=label;}
-          });
-        }
+        if(['NORWAY','SWEDEN','FINLAND'].includes(nearestOwner?.key)) owner=nearestOwner;
+        if(!owner) owner=nearestOwner;
       } catch {}
       const polandNorthernSector=owner?.key==='POLAND' && localCenterIsNorthernPoland(path,owner.center);
       const category=polandNorthernSector
