@@ -245,6 +245,7 @@
     });
     mapDocument.querySelectorAll('text.is-country-label').forEach(label => {
       label.classList.remove('is-muted','is-current');
+      label.setAttribute('aria-pressed','false');
     });
   }
 
