@@ -57,8 +57,9 @@
       { date:'6-4-1941', label:'Đức tiến công Hy Lạp qua Bulgaria', from:'BULGARIA', to:'GREECE', side:'german', width:2.5, curve:18, priority:5 }
     ],
     1942: [
-      { date:'28-6-1942', label:'Đức mở cuộc tiến công mùa hè hướng Stalingrad', from:'GERMANY', to:'USSR', side:'german', width:5, curve:-18, priority:1, toOffset:{x:178,y:42}, endLabel:'Stalingrad' },
-      { date:'1942', label:'Hướng tiến công về Kavkaz', from:'GERMANY', to:'USSR', side:'german', width:3.4, curve:38, priority:2, toOffset:{x:150,y:150}, endLabel:'Kavkaz' }
+      { date:'28-6-1942', label:'Đức mở cuộc tiến công mùa hè, hướng Voronezh', from:'USSR', to:'USSR', side:'german', width:5, curve:-16, priority:1, fromOffset:{x:-70,y:10}, toOffset:{x:110,y:30}, endLabel:'Voronezh' },
+      { date:'23-7-1942', label:'Hướng tiến công về Stalingrad', from:'USSR', to:'USSR', side:'german', width:4, curve:-12, priority:2, fromOffset:{x:110,y:30}, toOffset:{x:178,y:42}, endLabel:'Stalingrad' },
+      { date:'23-7-1942', label:'Hướng tiến công về Kavkaz', from:'USSR', to:'USSR', side:'german', width:3.2, curve:22, priority:3, fromOffset:{x:110,y:30}, toOffset:{x:150,y:150}, endLabel:'Kavkaz' }
     ]
   };
 
@@ -389,7 +390,7 @@
     const endBase = countryCenters.get(eventData.to);
     if (!startBase || !endBase) return null;
 
-    const start = {x:startBase.x,y:startBase.y};
+    const start = {x:startBase.x + (eventData.fromOffset?.x || 0),y:startBase.y + (eventData.fromOffset?.y || 0)};
     const end = {
       x:endBase.x + (eventData.toOffset?.x || 0),
       y:endBase.y + (eventData.toOffset?.y || 0)
