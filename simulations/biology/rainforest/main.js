@@ -150,7 +150,7 @@
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.BufferAttribute(rainPositions,3));
     rainPoints=new T.Points(geometry,new T.PointsMaterial({color:0xa9c7d5,size:.045,transparent:true,opacity:.7}));
-    rainPoints.visible=false;
+    rainPoints.visible=raining;
     scene.add(rainPoints);
   }
   function updateLayer(id){
@@ -264,6 +264,7 @@
     updateCanopyDensity();
     statusText('Mô hình 3D đã sẵn sàng','ready');
     resize();
+    if(raining&&!frame)frame=requestAnimationFrame(animate);
   }
 
   document.querySelectorAll('[data-layer]').forEach(button=>listen(button,'click',()=>updateLayer(button.dataset.layer)));
