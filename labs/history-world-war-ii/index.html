@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Lược đồ tương tác về chiến sự và sự mở rộng chiếm đóng của Đức tại châu Âu trong giai đoạn 1939–1942.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#10171b">
+  <title>SCIAVERSE — Chiến tranh thế giới thứ hai</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../simulations/model-base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body class="standalone-page history-page">
+  <a class="skip-link" href="#labMain">Bỏ qua điều hướng</a>
+  <header class="standalone-header">
+    <a class="standalone-brand" href="../../index.html#overview">SCIAVERSE</a>
+    <a class="standalone-back" href="../../index.html#overview">Trang chủ</a>
+  </header>
+
+  <main class="standalone-main history-main" id="labMain">
+    <header class="model-intro history-intro">
+      <p class="model-kicker">Phòng Sử học</p>
+      <h1>Chiến tranh thế giới thứ hai</h1>
+      <p>Lược đồ châu Âu, 1939–1942</p>
+    </header>
+
+    <section class="history-workspace" aria-label="Lược đồ tương tác Chiến tranh thế giới thứ hai">
+      <section class="history-map-panel" aria-labelledby="mapHeading">
+        <header class="history-map-heading">
+          <h2 id="mapHeading">Lược đồ châu Âu</h2>
+          <p id="mapStatus" role="status">Đang tải lược đồ</p>
+        </header>
+        <div class="history-map-stage">
+          <object id="mapObject" data="assets/wwii-europe-1939-1941.svg" type="image/svg+xml" aria-label="Bản đồ châu Âu trong Chiến tranh thế giới thứ hai">
+            <p>Không tải được lược đồ.</p>
+          </object>
+        </div>
+      </section>
+
+      <aside class="history-controls" aria-label="Bảng điều khiển bản đồ">
+        <section class="history-control-section" aria-labelledby="territoryHeading">
+          <h2 id="territoryHeading">Lãnh thổ</h2>
+          <div class="territory-controls" id="territoryControls">
+            <button class="territory-choice" type="button" data-category="#df4a4d" aria-pressed="false">
+              <span class="territory-swatch" style="--swatch:#df4a4d"></span>
+              <span>Đức năm 1939</span>
+            </button>
+            <button class="territory-choice" type="button" data-category="#cdc045" aria-pressed="false">
+              <span class="territory-swatch" style="--swatch:#cdc045"></span>
+              <span>Lãnh thổ bị chiếm đóng</span>
+            </button>
+            <button class="territory-choice" type="button" data-category="#ce974a" aria-pressed="false">
+              <span class="territory-swatch" style="--swatch:#ce974a"></span>
+              <span>Đồng minh của Đức</span>
+            </button>
+            <button class="territory-choice" type="button" data-category="#afa239" aria-pressed="false">
+              <span class="territory-swatch" style="--swatch:#afa239"></span>
+              <span>Lãnh thổ Liên Xô sáp nhập</span>
+            </button>
+            <button class="territory-choice" type="button" data-category="#82bd59" aria-pressed="false">
+              <span class="territory-swatch" style="--swatch:#82bd59"></span>
+              <span>Các nước chưa bị Đức đánh bại</span>
+            </button>
+            <button class="territory-choice" type="button" data-category="#e0e0e0" aria-pressed="false">
+              <span class="territory-swatch" style="--swatch:#e0e0e0"></span>
+              <span>Các nước trung lập</span>
+            </button>
+          </div>
+          <div class="country-list" id="countryList" aria-live="polite"></div>
+        </section>
+
+        <section class="history-control-section attack-section" aria-labelledby="attackHeading">
+          <h2 id="attackHeading">Hướng tiến công</h2>
+          <div class="year-controls" id="yearControls" role="group" aria-label="Chọn năm">
+            <button type="button" data-year="1939" aria-pressed="false">1939</button>
+            <button type="button" data-year="1940" aria-pressed="false">1940</button>
+            <button type="button" data-year="1941" aria-pressed="false">1941</button>
+            <button type="button" data-year="1942" aria-pressed="false">1942</button>
+          </div>
+          <ol class="event-list" id="eventList" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </section>
+
+    <details class="model-sources history-sources">
+      <summary>Nguồn bản đồ và tư liệu</summary>
+      <p><a href="https://commons.wikimedia.org/wiki/File:WWII_in_Europe_1939-1941-en.svg" target="_blank" rel="noopener noreferrer">Bản đồ gốc của Historicair, bản tiếng Anh của Arsene842, Wikimedia Commons</a>. SCIAVERSE dịch nhãn địa danh, thay lớp mũi tên và chú giải bằng các lớp tương tác. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></p>
+      <p><a href="https://www.britannica.com/event/World-War-II" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica — World War II</a></p>
+      <p><a href="https://www.britannica.com/event/Battle-of-Stalingrad" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica — Battle of Stalingrad</a></p>
+      <p><a href="https://history.army.mil/Portals/143/Images/Publications/Publication%20By%20Title%20Images/M%20Pdf/CMH_Pub_30-12-1.pdf" target="_blank" rel="noopener noreferrer">U.S. Army Center of Military History — The German Campaign in Russia: Planning and Operations (1940–1942)</a></p>
+    </details>
+  </main>
+</body>
+</html>
