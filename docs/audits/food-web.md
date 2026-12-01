@@ -51,3 +51,8 @@ Hiệu suất truyền năng lượng không phải hằng số chung. Giá tr�
 ## 7. Kết quả kiểm tra
 
 Chờ workflow SCIAVERSE validation trên commit triển khai. Không thay đổi trạng thái khoa học khi kiểm thử kỹ thuật đạt.
+
+
+## Kết quả xác minh kỹ thuật — 01/12/2026
+
+Đồ thị tương tác mạng thức ăn và lựa chọn loài được xác minh trong browser smoke ở giao diện mobile. Trang thuộc bộ 43 mô hình đã qua browser smoke ở bốn kích thước và 43 nhóm tương tác trên commit `48b177658a72108864b1dd5f7360c22e24e5564b`. Validation [46565801530](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565801530) và GitHub Pages [46565800165](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565800165) đều thành công. Không thực hiện kiểm chứng Android vật lý theo phạm vi đã thống nhất. Trạng thái khoa học không thay đổi.
