@@ -19,7 +19,7 @@ function calculate(){
  $('magneticDeclinationValue').textContent=(decl>0?'+':'')+decl.toFixed(1).replace('.',',')+'°';
  $('trueBearing').textContent=bearing.toFixed(1).replace('.',',')+'°';
  $('magneticBearing').textContent=magnetic.toFixed(1).replace('.',',')+'°';
- $('orientationDistance').textContent=distance.toFixed(2).replace('.',',')+' km';
+ $('orientationDistance').textContent=distance.toLocaleString('vi-VN',{maximumFractionDigits:2})+' km';
  const angle=bearing*DEG,cx=210,cy=210,r=140,ex=cx+Math.sin(angle)*r,ey=cy-Math.cos(angle)*r;
  $('bearingNeedle').setAttribute('d','M '+cx+' '+cy+'L '+ex.toFixed(1)+' '+ey.toFixed(1));
  $('orientationStatus').textContent='Độ từ thiên dương là hướng đông; phương vị la bàn = phương vị thật − độ từ thiên.';
