@@ -105,7 +105,7 @@ Các thay đổi Registry Validator và browser smoke nêu trong báo cáo đư�
 3. Nguồn NASA ở trang chủ từng trả cache miss; cần phân loại theo kết quả Chromium, không suy luận từ cache.
 4. Đường dẫn ảnh Wikimedia Commons đã xác định được hồ sơ nguồn và giấy phép, nhưng tải ảnh trực tiếp trên website chưa được xác nhận.
 5. Chưa rà soát toàn bộ liên kết nguồn khoa học của 25 mô hình đã có đường dẫn triển khai.
-6. 19 bản ghi `not-migrated` gồm 18 mô hình duy nhất và một bản ghi trùng đối tượng Trái Đất tự quay. Bản ghi trùng đã được đánh dấu `supersededBy: traidat`; 18 mô hình còn lại là khối lượng mở rộng, không phải lỗi đường dẫn.
+6. 19 bản ghi `not-migrated` gồm 17 mô hình chưa có đường dẫn triển khai, một mô hình ngày và đêm đang ở pilot và một bản ghi trùng đối tượng Trái Đất tự quay. Bản ghi trùng đã được đánh dấu `supersededBy: traidat`; 18 mô hình còn lại là khối lượng mở rộng, không phải lỗi đường dẫn.
 7. Chưa có hồ sơ độc lập cho Bước 1–3 của Giai đoạn 0 trong repository. Không phục dựng nội dung lịch sử khi thiếu tài liệu gốc.
 8. Không thực hiện kiểm thử Android vật lý theo quyết định phạm vi hiện tại.
 
@@ -216,3 +216,10 @@ Trang `field.html` và `field.js` đã được cập nhật để hiển thị 
 Rà soát phát hiện bản ghi `traidat-tu-quay-quanh-truc` là trùng nội dung với mô hình `traidat` đã triển khai. Đã thêm `supersededBy: traidat`, giữ lại bản ghi nguồn để truy vết và không tạo bản sao. Hàng đợi triển khai thực tế còn 18 mô hình duy nhất.
 
 Các bài kiểm tra Registry và browser smoke cho sáu trang lĩnh vực đã được bổ sung vào mã nguồn. Kết quả workflow của các thay đổi này cần được xác nhận sau khi commit kiểm thử.
+
+
+## Cập nhật Đợt 2 — Pilot ngày và đêm
+
+Đã tạo mô hình 3D ngày và đêm với điều khiển giờ Mặt Trời địa phương, vĩ độ và ngày trong năm. Mô hình tính xích vĩ Mặt Trời theo công thức xấp xỉ NOAA, độ cao Mặt Trời, giờ mọc/lặn hình học, thời lượng ban ngày và trạng thái ngày cực/đêm cực. Hồ sơ khoa học: [day-night.md](day-night.md).
+
+Trạng thái Registry: `scientificStatus: not-reviewed`, `implementationStatus: sciaverse-pilot-in-progress`. Bộ kiểm thử browser đã bổ sung các trường hợp xích đạo gần xuân phân, ngày cực và đêm cực; chưa ghi nhận đạt cho đến khi workflow mới chạy xong.
