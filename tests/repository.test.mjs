@@ -165,3 +165,34 @@ test('Registry acceptance records and simulation page inventory are consistent',
   }
   assert.equal(simulationPages.length,implemented.length,'Registry and simulation page inventory must have the same number of entries');
 });
+
+
+test('Six scientific fields have independent profiles and declared laboratory scope',()=>{
+  const fields=json('data/fields.json');
+  assert.equal(fields.length,6);
+  const ids=new Set(fields.map(field=>field.id));
+  assert.equal(ids.size,6);
+  for(const field of fields){
+    assert.ok(field.profile,field.id+' missing science profile');
+    for(const key of ['scope','foundations','objects','methods','tools','labScope','labStatus']){
+      assert.ok(field.profile[key],field.id+' missing profile '+key);
+    }
+    for(const key of ['foundations','objects','methods','tools']){
+      assert.ok(Array.isArray(field.profile[key])&&field.profile[key].length>=3,field.id+' needs '+key);
+    }
+  }
+});
+
+test('Superseded Registry entries resolve to one existing implementation',()=>{
+  const registry=json('data/model-registry.json');
+  const ids=new Set(registry.map(model=>model.id));
+  for(const model of registry.filter(item=>item.supersededBy)){
+    assert.ok(ids.has(model.supersededBy),model.id+' points to an unknown superseding model');
+    const target=registry.find(item=>item.id===model.supersededBy);
+    assert.ok(target.implementationPath,model.id+' superseding model needs an implementation');
+    assert.equal(model.implementationStatus,'not-migrated');
+    assert.equal(model.implementationPath,undefined);
+  }
+  const pending=registry.filter(model=>model.implementationStatus==='not-migrated'&&!model.supersededBy);
+  assert.equal(pending.length,18,'pending implementation count must exclude superseded aliases');
+});
