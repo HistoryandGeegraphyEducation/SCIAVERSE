@@ -144,11 +144,18 @@
       if (arrowFills.has(fill)) {
         path.style.display = 'none';
       } else if (fill === 'none' && stroke === '#787878') {
-        path.classList.add('historical-border');
         borderPaths.push(path);
       }
     });
-    borderPaths.forEach(path => path.parentNode?.appendChild(path));
+    borderPaths.forEach(path => {
+      try {
+        const relative = mapLayer.getCTM().inverse().multiply(path.getCTM());
+        path.setAttribute('transform',
+          'matrix(' + [relative.a,relative.b,relative.c,relative.d,relative.e,relative.f].join(' ') + ')');
+        path.classList.add('historical-border');
+        mapLayer.appendChild(path);
+      } catch {}
+    });
   }
 
   function translateMapLabels() {
