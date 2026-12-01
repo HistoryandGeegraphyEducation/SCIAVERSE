@@ -49,33 +49,12 @@
       <aside class="history-controls" aria-label="Bảng điều khiển sa bàn">
         <section class="history-control-section" aria-labelledby="territoryHeading">
           <h2 id="territoryHeading">Lãnh thổ</h2>
-          <div class="territory-controls" id="territoryControls">
-            <button class="territory-choice" type="button" data-category="#df4a4d" aria-pressed="false">
-              <span class="territory-swatch" style="--swatch:#df4a4d"></span>
-              <span>Đức năm 1939</span>
-            </button>
-            <button class="territory-choice" type="button" data-category="#cdc045" aria-pressed="false">
-              <span class="territory-swatch" style="--swatch:#cdc045"></span>
-              <span>Lãnh thổ bị chiếm đóng</span>
-            </button>
-            <button class="territory-choice" type="button" data-category="#ce974a" aria-pressed="false">
-              <span class="territory-swatch" style="--swatch:#ce974a"></span>
-              <span>Đồng minh của Đức</span>
-            </button>
-            <button class="territory-choice" type="button" data-category="#afa239" aria-pressed="false">
-              <span class="territory-swatch" style="--swatch:#afa239"></span>
-              <span>Lãnh thổ Liên Xô sáp nhập</span>
-            </button>
-            <button class="territory-choice" type="button" data-category="#82bd59" aria-pressed="false">
-              <span class="territory-swatch" style="--swatch:#82bd59"></span>
-              <span>Các nước chưa bị Đức đánh bại</span>
-            </button>
-            <button class="territory-choice" type="button" data-category="#e0e0e0" aria-pressed="false">
-              <span class="territory-swatch" style="--swatch:#e0e0e0"></span>
-              <span>Các nước trung lập</span>
-            </button>
-          </div>
-          <div class="country-list" id="countryList" aria-live="polite"></div>
+          <label class="select-label" for="territorySelect">Lãnh thổ</label>
+          <select class="history-select territory-select" id="territorySelect" multiple size="1" aria-label="Chọn nhóm lãnh thổ">
+            <option value="#a9c98e">Những nước trung lập</option>
+            <option value="#efb17e">Những vùng bị phát xít Đức chiếm đóng</option>
+            <option value="#9da3a5">Lãnh thổ Đức và các vùng do Đức kiểm soát trước khi chiến tranh bùng nổ</option>
+          </select>
         </section>
 
         <section class="history-control-section attack-section" aria-labelledby="eventHeading">
@@ -83,7 +62,8 @@
             <h2 id="eventHeading">Mốc sự kiện</h2>
             <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">Âm thanh tắt</button>
           </header>
-          <ol class="event-list" id="eventList" aria-label="Các mốc sự kiện lịch sử"></ol>
+          <label class="select-label" for="eventSelect">Mốc sự kiện</label>
+          <select class="history-select event-select" id="eventSelect" multiple size="1" aria-label="Chọn mốc sự kiện"></select>
         </section>
       </aside>
     </section>
