@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Thí nghiệm số về ngưng tụ hơi nước khi bề mặt lạnh đạt hoặc thấp hơn nhiệt độ điểm sương."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Thí nghiệm ngưng tụ hơi nước</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#condensationMain">Bỏ qua điều hướng</a><header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main condensation-main" id="condensationMain"><header class="model-intro"><h1>Thí nghiệm ngưng tụ hơi nước</h1><p>Thay đổi nhiệt độ không khí, độ ẩm tương đối và nhiệt độ bề mặt để xác định điều kiện ngưng tụ.</p></header>
+<section class="model-layout"><div class="model-visual">
+<svg id="condensationVessel" viewBox="0 0 520 400" role="img" aria-label="Mô hình bề mặt lạnh và các giọt nước ngưng tụ">
+<defs><linearGradient id="glassFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ac8d5" stop-opacity=".08"/><stop offset="1" stop-color="#9ac8d5" stop-opacity=".28"/></linearGradient></defs>
+<path d="M150 70H370L345 340Q260 375 175 340Z" fill="url(#glassFill)" stroke="#9ac8d5" stroke-width="4"/>
+<path d="M160 95H360" stroke="#b4d7df" stroke-width="3"/>
+<path d="M185 260Q260 285 335 260" stroke="#7faec1" stroke-width="2" fill="none" opacity=".65"/>
+<g id="condensationDrops" opacity="0" fill="#a9d5e3" stroke="#e0f2f5" stroke-width="1.5">
+<path d="M190 120C190 110 202 100 202 90C202 100 214 110 214 120A12 12 0 0 1 190 120Z"/>
+<path d="M242 105C242 96 252 86 252 77C252 86 263 96 263 105A10.5 10.5 0 0 1 242 105Z"/>
+<path d="M300 125C300 114 312 103 312 93C312 103 324 114 324 125A12 12 0 0 1 300 125Z"/>
+<path d="M220 160C220 151 230 141 230 132C230 141 240 151 240 160A10 10 0 0 1 220 160Z"/>
+<path d="M278 170C278 160 289 149 289 140C289 149 300 160 300 170A11 11 0 0 1 278 170Z"/>
+</g>
+<text x="260" y="38" text-anchor="middle" fill="#edf4f1" font-size="16">Bề mặt tiếp xúc không khí ẩm</text>
+<text x="260" y="385" text-anchor="middle" fill="#b8c7c3" font-size="13">Các giọt chỉ xuất hiện khi bề mặt đạt điều kiện ngưng tụ</text>
+</svg>
+<div class="condensation-results"><div class="model-result"><small>Nhiệt độ điểm sương</small><strong id="dewPointResult">—</strong></div><div class="model-result"><small>Chênh lệch bề mặt – điểm sương</small><strong id="surfaceMargin">—</strong></div><div class="model-result"><small>Trạng thái</small><strong id="condensationState">—</strong></div></div>
+</div>
+<aside class="model-panel"><h2>Điều kiện thí nghiệm</h2>
+<div class="model-control"><label for="condAirTemp"><span>Nhiệt độ không khí</span><output id="condAirTempValue" for="condAirTemp">30°C</output></label><input id="condAirTemp" type="range" min="10" max="40" step="1" value="30"></div>
+<div class="model-control"><label for="condHumidity"><span>Độ ẩm tương đối</span><output id="condHumidityValue" for="condHumidity">70%</output></label><input id="condHumidity" type="range" min="20" max="100" step="1" value="70"></div>
+<div class="model-control"><label for="condSurfaceTemp"><span>Nhiệt độ bề mặt</span><output id="condSurfaceTempValue" for="condSurfaceTemp">15°C</output></label><input id="condSurfaceTemp" type="range" min="-5" max="35" step="1" value="15"></div>
+<p class="condensation-note">Ngưng tụ bắt đầu khi bề mặt đủ lạnh để không khí sát bề mặt đạt bão hòa. Mô hình không tính khối lượng nước ngưng tụ hoặc tốc độ hình thành giọt.</p>
+</aside></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://www.npl.co.uk/resources/q-a/dew-point-and-relative-humidity" target="_blank" rel="noopener noreferrer">National Physical Laboratory — Dew Point and Relative Humidity</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth1" defer></script></body></html>
