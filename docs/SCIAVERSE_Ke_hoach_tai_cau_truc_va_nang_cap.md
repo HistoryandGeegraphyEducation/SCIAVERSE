@@ -1021,3 +1021,10 @@ Hồ sơ khoa học được lưu riêng trong `docs/audits/`; dữ liệu khí 
 - **Hình thành và thoái hóa đất**: hồ sơ CLORPT, mặt cắt tầng đất và tác động định tính của mưa, độ dốc, lớp phủ đến dòng chảy/xói mòn. Không tính lượng đất mất.
 
 Hồ sơ: [băng hà](audits/glacier.md), [đại dương](audits/ocean-motion.md), [đất](audits/soil.md). Các mô hình giữ trạng thái khoa học `not-reviewed` và kỹ thuật `sciaverse-pilot-in-progress` đến khi workflow xác nhận.
+
+
+## Cổng kết thúc chuyển đổi danh mục — 01/12/2026
+
+Đợt 4C đã hoàn tất các đường dẫn cho năm mô hình cuối. Registry hiện có 43 đường dẫn triển khai trên 44 bản ghi; một alias được giữ để truy vết, không có đường dẫn riêng. 24 mô hình ở trạng thái `verified-in-build`, 19 mô hình ở `sciaverse-pilot-in-progress`. Không còn mô hình duy nhất nào thiếu đường dẫn.
+
+Đây là kết quả hoàn tất đường dẫn và pilot, không phải nghiệm thu toàn bộ. 19 pilot chỉ được chuyển trạng thái kỹ thuật sau khi CI và browser smoke xác nhận; trạng thái khoa học vẫn phải được xét riêng. Bước tiếp theo là khóa kiểm thử hệ thống trên toàn bộ 43 trang, sau đó mới quyết định đợt nâng cấp hoặc nghiệm thu tiếp theo.
