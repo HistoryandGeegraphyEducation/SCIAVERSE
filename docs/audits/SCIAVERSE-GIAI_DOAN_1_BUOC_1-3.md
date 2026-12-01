@@ -252,3 +252,10 @@ Hàng đợi còn 8 mô hình duy nhất thuộc Đợt 4B và 4C.
 Registry hiện có 44 bản ghi, 35 đường dẫn triển khai, 24 `verified-in-build`, 11 `sciaverse-pilot-in-progress` và 8 mô hình duy nhất còn `not-migrated` (cộng một alias không tạo triển khai riêng). Trạng thái khoa học giữ nguyên 12 `validated`, 13 `in-review`, 19 `not-reviewed`.
 
 Browser smoke đã được mở rộng để bao phủ 35 trang mô hình ở bốn kích thước, sáu trang hồ sơ lĩnh vực và các tương tác riêng cho các pilot mới. Registry test đã chuyển sang chấp nhận phiên bản truy vấn khác nhau của `model-levels.js` nhưng vẫn yêu cầu mọi trang triển khai nạp module này. Kết quả workflow của các thay đổi mới cần được xác nhận; không ghi nhận CI đạt khi chưa có log.
+
+
+## Cập nhật Đợt 4B — Băng hà, biển và đất
+
+Đã đăng ký ba pilot độc lập và thêm hồ sơ khoa học tương ứng. Kiểm thử browser bổ sung cân bằng khối lượng dương/âm của băng hà, chuyển tab và biến số sóng–triều–dòng, cùng thay đổi các nhân tố CLORPT và tác động trực quan của lớp phủ thực vật lên dòng chảy.
+
+Registry hiện có 38 đường dẫn triển khai, 24 `verified-in-build`, 14 `sciaverse-pilot-in-progress`; hàng đợi còn 5 mô hình duy nhất. Kết quả CI của các thay đổi mới vẫn cần xác nhận.
