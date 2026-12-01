@@ -366,10 +366,12 @@
     "fieldId": "biology",
     "sourceProject": "EDUVERSE",
     "sourcePath": "js/sims/geo-catalog.js",
-    "implementationType": "shared-catalog",
+    "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "not-migrated",
-    "notes": "Chưa được thẩm định khoa học; không sử dụng trong bản công bố SCIAVERSE."
+    "implementationStatus": "sciaverse-pilot-in-progress",
+    "notes": "Pilot SCIAVERSE độc lập; có đặc tả khoa học, giả định và giới hạn trong hồ sơ kiểm tra. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
+    "implementationPath": "simulations/biology/food-web/index.html",
+    "sciaversePath": "simulations/biology/food-web/main.js"
   },
   {
     "id": "he-sinh-thai-rung-nhiet-doi",
@@ -377,10 +379,12 @@
     "fieldId": "biology",
     "sourceProject": "EDUVERSE",
     "sourcePath": "js/sims/geo-catalog.js",
-    "implementationType": "shared-catalog",
+    "implementationType": "independent-module",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "not-migrated",
-    "notes": "Chưa được thẩm định khoa học; không sử dụng trong bản công bố SCIAVERSE."
+    "implementationStatus": "sciaverse-pilot-in-progress",
+    "notes": "Pilot SCIAVERSE độc lập; có đặc tả khoa học, giả định và giới hạn trong hồ sơ kiểm tra. Chưa nghiệm thu khoa học; trạng thái kỹ thuật chờ workflow xác nhận.",
+    "implementationPath": "simulations/biology/rainforest/index.html",
+    "sciaversePath": "simulations/biology/rainforest/main.js"
   },
   {
     "id": "canh-quan-theo-vi-do",
