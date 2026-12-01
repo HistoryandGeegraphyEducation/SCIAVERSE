@@ -1,0 +1,33 @@
+{
+  "year": 2024,
+  "unit": "persons",
+  "world": 8161973000,
+  "source": "UN DESA Population Division, World Population Prospects 2024; mid-year estimates",
+  "sourceUrl": "https://population.un.org/wpp",
+  "regions": [
+    {
+      "region": "Châu Phi",
+      "population": 1515141000
+    },
+    {
+      "region": "Châu Á",
+      "population": 4806898000
+    },
+    {
+      "region": "Châu Âu",
+      "population": 745084000
+    },
+    {
+      "region": "Mỹ Latinh và Caribe",
+      "population": 663466000
+    },
+    {
+      "region": "Bắc Mỹ",
+      "population": 385295000
+    },
+    {
+      "region": "Châu Đại Dương",
+      "population": 46089000
+    }
+  ]
+}
