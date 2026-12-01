@@ -137,7 +137,7 @@
   function translateMapLabels() {
     mapDocument.querySelectorAll('text').forEach(element => {
       const original = element.textContent.replace(/\s+/g,' ').trim();
-      const key = original.toUpperCase();
+      const key = original.toUpperCase().replace(/\s+/g,' ').replace('UNITEDKINGDOM','UNITED KINGDOM');
       if (translations[key]) {
         element.textContent = translations[key];
         element.setAttribute('data-country-key',key);
