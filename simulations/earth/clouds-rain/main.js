@@ -15,9 +15,12 @@ function update(){
  $('cloudBase').textContent=lcl.toLocaleString('vi-VN')+' m';
  $('parcelTemperature').textContent=parcelT.toFixed(1).replace('.',',')+'°C';
  $('cloudState').textContent=cloud?'Đã đạt mực ngưng kết':'Chưa đạt mực ngưng kết';
+ const y=350-Math.min(4000,lcl)/4000*250;
+ const cloudOffset=y-120;
+ $('cloudGraphic').setAttribute('transform','translate(0 '+cloudOffset.toFixed(1)+')');
+ $('rainGraphic').setAttribute('transform','translate(0 '+cloudOffset.toFixed(1)+')');
  $('cloudGraphic').setAttribute('opacity',cloud?'1':'0');
  $('rainGraphic').setAttribute('opacity',cloud&&rainOn?'1':'0');
- const y=350-Math.min(4000,lcl)/4000*250;
  $('lclGuide').setAttribute('d','M80 '+y.toFixed(1)+'H540');
  $('lclGuide').setAttribute('opacity',cloud?'1':'.35');
  $('lclDiagramLabel').setAttribute('y',Math.max(32,y-8).toFixed(1));
