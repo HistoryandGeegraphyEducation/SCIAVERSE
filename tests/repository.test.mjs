@@ -194,5 +194,18 @@ test('Superseded Registry entries resolve to one existing implementation',()=>{
     assert.equal(model.implementationPath,undefined);
   }
   const pending=registry.filter(model=>model.implementationStatus==='not-migrated'&&!model.supersededBy);
-  assert.equal(pending.length,15,'pending implementation count must exclude superseded aliases');
+  assert.equal(pending.length,8,'pending implementation count must exclude superseded aliases');
+});
+
+
+test('Ho Chi Minh City climate normals retain source metadata and all months',()=>{
+  const data=json('data/climate-ho-chi-minh-1991-2020.json');
+  assert.equal(data.period,'1991–2020');
+  assert.match(data.sourceUrl,/worldweather\.wmo\.int/);
+  assert.equal(data.months.length,12);
+  const september=data.months[8];
+  assert.equal(september.tmin,25.0);
+  assert.equal(september.tmax,32.6);
+  assert.equal(september.precipitation,273.0);
+  assert.equal(september.rainDays,18.0);
 });
