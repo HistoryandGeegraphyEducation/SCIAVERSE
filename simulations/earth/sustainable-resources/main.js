@@ -28,7 +28,7 @@ function simulate(){
  const left=55,right=780,top=35,bottom=320;
  const path=stock.map((v,i)=>(i?'L ':'M ')+(left+i/YEARS*(right-left)).toFixed(1)+' '+(bottom-v/K*(bottom-top)).toFixed(1)).join(' ');
  $('resourceCurve').setAttribute('d',path);
- $('resourceHarvestLine').setAttribute('opacity',type==='renewable'&&harvest>msy?'.8':'.25');
+ $('resourceHarvestLine').setAttribute('opacity','.25');
  $('resourceGrowth').disabled=type==='nonrenewable';
 }
 ['resourceType','resourceInitial','resourceGrowth','resourceHarvest'].forEach(id=>$(id).addEventListener(id==='resourceType'?'change':'input',simulate));
