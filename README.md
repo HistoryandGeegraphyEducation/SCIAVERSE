@@ -12,11 +12,13 @@ Một môi trường khoa học số đa lĩnh vực, nhằm kết nối các l�
 - `data/learning-resources.json`: tài nguyên học liệu và thông tin bản quyền.
 - `data/model-knowledge-index.json`: liên kết mức kiến thức nâng cao với hồ sơ thẩm định.
 - `docs/SCIAVERSE-ARCHITECTURE.md`: kiến trúc không gian khoa học.
+- `docs/SCIAVERSE-SCIENTIFIC-ARCHITECTURE.md`: ranh giới nghiên cứu, cơ sở khoa học, phương pháp và hệ công cụ của sáu lĩnh vực.
+- `data/fields.json`: hồ sơ khoa học và định hướng LAB riêng cho từng lĩnh vực.
 - `docs/SCIENTIFIC-VALIDATION-STANDARD.md`: tiêu chuẩn thẩm định khoa học.
 - `docs/audits/`: hồ sơ thẩm định từng mô hình.
 - `docs/audits/EDUVERSE-MIGRATION-QUEUE.md`: danh sách 24 pilot độc lập, trạng thái thẩm định và các điểm cần kiểm tra trước nghiệm thu.
 
-Các mô hình chưa có trạng thái `validated` không được xem là nội dung đã nghiệm thu. Hiện có 12 mô hình đã được xác nhận nghiệm thu khoa học ngày 26/11/2026. Registry có 25 đường dẫn triển khai: 23 mô hình đạt `verified-in-build`, 2 mô hình còn ở `sciaverse-pilot-in-progress` (tọa độ địa lí và cấu tạo bên trong Trái Đất). Có 13 mô hình `in-review` và 19 mô hình `not-reviewed`; trạng thái kỹ thuật không thay thế nghiệm thu khoa học. CI kiểm tra 25 trang ở bốn kích thước, nội dung Nâng cao, bàn phím, reduced motion và 23 nhóm tương tác mô hình. WebGL, cảm ứng và điều khiển 3D được kiểm tra trong các luồng tương ứng. Chưa kiểm thử thủ công trên thiết bị vật lý.
+Các mô hình chưa có trạng thái `validated` không được xem là nội dung đã nghiệm thu. Hiện có 12 mô hình đã được xác nhận nghiệm thu khoa học ngày 26/11/2026. Registry có 25 đường dẫn triển khai: 24 mô hình `verified-in-build`, 1 mô hình `sciaverse-pilot-in-progress` (tọa độ địa lí). Có 12 mô hình `validated`, 13 mô hình `in-review` và 19 mô hình `not-reviewed`; trạng thái kỹ thuật không thay thế nghiệm thu khoa học. Trong 19 bản ghi `not-migrated`, một bản ghi Trái Đất tự quay đã được xác định là trùng với mô hình `traidat`; hàng đợi còn 18 mô hình duy nhất cần triển khai. CI kiểm tra 25 trang ở bốn kích thước, nội dung Nâng cao, bàn phím, reduced motion và 23 nhóm tương tác mô hình. WebGL, cảm ứng và điều khiển 3D được kiểm tra trong các luồng tương ứng. Chưa kiểm thử thủ công trên thiết bị vật lý.
 
 Đợt A đã kiểm thử 9 mô hình; Đợt B 5 mô hình; Đợt C 6 mô hình; Đợt D 3 mô hình. Các mô hình đang `in-review` chưa được xem là nghiệm thu khoa học, dù trạng thái triển khai đã đạt kiểm thử.
 
@@ -32,7 +34,7 @@ Ba không gian còn lại đã có chức năng thử nghiệm:
 
 Đây là các pilot chức năng đầu tiên, chưa phải bộ sưu tập thí nghiệm, dữ liệu hoặc học liệu đầy đủ.
 
-- `field.html?id=<field-id>`: trang dùng chung cho sáu lĩnh vực; chỉ hiển thị mô hình đã thẩm định và kiểm thử.
+- `field.html?id=<field-id>`: trang hồ sơ riêng theo sáu lĩnh vực; chỉ hiển thị mô hình đồng thời `validated` và `verified-in-build`.
 - `space.html?id=<space-id>`: trang dùng chung cho bốn không gian chức năng.
 - `labs/simple-pendulum/`: mô-đun thí nghiệm con lắc đơn.
 - `simulations/model-levels.js`: bộ chọn mức kiến thức dùng chung cho 25 trang mô hình.
