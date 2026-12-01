@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Khảo sát các nhân tố hình thành đất, tầng đất và tác động định tính của mưa, độ dốc và lớp phủ thực vật đến xói mòn."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Quá trình hình thành và thoái hóa đất</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#soilMain">Bỏ qua điều hướng</a><header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main soil-main" id="soilMain"><header class="model-intro"><h1>Quá trình hình thành và thoái hóa đất</h1><p>Khảo sát các tầng đất, nhân tố hình thành và điều kiện thúc đẩy dòng chảy mặt, xói mòn.</p></header>
+<section class="model-layout"><div class="model-visual">
+<svg id="soilProfile" viewBox="0 0 700 430" role="img" aria-label="Mặt cắt tầng đất và dòng chảy mặt trên sườn dốc">
+<path d="M0 150L700 70V430H0Z" fill="#6b624d"/>
+<path d="M0 150L700 70V190L0 270Z" fill="#4b382b"/>
+<path d="M0 270L700 190V285L0 365Z" fill="#9a754f"/>
+<path d="M0 365L700 285V430H0Z" fill="#77705d"/>
+<path d="M0 150L700 70" stroke="#76935e" stroke-width="12"/>
+<path id="soilVegetation" d="M80 142l-5 -35m5 35l-18 -24m18 24l18 -27M210 127l-5 -38m5 38l-18 -23m18 23l18 -27M360 110l-5 -38m5 38l-18 -23m18 23l18 -27M520 92l-5 -38m5 38l-18 -23m18 23l18 -27" stroke="#8fb58a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g id="soilRainGraphic" stroke="#9dc9d7" stroke-width="3" stroke-linecap="round"><path d="M110 20l-5 16M180 12l-5 16M250 25l-5 16M320 8l-5 16M390 18l-5 16M460 4l-5 16M530 17l-5 16M600 6l-5 16"/></g>
+<g id="soilRunoff" stroke="#82bfd0" stroke-width="5" fill="none" stroke-linecap="round"><path d="M120 145Q250 130 370 110T650 80"/><path d="M180 140l20 -13M340 115l20 -13M510 94l20 -13"/></g>
+<g stroke="#e3c6a0" stroke-width="2" fill="none" opacity=".8"><path d="M80 168l30 38m20 -44l22 38m-2 -58l24 39M260 144l24 44m-2 -53l20 43m-2 -61l20 42"/></g>
+<text x="20" y="205" fill="#fff4e2" font-size="14">A</text><text x="20" y="315" fill="#fff4e2" font-size="14">B</text><text x="20" y="390" fill="#fff4e2" font-size="14">C</text><text x="665" y="405" fill="#fff4e2" font-size="14">R</text>
+<text x="38" y="188" fill="#fff4e2" font-size="12">Tầng đất mặt</text>
+</svg>
+<div class="soil-results"><div class="model-result"><small>Mưa</small><strong id="soilRainValue">—</strong></div><div class="model-result"><small>Độ dốc</small><strong id="soilSlopeValue">—</strong></div><div class="model-result"><small>Lớp phủ thực vật</small><strong id="soilCoverValue">—</strong></div></div>
+</div>
+<aside class="model-panel"><h2>Nhân tố hình thành đất</h2>
+<div class="soil-factor-grid" id="soilFactors">
+<button type="button" data-factor="climate" aria-pressed="true">Khí hậu</button><button type="button" data-factor="organisms" aria-pressed="false">Sinh vật</button><button type="button" data-factor="relief" aria-pressed="false">Địa hình</button><button type="button" data-factor="parent" aria-pressed="false">Đá mẹ</button><button type="button" data-factor="time" aria-pressed="false">Thời gian</button>
+</div>
+<div class="soil-factor-info"><h3 id="soilFactorName">Khí hậu</h3><p id="soilFactorDescription">Nhiệt độ và lượng mưa chi phối phong hóa, rửa trôi và hoạt động sinh học trong đất.</p></div>
+<h2 class="soil-erosion-title">Điều kiện xói mòn</h2>
+<div class="model-control"><label for="soilRain"><span>Cường độ mưa</span><output id="soilRainOutput" for="soilRain">50 mm/h</output></label><input id="soilRain" type="range" min="0" max="100" step="5" value="50"></div>
+<div class="model-control"><label for="soilSlope"><span>Độ dốc sườn</span><output id="soilSlopeOutput" for="soilSlope">15°</output></label><input id="soilSlope" type="range" min="0" max="35" step="1" value="15"></div>
+<div class="model-control"><label for="soilCover"><span>Độ che phủ thực vật</span><output id="soilCoverOutput" for="soilCover">60%</output></label><input id="soilCover" type="range" min="0" max="100" step="5" value="60"></div>
+<p class="soil-note">Điều khiển chỉ thay đổi hình ảnh dòng chảy và lớp phủ theo quan hệ định tính. Không tính lượng đất mất hoặc thay thế phương trình RUSLE.</p>
+</aside></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://www.nrcs.usda.gov/sites/default/files/2022-11/from-the-surface-down.pdf" target="_blank" rel="noopener noreferrer">USDA NRCS — From the Surface Down</a>; <a href="https://www.nrcs.usda.gov/sites/default/files/2024-05/NRCS_Rangeland%20Soil_Water_Erosion_Factsheet_04092024.pdf" target="_blank" rel="noopener noreferrer">USDA NRCS — Water Erosion</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth2" defer></script></body></html>
