@@ -944,11 +944,11 @@ Lập bản đồ cơ sở khoa học, đối tượng nghiên cứu, phương p
 
 ### Đợt 2 — Thiên văn học và không gian
 
-Chuyển đổi 2 bản ghi: Trái Đất tự quay quanh trục; Hiện tượng ngày và đêm.
+Chuyển đổi 1 mô hình mới: Hiện tượng ngày và đêm. Bản ghi Trái Đất tự quay quanh trục đã được xác định trùng với mô hình `traidat` đang triển khai và được đánh dấu `supersededBy`, không tạo bản sao.
 
 ### Đợt 3 — Sinh học
 
-Chuyển đổi 2 bản ghi: Chuỗi và lưới thức ăn; Hệ sinh thái rừng nhiệt đới.
+Chuyển đổi 2 mô hình: Chuỗi và lưới thức ăn; Hệ sinh thái rừng nhiệt đới.
 
 ### Đợt 4A — Khí quyển và khí hậu
 
@@ -963,4 +963,14 @@ Chuyển đổi 3 bản ghi: Quá trình hình thành và vận động của b�
 Chuyển đổi 5 bản ghi: Định hướng ngoài thực địa; Sự thay đổi cảnh quan theo vĩ độ; Phân bố dân cư thế giới; Biến đổi cảnh quan do hoạt động con người; Khai thác tài nguyên bền vững.
 
 Mỗi đợt phải có đặc tả khoa học, đặc tả kỹ thuật, kiểm thử riêng, hồ sơ nguồn và giới hạn, cập nhật Registry, báo cáo, commit và workflow. Không dùng một engine chung nếu làm mất bản chất của các đối tượng nghiên cứu. Không chuyển trạng thái khoa học chỉ vì mô hình đã chạy được.
+
+
+
+## Cập nhật phân định lĩnh vực — 01/12/2026
+
+Đã bổ sung hồ sơ khoa học riêng cho sáu lĩnh vực trong `data/fields.json`: phạm vi, cơ sở chuyên ngành, đối tượng nghiên cứu, phương pháp, hệ công cụ và định hướng LAB. Tài liệu tổng hợp: [SCIAVERSE-SCIENTIFIC-ARCHITECTURE.md](SCIAVERSE-SCIENTIFIC-ARCHITECTURE.md).
+
+Trang lĩnh vực hiển thị hồ sơ theo lĩnh vực được chọn. Danh mục mô hình chỉ hiển thị mô hình đồng thời `validated` và `verified-in-build`; các mô hình `in-review`, pilot hoặc chưa chuyển đổi không xuất hiện như nội dung đã nghiệm thu.
+
+Rà soát Registry phát hiện bản ghi `traidat-tu-quay-quanh-truc` trùng đối tượng với mô hình `traidat` đã có trang triển khai. Bản ghi nguồn được đánh dấu `supersededBy: traidat`; không tạo mô hình thứ hai. Vì vậy hàng đợi có 18 mô hình duy nhất cần triển khai, không phải 19 mô hình mới.
 
