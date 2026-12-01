@@ -26,5 +26,12 @@
   "nuoc-bien-dang": "docs/audits/sea-level-rise.md",
   "ngay-va-dem": "docs/audits/day-night.md",
   "chuoi-luoi-thuc-an": "docs/audits/food-web.md",
-  "he-sinh-thai-rung-nhiet-doi": "docs/audits/rainforest.md"
+  "he-sinh-thai-rung-nhiet-doi": "docs/audits/rainforest.md",
+  "mui-gio-the-gioi": "docs/audits/time-zones.md",
+  "bon-mua": "docs/audits/seasons.md",
+  "khi-ap-huong-gio": "docs/audits/pressure-wind.md",
+  "hinh-thanh-may-mua": "docs/audits/clouds-rain.md",
+  "ngung-tu-hoi-nuoc": "docs/audits/condensation.md",
+  "hieu-ung-nha-kinh-bien-doi-khi-hau": "docs/audits/greenhouse.md",
+  "bieu-do-khi-hau-tuong-tac": "docs/audits/climate-chart.md"
 }
