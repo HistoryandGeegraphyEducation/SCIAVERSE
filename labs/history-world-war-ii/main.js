@@ -226,9 +226,6 @@
       }};
     })();
     const ownershipLabels=swissAnchor?[...labels,swissAnchor]:labels;
-    ownershipLabels.sort((a,b)=>
-      (a.key==='FINLAND'?-1:0)-(b.key==='FINLAND'?-1:0)
-    );
 
     paths.forEach(path => {
       let owner=null,nearest=Infinity;
