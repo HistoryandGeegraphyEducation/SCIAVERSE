@@ -1,0 +1,26 @@
+.rainforest-main{max-width:1320px}
+.rainforest-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:16px;align-items:start}
+.rainforest-visual{min-width:0}
+.rainforest-stage{position:relative;height:clamp(380px,55vw,620px);min-height:340px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-md);background:#10171b}
+.rainforest-stage canvas{display:block;width:100%;height:100%}
+.rainforest-status{position:absolute;left:12px;bottom:12px;padding:7px 10px;border:1px solid rgba(220,238,234,.12);border-radius:8px;background:rgba(16,23,27,.9);color:#edf4f1;font-size:12px}
+.rainforest-status[data-state="error"]{color:#f1c7a3}
+.rainforest-layer-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.rainforest-layer-controls button{min-width:0;min-height:44px;padding:8px 9px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg-raised);color:var(--text-soft);font:inherit;font-size:13px;cursor:pointer}
+.rainforest-layer-controls button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-surface);color:var(--text)}
+.rainforest-layer-info{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.rainforest-layer-info h3{margin:0 0 8px;font-size:19px;font-weight:500}
+.rainforest-layer-info h4{margin:14px 0 5px;font-size:14px;font-weight:500}
+.rainforest-layer-info p{margin:0;color:var(--text-soft);font-size:14px;line-height:1.6}
+.rainforest-control{display:grid;gap:7px;margin:18px 0 12px}
+.rainforest-control label{color:var(--text-soft);font-size:14px}
+.rainforest-control select{min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg-raised);color:var(--text);font:inherit}
+.rainforest-main .model-panel>.model-button{width:100%}
+@media(max-width:900px){.rainforest-layout{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .rainforest-main{padding-inline:14px}
+  .rainforest-stage{height:400px;min-height:340px}
+  .rainforest-layout .model-visual{padding:10px}
+  .rainforest-layout .model-panel{padding:14px}
+}
+@media(max-width:360px){.rainforest-stage{height:350px}}
