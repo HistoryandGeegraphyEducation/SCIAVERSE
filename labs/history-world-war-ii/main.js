@@ -13,12 +13,12 @@
   const categories = [
     { fill:'#a9c98e', name:'Các nước trung lập', keys:['SWEDEN','SWITZERLAND','TÜRKIYE'] },
     { fill:'#efb17e', name:'Những vùng bị chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ROMANIA','BULGARIA'] },
-    { fill:'#9da3a5', name:'Đức, Italia và các quốc gia đồng minh', keys:['GERMANY','ITALY','FINLAND','ALBANIA','AUSTRIA','CZECHOSLOVAKIA'] },
+    { fill:'#9da3a5', name:'Đức, Italia và các quốc gia đồng minh', keys:['GERMANY','ITALY','FINLAND','ALBANIA','AUSTRIA','CZECHOSLOVAKIA','SLOVAKIA','HUNGARY'] },
     { fill:'#f0dc83', name:'Các quốc gia không liên quan đến chiến trường chính', keys:['USSR','SPAIN','PORTUGAL','UNITED KINGDOM','IRELAND'] }
   ];
 
   const translations = {
-    GERMANY:'Đức', USSR:'Liên Xô', FRANCE:'Pháp', SPAIN:'Tây Ban Nha', AUSTRIA:'Áo', CZECHOSLOVAKIA:'Tiệp Khắc',
+    GERMANY:'Đức', USSR:'Liên Xô', FRANCE:'Pháp', SPAIN:'Tây Ban Nha', SWITZERLAND:'Thụy Sĩ', AUSTRIA:'Áo', CZECHOSLOVAKIA:'Tiệp Khắc',
     MOROCCO:'Ma-rốc', ALGERIA:'An-giê-ri', TUNISIA:'Tuy-ni-di',
     ROMANIA:'Ru-ma-ni', POLAND:'Ba Lan', PORTUGAL:'Bồ Đào Nha',
     ITALY:'I-ta-li-a', BELGIUM:'Bỉ', NETHERLANDS:'Hà Lan',
@@ -151,6 +151,10 @@
   function translateMapLabels() {
     mapDocument.querySelectorAll('text').forEach(element => {
       const original = element.textContent.replace(/\s+/g,' ').trim();
+      if (/^\(?\d{1,2}[-./]\d{1,2}[-./]\d{2,4}\)?$/.test(original)) {
+        element.style.display='none';
+        return;
+      }
       const key = original.toUpperCase().replace(/\s+/g,' ').replace('UNITEDKINGDOM','UNITED KINGDOM');
       if (translations[key]) {
         element.textContent = translations[key];
@@ -174,21 +178,30 @@
       try { const box=path.getBBox(); return box.width*box.height>1; } catch { return false; }
     });
 
+    const swissAnchor = (() => {
+      const france=countryCenters.get('FRANCE');
+      const italy=countryCenters.get('ITALY');
+      const germany=countryCenters.get('GERMANY');
+      if(!france||!italy||!germany) return null;
+      return {key:'SWITZERLAND',element:null,center:{
+        x:france.x*.42+italy.x*.38+germany.x*.20,
+        y:france.y*.38+italy.y*.42+germany.y*.20
+      }};
+    })();
+    const ownershipLabels=swissAnchor?[...labels,swissAnchor]:labels;
+
     paths.forEach(path => {
-      let owner = null;
-      let smallestArea = Infinity;
-      labels.forEach(label => {
-        try {
-          const point = new DOMPoint(label.center.x,label.center.y)
-            .matrixTransform(mapLayer.getCTM())
-            .matrixTransform(path.getCTM().inverse());
-          if (path.isPointInFill(point)) {
-            const box = path.getBBox();
-            const area = box.width * box.height;
-            if (area < smallestArea) { owner=label; smallestArea=area; }
-          }
-        } catch {}
-      });
+      let owner=null,nearest=Infinity;
+      try {
+        const box=path.getBBox();
+        const localCenter=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
+          .matrixTransform(path.getCTM())
+          .matrixTransform(mapLayer.getCTM().inverse());
+        ownershipLabels.forEach(label=>{
+          const distance=Math.hypot(localCenter.x-label.center.x,localCenter.y-label.center.y);
+          if(distance<nearest){nearest=distance;owner=label;}
+        });
+      } catch {}
       const category=owner
         ? categories.find(item=>item.keys.includes(owner.key)) || categories[3]
         : categories[3];
@@ -206,13 +219,15 @@
     categoriesByCountry=new Map();
     groups.forEach((group,fill)=>group.forEach((country,key)=>{
       categoriesByCountry.set(key,new Set([fill]));
-      country.label.setAttribute('tabindex','0');
-      country.label.setAttribute('role','button');
-      country.label.setAttribute('aria-label',translations[key]);
-      country.label.addEventListener('click',()=>selectCountryFromMap(key));
-      country.label.addEventListener('keydown',event=>{
-        if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountryFromMap(key);}
-      });
+      if(country.label){
+        country.label.setAttribute('tabindex','0');
+        country.label.setAttribute('role','button');
+        country.label.setAttribute('aria-label',translations[key]);
+        country.label.addEventListener('click',()=>selectCountryFromMap(key));
+        country.label.addEventListener('keydown',event=>{
+          if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountryFromMap(key);}
+        });
+      }
     }));
     paths.forEach(path=>path.addEventListener('click',()=>{
       const key=path.getAttribute('data-country-key');
