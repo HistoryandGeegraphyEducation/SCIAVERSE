@@ -23,4 +23,4 @@ Toàn bộ mã và tài sản của History Lab nằm trong thư mục này. Kh�
 
 Nhánh triển khai: feature/history-lab-wwii-phase-1.
 
-Trang chưa được đăng ký vào danh mục sáu lĩnh vực hoặc thanh điều hướng nền tảng. Việc tích hợp điều hướng được để riêng để không làm thay đổi phạm vi Giai đoạn 1 đang thực hiện.
+Trang chưa được đăng ký vào danh mục sáu lĩnh vực hoặc thanh điều hướng nền tảng. Việc tích hợp điều hướng được để riêng để không làm thay đổi phạm vi Giai đoạn 1 đang thực hiện. Pull Request #3 chỉ chạy kiểm tra trên nhánh tính năng; không kích hoạt triển khai GitHub Pages và không thay đổi website đang xuất bản.
