@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Mô hình không khí ẩm bốc lên, lạnh đi đến mực ngưng kết và hình thành mây."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Quá trình hình thành mây và mưa</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#cloudMain">Bỏ qua điều hướng</a><header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main cloud-main" id="cloudMain"><header class="model-intro"><h1>Quá trình hình thành mây và mưa</h1><p>Quan sát không khí ẩm bốc lên, giãn nở và lạnh đi cho đến khi đạt trạng thái bão hòa.</p></header>
+<section class="model-layout"><div class="model-visual">
+<svg id="cloudDiagram" viewBox="0 0 620 430" role="img" aria-label="Sơ đồ khối khí bốc lên và hình thành mây">
+<defs><linearGradient id="cloudSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#233c49"/><stop offset="1" stop-color="#17262d"/></linearGradient></defs>
+<rect x="0" y="0" width="620" height="430" rx="12" fill="url(#cloudSky)"/>
+<path d="M0 355 Q120 330 230 355 T450 350 T620 355V430H0Z" fill="#3a4938"/>
+<path d="M285 350V90" stroke="#d5ad72" stroke-width="5" stroke-dasharray="8 7"/>
+<path d="M272 110L285 88L298 110" fill="none" stroke="#d5ad72" stroke-width="4"/>
+<g id="cloudGraphic" opacity="0">
+<ellipse cx="285" cy="120" rx="105" ry="36" fill="#d6e1e2"/>
+<circle cx="220" cy="112" r="36" fill="#d6e1e2"/><circle cx="265" cy="88" r="46" fill="#e4ebeb"/><circle cx="315" cy="92" r="42" fill="#dce7e8"/><circle cx="355" cy="118" r="30" fill="#cbd9db"/>
+</g>
+<g id="rainGraphic" opacity="0" stroke="#9ec9dc" stroke-width="3" stroke-linecap="round"><path d="M225 170l-10 24M265 170l-10 24M305 170l-10 24M345 170l-10 24M385 170l-10 24M245 210l-10 24M285 210l-10 24M325 210l-10 24M365 210l-10 24"/></g>
+<path id="lclGuide" d="M80 350H540" stroke="#e0bd83" stroke-width="2" stroke-dasharray="6 5" opacity=".3"/>
+<text x="24" y="28" fill="#edf4f1" font-size="14">Khối khí ẩm</text><text x="24" y="390" fill="#edf4f1" font-size="13">Bề mặt</text>
+<text id="lclDiagramLabel" x="470" y="338" fill="#f0d3a2" font-size="13" text-anchor="end">Mực ngưng kết</text>
+</svg>
+<div class="cloud-results"><div class="model-result"><small>Độ cao mực ngưng kết</small><strong id="cloudBase">—</strong></div><div class="model-result"><small>Nhiệt độ khối khí ở độ cao nâng</small><strong id="parcelTemperature">—</strong></div><div class="model-result"><small>Trạng thái</small><strong id="cloudState">—</strong></div></div>
+</div>
+<aside class="model-panel"><h2>Điều kiện ban đầu</h2>
+<div class="model-control"><label for="cloudAirTemp"><span>Nhiệt độ không khí</span><output id="cloudAirTempValue" for="cloudAirTemp">30°C</output></label><input id="cloudAirTemp" type="range" min="15" max="35" step="1" value="30"></div>
+<div class="model-control"><label for="cloudDewPoint"><span>Nhiệt độ điểm sương</span><output id="cloudDewPointValue" for="cloudDewPoint">18°C</output></label><input id="cloudDewPoint" type="range" min="5" max="30" step="1" value="18"></div>
+<div class="model-control"><label for="cloudLift"><span>Độ cao nâng khối khí</span><output id="cloudLiftValue" for="cloudLift">2.000 m</output></label><input id="cloudLift" type="range" min="0" max="4000" step="100" value="2000"></div>
+<button class="model-button" id="cloudRain" type="button" disabled aria-pressed="false">Minh họa mưa</button>
+<p class="cloud-note">Mây hình thành khi không khí đạt bão hòa và hơi nước ngưng tụ. Mưa còn phụ thuộc quá trình phát triển giọt nước hoặc tinh thể băng; nút mưa chỉ minh họa, không phải dự báo mưa.</p>
+</aside></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://www.noaa.gov/jetstream/clouds/how-clouds-form" target="_blank" rel="noopener noreferrer">NOAA — How Clouds Form</a>; <a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_00-6B.pdf" target="_blank" rel="noopener noreferrer">FAA — Aviation Weather, Vertical Motion and Cloud Formation</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth1" defer></script></body></html>
