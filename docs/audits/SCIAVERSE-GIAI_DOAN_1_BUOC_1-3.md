@@ -105,7 +105,7 @@ Các thay đổi Registry Validator và browser smoke nêu trong báo cáo đư�
 3. Nguồn NASA ở trang chủ từng trả cache miss; cần phân loại theo kết quả Chromium, không suy luận từ cache.
 4. Đường dẫn ảnh Wikimedia Commons đã xác định được hồ sơ nguồn và giấy phép, nhưng tải ảnh trực tiếp trên website chưa được xác nhận.
 5. Chưa rà soát toàn bộ liên kết nguồn khoa học của 25 mô hình đã có đường dẫn triển khai.
-6. 19 bản ghi `not-migrated` chưa có đặc tả triển khai được duyệt. Đây là khối lượng mở rộng, không phải 19 lỗi đường dẫn.
+6. 19 bản ghi `not-migrated` gồm 18 mô hình duy nhất và một bản ghi trùng đối tượng Trái Đất tự quay. Bản ghi trùng đã được đánh dấu `supersededBy: traidat`; 18 mô hình còn lại là khối lượng mở rộng, không phải lỗi đường dẫn.
 7. Chưa có hồ sơ độc lập cho Bước 1–3 của Giai đoạn 0 trong repository. Không phục dựng nội dung lịch sử khi thiếu tài liệu gốc.
 8. Không thực hiện kiểm thử Android vật lý theo quyết định phạm vi hiện tại.
 
@@ -205,3 +205,14 @@ Phân biệt rõ mô hình định vị, mô hình phân bố không gian, mô h
 Bước 1–3 đã được rà soát và bổ sung kiểm tra ở cấp mã nguồn. Việc chuẩn hóa Registry và kiểm thử hai pilot có cơ sở để tiếp tục; kiểm chứng nguồn ngoài đã được mở rộng từ fixture sang kiểm tra trực tiếp bằng Chromium. Tuy nhiên, chưa thể tuyên bố các kiểm tra mới đạt cho đến khi có kết quả workflow trên commit mới nhất.
 
 Sau khi khóa Đợt 0, cần hoàn thành kiến trúc khoa học và ranh giới lĩnh vực trước khi chuyển đổi 19 mô hình còn lại. Việc mở rộng sẽ theo từng nhóm nghiên cứu, mỗi mô hình có đặc tả và tiêu chí nghiệm thu riêng.
+
+
+## Cập nhật kiến trúc lĩnh vực và Registry — 01/12/2026
+
+Đã tạo `docs/SCIAVERSE-SCIENTIFIC-ARCHITECTURE.md` và mở rộng `data/fields.json` với hồ sơ riêng cho sáu lĩnh vực. Mỗi hồ sơ xác định phạm vi nghiên cứu, cơ sở khoa học, đối tượng, phương pháp, hệ công cụ và định hướng LAB. Các LAB chưa có triển khai được ghi rõ là chưa có, không được coi là chức năng đã hoàn thành.
+
+Trang `field.html` và `field.js` đã được cập nhật để hiển thị hồ sơ theo lĩnh vực. Bộ lọc mô hình chỉ đưa vào danh mục những mô hình có cả `scientificStatus: validated` và `implementationStatus: verified-in-build`.
+
+Rà soát phát hiện bản ghi `traidat-tu-quay-quanh-truc` là trùng nội dung với mô hình `traidat` đã triển khai. Đã thêm `supersededBy: traidat`, giữ lại bản ghi nguồn để truy vết và không tạo bản sao. Hàng đợi triển khai thực tế còn 18 mô hình duy nhất.
+
+Các bài kiểm tra Registry và browser smoke cho sáu trang lĩnh vực đã được bổ sung vào mã nguồn. Kết quả workflow của các thay đổi này cần được xác nhận sau khi commit kiểm thử.
