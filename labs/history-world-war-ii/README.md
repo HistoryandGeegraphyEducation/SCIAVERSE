@@ -8,11 +8,12 @@ Tài sản nền assets/wwii-europe-1939-1941.svg được giữ nguyên từ b�
 
 Nguồn: https://commons.wikimedia.org/wiki/File:WWII_in_Europe_1939-1941-en.svg
 Giấy phép: https://creativecommons.org/licenses/by-sa/3.0/
+Tư liệu chiến dịch năm 1942: U.S. Army Center of Military History, The German Campaign in Russia: Planning and Operations (1940–1942), https://history.army.mil/Portals/143/Images/Publications/Publication%20By%20Title%20Images/M%20Pdf/CMH_Pub_30-12-1.pdf
 
 ## Phạm vi dữ liệu
 
 - Bản đồ nền thể hiện châu Âu giai đoạn 1939–1941.
-- Bốn bộ mũi tên 1939, 1940, 1941 và 1942 là lớp tương tác bổ sung. Các mũi tên năm 1942 biểu diễn khái quát hướng tiến công mùa hè của Đức về Stalingrad và Kavkaz.
+- Bốn bộ mũi tên 1939, 1940, 1941 và 1942 là lớp tương tác bổ sung. Các mũi tên năm 1942 biểu diễn khái quát cuộc tiến công mùa hè của Đức, từ hướng Voronezh rồi phân thành hai hướng Stalingrad và Kavkaz.
 - Độ dày mũi tên dùng để phân cấp thứ tự trình bày, không biểu thị quân số hoặc quy mô lực lượng.
 - Các nhóm màu lãnh thổ giữ theo chú giải của bản đồ nền. Đây không phải bản sao bảng màu của Hình 4.3 trong SGK.
 - Việc liên kết một số vùng tô màu với nhãn quốc gia được xác định từ vị trí hình học trên SVG. Cần rà soát thủ công từng vùng trước khi nghiệm thu khoa học.
