@@ -163,6 +163,14 @@
       } catch {}
     });
     mapRoot.appendChild(boundaryOverlay);
+
+    ['path9048','path10019'].forEach(id => {
+      const boundary=mapDocument.getElementById(id);
+      if(!boundary) return;
+      boundary.setAttribute('style','fill:none;stroke:#343a38;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1;display:inline;visibility:visible;pointer-events:none');
+      boundary.setAttribute('class','historical-border');
+      mapLayer.appendChild(boundary);
+    });
   }
 
   function translateMapLabels() {
