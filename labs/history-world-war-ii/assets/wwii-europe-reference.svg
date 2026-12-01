@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1040" role="img" aria-labelledby="mapTitle mapDesc">
+<title id="mapTitle">Lược đồ Chiến tranh thế giới thứ hai tại châu Âu, 1939–1941</title>
+<desc id="mapDesc">Lược đồ vector dựng theo ảnh tham chiếu do người dùng cung cấp. Năm màu phân biệt biển, vùng Đức chiếm đóng, Đức và đồng minh, quốc gia trung lập, và quốc gia chưa bị ảnh hưởng trong giai đoạn này.</desc>
+<defs>
+ <style>
+ .sea{fill:#b9e0f5}.land{stroke:#718f91;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+ .orange{fill:#efb17e}.grey{fill:#a9aaad}.green{fill:#a9c98e}.yellow{fill:#f3e69a}
+ .border{fill:none;stroke:#637f82;stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round;stroke-linejoin:round}
+ .country{font:600 17px Georgia,serif;fill:#704d3d;text-anchor:middle;paint-order:stroke;stroke:#f4e8d5;stroke-width:1.5px;stroke-linejoin:round}
+ .waterlabel{font:italic 18px Georgia,serif;fill:#4b99aa;text-anchor:middle;letter-spacing:2px}
+ .arrow{fill:none;stroke:#252b2a;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowhead)}
+ </style>
+ <marker id="arrowhead" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#252b2a"/></marker>
+</defs>
+<rect class="sea" width="1000" height="1040"/>
+<!-- Iceland and British Isles -->
+<path class="land yellow" d="M170 355l18-22 28-8 22 12 13 24-12 18-34 4-28-10z"/>
+<path class="land yellow" d="M272 440l20-24 24 3 18 22-3 35-13 28-16 9-19-18-10-31z"/>
+<path class="land yellow" d="M303 523l23-9 28 10 12 22-10 20-29 4-23-17z"/>
+<path class="land yellow" d="M342 465l25-17 23 11 11 29-10 27-20 15-20-14-13-25z"/>
+<!-- Scandinavia -->
+<path class="land orange" d="M447 112l20-29 23-18 17 6-8 27-10 29-5 31-17 28-9 33-19 34-7 31-17 34-8 35-19 20-19-12 6-33 15-31 5-33 19-35 7-35 15-37 8-45z"/>
+<path class="land green" d="M504 92l22-27 27-10 18 15 1 36-9 39-4 43-9 39 4 39-8 37 9 43-5 42-20 42-24 18-19-25-2-42-11-37 5-43-8-35 8-40-1-42 10-39 5-43z"/>
+<path class="land grey" d="M576 61l28-22 35 9 22 28 3 39 20 35 1 41 18 32-4 43 15 38-6 40-24 38-34 17-37-9-22-29-4-39-15-31 5-42-12-37 8-42-4-42z"/>
+<!-- Denmark -->
+<path class="land orange" d="M518 390l15-8 12 8-3 20-13 12-12-9zM548 408l12-7 9 9-5 17-12 1z"/>
+<!-- Baltic states -->
+<path class="land yellow" d="M691 379l38-7 23 11-7 19-42 8-19-13z"/>
+<path class="land yellow" d="M706 416l44-6 19 15-8 19-48 5-16-14z"/>
+<path class="land yellow" d="M718 455l43-5 18 14-10 18-43 3-14-13z"/>
+<!-- Eastern Europe / USSR -->
+<path class="land yellow" d="M742 32l258-20v720l-47 24-30-18-14-39-37-16-22-39-41-19-23-40-34-18-22-35-30-21-20-35-14-31 11-32-17-34 14-34-13-34 18-30-7-37 20-31-12-32 22-33-2-34 21-26z"/>
+<!-- Benelux -->
+<path class="land orange" d="M438 502l23-12 21 9-2 24-18 12-22-9z"/>
+<path class="land orange" d="M466 530l23-12 21 12-3 24-24 10-19-13z"/>
+<path class="land orange" d="M485 492l18-9 14 12-4 20-19 7-13-12z"/>
+<!-- France -->
+<path class="land orange" d="M365 573l36-31 44-9 35 15 31-3 24 27-10 38 13 31-16 42-36 20-17 37-37 8-34-21-37 1-22-29-31-10-13-36 17-33z"/>
+<!-- Spain / Portugal -->
+<path class="land yellow" d="M223 731l31-27 48-7 34 12 46-6 38 25 9 42-19 37-46 17-50-5-46 13-38-22-25-35z"/>
+<path class="land yellow" d="M195 739l25-6 7 31-10 42-17 2-11-37z"/>
+<!-- Switzerland -->
+<path class="land green" d="M463 682l27-11 23 9-5 23-26 8-21-11z"/>
+<!-- Germany -->
+<path class="land grey" d="M500 493l40-17 44 9 34-5 24 25-8 39 18 34-12 39-35 14-21 35-41 6-34-18-39 6-25-26-31-5-9-34 17-30-8-29 23-25z"/>
+<!-- Czechia -->
+<path class="land grey" d="M583 606l37-13 32 9 14 21-20 23-43 2-25-18z"/>
+<!-- Austria -->
+<path class="land grey" d="M548 655l31-13 42 6 26 20-13 22-43 7-35-13z"/>
+<!-- Poland -->
+<path class="land orange" d="M643 500l45-19 48 10 27 28-8 37 15 32-28 29-51-6-31-24-35-7-11-34z"/>
+<!-- Hungary -->
+<path class="land orange" d="M631 674l43-12 36 13 8 25-33 20-44-8-20-20z"/>
+<!-- Romania -->
+<path class="land orange" d="M699 706l49-14 49 18 23 34-20 35-47 14-45-21-29-34z"/>
+<!-- Italy -->
+<path class="land grey" d="M570 713l25 5 14 29 18 22-2 28 21 26 5 25-15 12-20-20-10-29-20-19-7-28-19-21z"/>
+<path class="land grey" d="M642 862l22 8 17 18-4 23-20-9-14-18z"/>
+<!-- Balkans -->
+<path class="land orange" d="M664 731l31-6 27 17-2 28-25 20-31-10-15-25z"/>
+<path class="land orange" d="M651 781l31-3 24 19-8 27-30 11-26-21z"/>
+<path class="land orange" d="M694 801l30-10 24 20-7 34-26 14-26-24z"/>
+<path class="land orange" d="M728 844l26-4 19 20-6 28-24 7-20-24z"/>
+<!-- Greece -->
+<path class="land orange" d="M733 890l22 5 10 22-10 20-20-9-8-21z"/>
+<!-- Turkey and Asia -->
+<path class="land green" d="M784 851l48-19 55 8 43 25 33 34-14 38-46 19-48-10-42 13-43-23-16-35z"/>
+<!-- North Africa / coast -->
+<path class="land yellow" d="M0 900l118-13 112 15 92-5 102 22 70 43 35 78H0z"/>
+<!-- islands -->
+<path class="land grey" d="M553 881l15-13 13 8-2 32-15 21-13-13z"/>
+<path class="land grey" d="M493 869l11-12 9 8-2 30-13 13-9-17z"/>
+<path class="land yellow" d="M823 991l25-7 21 8-12 12-24 1z"/>
+<!-- internal boundaries to distinguish countries in the source's colored blocks -->
+<path class="border" d="M501 92l12 38-4 42 11 35-7 44 10 42-3 43-16 49M577 61l18 48-3 41 16 38-5 45 16 38-8 43 22 39"/>
+<path class="border" d="M500 493l38 16 38-5 36 14 30-18M583 606l25 17 36 0M548 655l31 8 35-2M570 713l22 34 12 35 22 30"/>
+<path class="border" d="M643 500l43 18 41 0M631 674l33 14 46 4M699 706l44 13 42 26"/>
+<path class="border" d="M365 573l35 28 37 2 32 31 42 8M223 731l49 12 42-5 42 17 45 10"/>
+<!-- water labels -->
+<text class="waterlabel" x="112" y="360">ĐẠI TÂY DƯƠNG</text>
+<text class="waterlabel" x="400" y="440">BIỂN BẮC</text>
+<text class="waterlabel" x="786" y="345">BIỂN BAN TÍCH</text>
+<text class="waterlabel" x="895" y="760">BIỂN ĐEN</text>
+<text class="waterlabel" x="595" y="1004">ĐỊA TRUNG HẢI</text>
+<text class="waterlabel" x="818" y="68">BIỂN BA-REN</text>
+<!-- country labels -->
+<g class="country">
+ <text x="486" y="276">NA UY</text><text x="548" y="254" transform="rotate(-68 548 254)">THỤY ĐIỂN</text><text x="667" y="229">PHẦN LAN</text>
+ <text x="533" y="426">ĐAN MẠCH</text><text x="309" y="491">ANH</text><text x="213" y="367">AI-LEN</text>
+ <text x="451" y="565">HÀ LAN</text><text x="477" y="603">BỈ</text><text x="430" y="675">PHÁP</text>
+ <text x="301" y="814">TÂY BAN NHA</text><text x="205" y="792">BỒ ĐÀO NHA</text>
+ <text x="539" y="579">ĐỨC</text><text x="614" y="631">SÉC</text><text x="594" y="681">ÁO</text><text x="596" y="775">I-TA-LI-A</text>
+ <text x="693" y="557">BA LAN</text><text x="663" y="712">HUNG-GA-RI</text><text x="757" y="753">RU-MA-NI</text><text x="710" y="815">NAM TƯ</text><text x="743" y="875">HI LẠP</text>
+ <text x="488" y="701">THỤY SĨ</text><text x="863" y="906">THỔ NHĨ KỲ</text><text x="901" y="568" font-size="28">LIÊN XÔ</text><text x="874" y="962" font-size="28">CHÂU Á</text>
+</g>
+<!-- major attack directions retained from the reference -->
+<g class="arrow">
+ <path d="M530 475Q525 492 520 510"/><path d="M515 552Q483 552 465 564"/><path d="M521 605Q472 626 434 645"/>
+ <path d="M645 555Q675 560 701 576"/><path d="M680 627Q652 645 626 660"/><path d="M712 718Q700 744 690 765"/><path d="M762 790Q749 835 751 875"/>
+</g>
+</svg>
