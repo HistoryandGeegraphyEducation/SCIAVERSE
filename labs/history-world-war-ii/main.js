@@ -4,19 +4,16 @@
   const byId = id => document.getElementById(id);
   const mapObject = byId('mapObject');
   const mapStatus = byId('mapStatus');
-  const countryList = byId('countryList');
-  const eventList = byId('eventList');
+  const territorySelect = byId('territorySelect');
+  const eventSelect = byId('eventSelect');
   const soundToggle = byId('soundToggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const arrowColors = { german:'#9d403b', soviet:'#947b3d', italian:'#9a6d43' };
+  const arrowColors = { german:'#202625', soviet:'#202625', italian:'#202625' };
 
   const categories = [
-    { fill:'#df4a4d', order:['GERMANY'] },
-    { fill:'#cdc045', order:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ESTONIA','LATVIA','LITHUANIA'] },
-    { fill:'#ce974a', order:['ITALY','ROMANIA','HUNGARY','SLOVAKIA','BULGARIA','FINLAND','ALBANIA'] },
-    { fill:'#afa239', order:['ESTONIA','LATVIA','LITHUANIA'] },
-    { fill:'#82bd59', order:['UNITED KINGDOM','USSR','SWEDEN','SWITZERLAND','SPAIN','PORTUGAL','IRELAND','TÜRKIYE'] },
-    { fill:'#e0e0e0', order:['SWEDEN','SWITZERLAND','SPAIN','PORTUGAL','IRELAND','TÜRKIYE'] }
+    { fill:'#a9c98e', name:'Những nước trung lập', keys:['SWEDEN','SWITZERLAND','SPAIN','PORTUGAL','IRELAND','TÜRKIYE'] },
+    { fill:'#efb17e', name:'Những vùng bị phát xít Đức chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE'] },
+    { fill:'#9da3a5', name:'Lãnh thổ Đức và các vùng do Đức kiểm soát trước khi chiến tranh bùng nổ', keys:['GERMANY'] }
   ];
 
   const translations = {
@@ -91,23 +88,22 @@
   function injectMapStyles() {
     const style = mapDocument.createElementNS('http://www.w3.org/2000/svg','style');
     style.textContent = [
-      ':root{--history-territory-outline:#243c42;--history-country-focus:#173c39;--history-focus-stroke:#f7f5e9;--history-arrow-label:#17272a;--history-label-outline:#f5f7f5;--history-arrow-flow:#f8f6ed}',
-      '.territory-shape{cursor:pointer;transition:opacity 220ms ease,filter 220ms ease,stroke-width 220ms ease,stroke 220ms ease}',
-      '.territory-shape.is-dimmed{opacity:.68}',
-      '.territory-shape.is-highlighted{opacity:1;stroke:var(--history-territory-outline)!important;stroke-width:2.2!important}',
+      ':root{--history-territory-outline:#293c34;--history-country-focus:#173c39;--history-focus-stroke:#fffdf5;--history-arrow-label:#202625;--history-label-outline:#f5f7f5;--history-arrow-flow:#202625}',
+      '.territory-shape{cursor:pointer;transition:opacity 200ms ease,filter 200ms ease,stroke-width 200ms ease,stroke 200ms ease}',
+      '.territory-shape.is-dimmed{opacity:.7}',
+      '.territory-shape.is-highlighted{opacity:1;stroke:var(--history-territory-outline)!important;stroke-width:2.4!important;filter:brightness(1.05)}',
       '.territory-shape.is-country-focus{stroke:var(--history-focus-stroke)!important;stroke-width:4!important}',
-      'text.is-country-label{cursor:pointer;paint-order:stroke;stroke:transparent;stroke-width:0;transition:opacity 220ms ease,fill 220ms ease}',
-      'text.is-country-label.is-dimmed{opacity:.64}',
+      'text.is-country-label{cursor:pointer;paint-order:stroke;stroke:transparent;stroke-width:0;transition:opacity 200ms ease,fill 200ms ease}',
+      'text.is-country-label.is-dimmed{opacity:.62}',
       'text.is-country-label.is-highlighted{opacity:1;font-weight:bold}',
       'text.is-country-label.is-country-focus{fill:var(--history-country-focus)!important;stroke:var(--history-focus-stroke)!important;stroke-width:3!important;font-weight:bold!important}',
-      '.attack-arrow{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.4;stroke-dasharray:none;transition:opacity 220ms ease}',
-      '.attack-arrow.is-active{opacity:1}',
-      '.attack-arrow-flow{fill:none;stroke:var(--history-arrow-flow);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.04 .1;stroke-dashoffset:0;opacity:0;pointer-events:none}',
-      '.attack-arrow-flow.is-active{opacity:.9;animation:history-arrow-flow 1.45s linear infinite}',
-      '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:var(--history-arrow-label);stroke:var(--history-label-outline);stroke-width:4px;paint-order:stroke;opacity:.4;transition:opacity 220ms ease}',
+      '.attack-arrow{fill:none;stroke:#202625;stroke-linecap:butt;stroke-linejoin:miter;opacity:.22;stroke-dasharray:1;stroke-dashoffset:0;transition:opacity 220ms ease,stroke-width 220ms ease}',
+      '.attack-arrow.is-active{opacity:1;animation:history-arrow-draw 650ms ease-out both}',
+      '.attack-arrow-flow{display:none}',
+      '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:var(--history-arrow-label);stroke:var(--history-label-outline);stroke-width:4px;paint-order:stroke;opacity:.22;transition:opacity 200ms ease}',
       '.attack-arrow-label.is-active{opacity:1}',
-      '@keyframes history-arrow-flow{to{stroke-dashoffset:-.17}}',
-      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label,.attack-arrow-flow{animation:none!important;transition:none!important}.attack-arrow-flow.is-active{display:none}}'
+      '@keyframes history-arrow-draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}',
+      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label{animation:none!important;transition:none!important}}'
     ].join('');
     mapRoot.appendChild(style);
   }
@@ -157,175 +153,81 @@
   }
 
   function buildCountryGroups() {
-    const categoryFills = new Set(categories.map(item => item.fill));
+    const sourceFills = new Set(['#df4a4d','#cdc045','#ce974a','#afa239','#82bd59','#e0e0e0']);
     const labels = [...mapDocument.querySelectorAll('text[data-country-key]')].map(element => ({
-      key:element.getAttribute('data-country-key'),
-      element,
-      center:centerInLayer(element)
+      key:element.getAttribute('data-country-key'),element,center:centerInLayer(element)
     }));
-
     const groups = new Map(categories.map(item => [item.fill,new Map()]));
+    countryCenters = new Map(labels.map(label => [label.key,label.center]));
     const paths = [...mapDocument.querySelectorAll('path')].filter(path => {
-      const fill = fillOf(path);
-      if (!categoryFills.has(fill) || path.style.display === 'none') return false;
-      try {
-        const box = path.getBBox();
-        const center = centerInLayer(path);
-        return box.width * box.height > 1 && center.x > -20 && center.x < 1250 && center.y > -20 && center.y < 1035;
-      } catch {
-        return false;
-      }
+      if (!sourceFills.has(fillOf(path)) || path.style.display === 'none') return false;
+      try { const box=path.getBBox(),center=centerInLayer(path); return box.width*box.height>1 && center.x>-20 && center.x<1250 && center.y>-20 && center.y<1035; }
+      catch { return false; }
     });
-
     paths.forEach(path => {
-      const center = centerInLayer(path);
-      let nearest = null;
-      let nearestDistance = Infinity;
-      labels.forEach(label => {
-        const distance = Math.hypot(center.x - label.center.x, center.y - label.center.y);
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearest = label;
-        }
-      });
-      if (!nearest || nearestDistance > 245) return;
-
-      const fill = fillOf(path);
-      const group = groups.get(fill);
-      if (!group.has(nearest.key)) {
-        group.set(nearest.key,{
-          key:nearest.key,
-          name:translations[nearest.key],
-          label:nearest.element,
-          paths:[]
-        });
-      }
-      const country = group.get(nearest.key);
-      if (!country.paths.includes(path)) country.paths.push(path);
+      const center=centerInLayer(path);
+      let nearest=null,nearestDistance=Infinity;
+      labels.forEach(label=>{const d=Math.hypot(center.x-label.center.x,center.y-label.center.y);if(d<nearestDistance){nearestDistance=d;nearest=label;}});
+      if(!nearest || nearestDistance>245) return;
+      const category=categories.find(item=>item.keys.includes(nearest.key));
+      if(!category) return;
+      const group=groups.get(category.fill);
+      if(!group.has(nearest.key)) group.set(nearest.key,{key:nearest.key,name:translations[nearest.key],label:nearest.element,paths:[]});
+      const country=group.get(nearest.key);
+      if(!country.paths.includes(path)) country.paths.push(path);
       path.classList.add('territory-shape');
       path.setAttribute('data-country-key',nearest.key);
-      path.setAttribute('data-category',fill);
+      path.setAttribute('data-category',category.fill);
+      path.style.setProperty('fill',category.fill,'important');
     });
-
-    groups.forEach((group,fill) => {
-      const category = categories.find(item => item.fill === fill);
-      const rank = new Map((category?.order || []).map((key,index) => [key,index]));
-      const countries = [...group.values()].sort((a,b) => {
-        const ar = rank.has(a.key) ? rank.get(a.key) : 100;
-        const br = rank.has(b.key) ? rank.get(b.key) : 100;
-        return ar - br || a.name.localeCompare(b.name,'vi');
-      });
-      group.clear();
-      countries.forEach(country => group.set(country.key,country));
-    });
-
-    countriesByCategory = groups;
-    categoriesByCountry = new Map();
-    groups.forEach((group,fill) => group.forEach((country,key) => {
-      if (!categoriesByCountry.has(key)) categoriesByCountry.set(key,new Set());
-      categoriesByCountry.get(key).add(fill);
+    categoriesByCountry=new Map();
+    groups.forEach((group,fill)=>group.forEach((country,key)=>{
+      categoriesByCountry.set(key,new Set([fill]));
+      country.label.setAttribute('tabindex','0');
+      country.label.setAttribute('role','button');
+      country.label.setAttribute('aria-label',translations[key]);
+      country.label.addEventListener('click',()=>selectCountryFromMap(key));
+      country.label.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountryFromMap(key);}});
     }));
-    countryCenters = new Map(labels.map(label => [label.key,label.center]));
-
-    const mappedKeys = new Set([...groups.values()].flatMap(group => [...group.keys()]));
-    labels.forEach(label => {
-      if (!mappedKeys.has(label.key)) return;
-      label.element.setAttribute('tabindex','0');
-      label.element.setAttribute('role','button');
-      label.element.setAttribute('aria-label',translations[label.key]);
-      label.element.addEventListener('click',() => selectCountryFromMap(label.key));
-      label.element.addEventListener('keydown',event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          selectCountryFromMap(label.key);
-        }
-      });
-    });
-
-    paths.forEach(path => {
-      path.addEventListener('click',() => {
-        const key = path.getAttribute('data-country-key');
-        if (key) selectCountryFromMap(key);
-      });
-    });
-
+    paths.forEach(path=>path.addEventListener('click',()=>{const key=path.getAttribute('data-country-key');if(key)selectCountryFromMap(key);}));
     applyTerritoryState();
-  }
-
-  function renderCountryList() {
-    countryList.replaceChildren();
-    const countries = [];
-    selectedCategories.forEach(fill => {
-      const group = countriesByCategory.get(fill);
-      if (group) countries.push(...group.values());
-    });
-
-    const unique = new Map(countries.map(country => [country.key,country]));
-    [...unique.values()].forEach(country => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = country.name;
-      button.dataset.country = country.key;
-      button.setAttribute('aria-pressed',String(selectedCountryKey === country.key));
-      button.classList.toggle('is-current',selectedCountryKey === country.key);
-      button.addEventListener('click',() => {
-        selectedCountryKey = selectedCountryKey === country.key ? null : country.key;
-        applyTerritoryState();
-        renderCountryList();
-        playSound('country');
-      });
-      countryList.appendChild(button);
-    });
   }
 
   function applyTerritoryState() {
-    const hasSelection = selectedCategories.size > 0;
-    mapDocument.querySelectorAll('.territory-shape').forEach(path => {
-      const selected = selectedCategories.has(path.getAttribute('data-category'));
-      const focused = path.getAttribute('data-country-key') === selectedCountryKey;
-      path.classList.toggle('is-dimmed',hasSelection && !selected);
+    const hasSelection=selectedCategories.size>0;
+    mapDocument.querySelectorAll('.territory-shape').forEach(path=>{
+      const selected=selectedCategories.has(path.getAttribute('data-category'));
+      const focused=path.getAttribute('data-country-key')===selectedCountryKey;
+      path.classList.toggle('is-dimmed',hasSelection&&!selected);
       path.classList.toggle('is-highlighted',selected);
       path.classList.toggle('is-country-focus',focused);
     });
-
-    mapDocument.querySelectorAll('text.is-country-label').forEach(label => {
-      const key = label.getAttribute('data-country-key');
-      const categoryFills = categoriesByCountry.get(key) || new Set();
-      const selected = [...categoryFills].some(fill => selectedCategories.has(fill));
-      label.classList.toggle('is-dimmed',hasSelection && !selected);
+    mapDocument.querySelectorAll('text.is-country-label').forEach(label=>{
+      const key=label.getAttribute('data-country-key');
+      const selected=[...(categoriesByCountry.get(key)||[])].some(fill=>selectedCategories.has(fill));
+      label.classList.toggle('is-dimmed',hasSelection&&!selected);
       label.classList.toggle('is-highlighted',selected);
-      label.classList.toggle('is-country-focus',key === selectedCountryKey);
+      label.classList.toggle('is-country-focus',key===selectedCountryKey);
     });
-
-    document.querySelectorAll('.territory-choice').forEach(button => {
-      const selected = selectedCategories.has(button.dataset.category);
-      button.classList.toggle('is-selected',selected);
-      button.setAttribute('aria-pressed',String(selected));
-    });
+    [...territorySelect.options].forEach(option=>{option.selected=selectedCategories.has(option.value);});
   }
 
-  function toggleCategory(fill) {
-    if (selectedCategories.has(fill)) {
-      selectedCategories.delete(fill);
-      if (selectedCountryKey && countriesByCategory.get(fill)?.has(selectedCountryKey)) selectedCountryKey = null;
-    } else {
-      selectedCategories.add(fill);
-    }
+  function syncTerritorySelection() {
+    selectedCategories.clear();
+    [...territorySelect.selectedOptions].forEach(option=>selectedCategories.add(option.value));
+    if(selectedCountryKey && ![...(categoriesByCountry.get(selectedCountryKey)||[])].some(fill=>selectedCategories.has(fill))) selectedCountryKey=null;
     applyTerritoryState();
-    renderCountryList();
     playSound('country');
   }
 
   function selectCountryFromMap(key) {
-    for (const [fill,group] of countriesByCategory.entries()) {
-      if (!group.has(key)) continue;
-      selectedCategories.add(fill);
-      selectedCountryKey = key;
-      applyTerritoryState();
-      renderCountryList();
-      playSound('country');
-      return;
-    }
+    const fills=categoriesByCountry.get(key);
+    if(!fills?.size) return;
+    const fill=[...fills][0];
+    selectedCategories.add(fill);
+    selectedCountryKey=key;
+    applyTerritoryState();
+    playSound('country');
   }
 
   function addMarker(defs,id,color) {
@@ -412,64 +314,37 @@
   }
 
   function renderEventList() {
-    eventList.replaceChildren();
-    const years = [...new Set(attackEvents.map(item => item.year))].sort((a,b) => a-b);
-
-    years.forEach(year => {
-      const groupItem = document.createElement('li');
-      groupItem.className = 'event-year';
-      const heading = document.createElement('h3');
-      heading.textContent = String(year);
-      const list = document.createElement('ol');
-      const events = attackEvents.filter(item => item.year === year).sort((a,b) => a.date.localeCompare(b.date) || a.priority - b.priority);
-
-      events.forEach(eventData => {
-        const item = document.createElement('li');
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'event-choice';
-        button.dataset.eventId = eventData.id;
-        button.setAttribute('aria-pressed',String(selectedEvents.has(eventData.id)));
-        button.classList.toggle('is-selected',selectedEvents.has(eventData.id));
-
-        const date = document.createElement('time');
-        date.dateTime = eventData.date;
-        date.textContent = eventData.dateLabel;
-        const label = document.createElement('span');
-        label.textContent = eventData.label;
-        button.append(date,label);
-        button.addEventListener('click',() => toggleEvent(eventData.id));
-        item.appendChild(button);
-        list.appendChild(item);
+    eventSelect.replaceChildren();
+    [...new Set(attackEvents.map(item=>item.year))].sort((a,b)=>a-b).forEach(year=>{
+      const group=document.createElement('optgroup');
+      group.label=String(year);
+      attackEvents.filter(item=>item.year===year).sort((a,b)=>a.date.localeCompare(b.date)||a.priority-b.priority).forEach(eventData=>{
+        const option=document.createElement('option');
+        option.value=eventData.id;
+        option.textContent=eventData.dateLabel+' — '+eventData.label;
+        group.appendChild(option);
       });
-
-      groupItem.append(heading,list);
-      eventList.appendChild(groupItem);
+      eventSelect.appendChild(group);
     });
   }
 
   function applyArrowState() {
-    arrowElements.forEach((arrow,id) => {
-      const selected = selectedEvents.has(id);
+    arrowElements.forEach((arrow,id)=>{
+      const selected=selectedEvents.has(id);
       arrow.path.classList.toggle('is-active',selected);
-      arrow.path.classList.toggle('is-dimmed',selectedEvents.size > 0 && !selected);
-      arrow.flowPath.classList.toggle('is-active',selected);
-      if (arrow.label) {
+      arrow.path.classList.toggle('is-dimmed',selectedEvents.size>0&&!selected);
+      arrow.flowPath.classList.remove('is-active');
+      if(arrow.label){
         arrow.label.classList.toggle('is-active',selected);
-        arrow.label.classList.toggle('is-dimmed',selectedEvents.size > 0 && !selected);
+        arrow.label.classList.toggle('is-dimmed',selectedEvents.size>0&&!selected);
       }
     });
-
-    eventList.querySelectorAll('.event-choice').forEach(button => {
-      const selected = selectedEvents.has(button.dataset.eventId);
-      button.classList.toggle('is-selected',selected);
-      button.setAttribute('aria-pressed',String(selected));
-    });
+    [...eventSelect.options].forEach(option=>{option.selected=selectedEvents.has(option.value);});
   }
 
-  function toggleEvent(id) {
-    if (selectedEvents.has(id)) selectedEvents.delete(id);
-    else selectedEvents.add(id);
+  function syncEventSelection() {
+    selectedEvents.clear();
+    [...eventSelect.selectedOptions].forEach(option=>selectedEvents.add(option.value));
     applyArrowState();
     playSound('event');
   }
@@ -528,9 +403,8 @@
     renderEventList();
     mapStatus.hidden = true;
 
-    document.querySelectorAll('.territory-choice').forEach(button => {
-      button.addEventListener('click',() => toggleCategory(button.dataset.category));
-    });
+    territorySelect.addEventListener('change',syncTerritorySelection);
+    eventSelect.addEventListener('change',syncEventSelection);
 
     soundToggle.addEventListener('click',() => {
       soundEnabled = !soundEnabled;
