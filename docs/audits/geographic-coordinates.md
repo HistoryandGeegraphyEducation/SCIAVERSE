@@ -164,3 +164,8 @@ Vì vậy:
 - Trạng thái kỹ thuật tiếp tục là `sciaverse-pilot-in-progress` cho đến khi browser smoke mới có kết quả xác nhận.
 - Trạng thái khoa học `validated` không thay đổi; việc chuyển trạng thái kỹ thuật không thay thế nghiệm thu khoa học.
 
+
+
+## Kết quả xác minh kỹ thuật — 01/12/2026
+
+Texture Blue Marble từ NASA SVS đã tải thành công trong Chromium; các điều khiển tọa độ hoạt động trong browser smoke. Trang thuộc bộ 43 mô hình đã qua browser smoke ở bốn kích thước và 43 nhóm tương tác trên commit `48b177658a72108864b1dd5f7360c22e24e5564b`. Validation [46565801530](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565801530) và GitHub Pages [46565800165](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565800165) đều thành công. Không thực hiện kiểm chứng Android vật lý theo phạm vi đã thống nhất. Trạng thái khoa học không thay đổi.
