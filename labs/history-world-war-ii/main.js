@@ -173,7 +173,7 @@
       path.setAttribute('data-country-key',nearest.key);
       const category=categories.find(item=>item.keys.includes(nearest.key));
       path.setAttribute('data-category',category ? category.fill : 'unassigned');
-      if(!category) return;
+      if(!category){path.style.setProperty('fill','#e6e7e3','important');return;}
       const group=groups.get(category.fill);
       if(!group.has(nearest.key)) group.set(nearest.key,{key:nearest.key,name:translations[nearest.key],label:nearest.element,paths:[]});
       const country=group.get(nearest.key);
