@@ -245,3 +245,10 @@ Bộ dữ liệu biểu đồ khí hậu lấy chuẩn WMO 1991–2020 của Th�
 Đã bổ sung browser smoke cho các công thức và trạng thái biên chính: múi giờ UTC+7 tại 106°Đ, mùa hai bán cầu, Coriolis đổi dấu, vùng xích đạo, mực ngưng kết, điểm sương, độ phát xạ hồng ngoại và số liệu tháng 9. Kết quả CI mới vẫn cần xác nhận.
 
 Hàng đợi còn 8 mô hình duy nhất thuộc Đợt 4B và 4C.
+
+
+## Cập nhật kiểm thử và hàng đợi — 01/12/2026
+
+Registry hiện có 44 bản ghi, 35 đường dẫn triển khai, 24 `verified-in-build`, 11 `sciaverse-pilot-in-progress` và 8 mô hình duy nhất còn `not-migrated` (cộng một alias không tạo triển khai riêng). Trạng thái khoa học giữ nguyên 12 `validated`, 13 `in-review`, 19 `not-reviewed`.
+
+Browser smoke đã được mở rộng để bao phủ 35 trang mô hình ở bốn kích thước, sáu trang hồ sơ lĩnh vực và các tương tác riêng cho các pilot mới. Registry test đã chuyển sang chấp nhận phiên bản truy vấn khác nhau của `model-levels.js` nhưng vẫn yêu cầu mọi trang triển khai nạp module này. Kết quả workflow của các thay đổi mới cần được xác nhận; không ghi nhận CI đạt khi chưa có log.
