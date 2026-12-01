@@ -36,5 +36,10 @@
   "bieu-do-khi-hau-tuong-tac": "docs/audits/climate-chart.md",
   "hinh-thanh-van-dong-bang-ha": "docs/audits/glacier.md",
   "song-thuy-trieu-dong-bien": "docs/audits/ocean-motion.md",
-  "hinh-thanh-thoai-hoa-dat": "docs/audits/soil.md"
+  "hinh-thanh-thoai-hoa-dat": "docs/audits/soil.md",
+  "dinh-huong-ngoai-thuc-dia": "docs/audits/field-orientation.md",
+  "canh-quan-theo-vi-do": "docs/audits/latitude-landscape.md",
+  "phan-bo-dan-cu-the-gioi": "docs/audits/population.md",
+  "bien-doi-canh-quan-con-nguoi": "docs/audits/land-change.md",
+  "khai-thac-tai-nguyen-ben-vung": "docs/audits/sustainable-resources.md"
 }
