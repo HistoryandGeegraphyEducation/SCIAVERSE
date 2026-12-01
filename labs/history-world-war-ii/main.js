@@ -136,16 +136,19 @@
       'url(#lineargradient26928)','url(#lineargradient24982)','url(#lineargradient6094)'
     ]);
 
+    const borderPaths = [];
     mapDocument.querySelectorAll('path').forEach(path => {
       const fill = fillOf(path);
       const style = path.getAttribute('style') || '';
-      const stroke = (style.match(/(?:^|;)\s*stroke:\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
+      const stroke = (style.match(/(?:^|;)\\s*stroke:\\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
       if (arrowFills.has(fill)) {
         path.style.display = 'none';
       } else if (fill === 'none' && stroke === '#787878') {
         path.classList.add('historical-border');
+        borderPaths.push(path);
       }
     });
+    borderPaths.forEach(path => path.parentNode?.appendChild(path));;
   }
 
   function translateMapLabels() {
@@ -164,23 +167,6 @@
         element.textContent = placeTranslations[original];
       }
     });
-  }
-
-  function localCenterIsNorway(path) {
-    try {
-      const box=path.getBBox();
-      const center=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
-        .matrixTransform(path.getCTM())
-        .matrixTransform(mapLayer.getCTM().inverse());
-      const norway=countryCenters.get('NORWAY');
-      if(!norway) return false;
-      return center.x >= norway.x - 72 &&
-        center.x <= norway.x + 58 &&
-        center.y >= norway.y - 118 &&
-        center.y <= norway.y + 142;
-    } catch {
-      return false;
-    }
   }
 
   function localCenterIsNorthernPoland(path, polandCenter) {
@@ -222,17 +208,29 @@
     paths.forEach(path => {
       let owner=null,nearest=Infinity;
       try {
-        const box=path.getBBox();
-        const localCenter=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
-          .matrixTransform(path.getCTM())
-          .matrixTransform(mapLayer.getCTM().inverse());
-        ownershipLabels.forEach(label=>{
-          const distance=Math.hypot(localCenter.x-label.center.x,localCenter.y-label.center.y);
-          if(distance<nearest){nearest=distance;owner=label;}
-        });
+        const layerMatrix=mapLayer.getCTM();
+        const pathInverse=path.getCTM().inverse();
+        owner=ownershipLabels.find(label=>{
+          try {
+            const point=new DOMPoint(label.center.x,label.center.y)
+              .matrixTransform(layerMatrix)
+              .matrixTransform(pathInverse);
+            return path.isPointInFill(point);
+          } catch {
+            return false;
+          }
+        }) || null;
+        if(!owner){
+          const box=path.getBBox();
+          const localCenter=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
+            .matrixTransform(path.getCTM())
+            .matrixTransform(mapLayer.getCTM().inverse());
+          ownershipLabels.forEach(label=>{
+            const distance=Math.hypot(localCenter.x-label.center.x,localCenter.y-label.center.y);
+            if(distance<nearest){nearest=distance;owner=label;}
+          });
+        }
       } catch {}
-      const norwaySector=owner && localCenterIsNorway(path);
-      if(norwaySector) owner=labels.find(label=>label.key==='NORWAY') || owner;
       const polandNorthernSector=owner?.key==='POLAND' && localCenterIsNorthernPoland(path,owner.center);
       const category=polandNorthernSector
         ? categories[2]
