@@ -177,6 +177,56 @@ try{
   await aModelPage.waitForFunction(()=>document.querySelector('#profileStatus')?.dataset.state==='ready',{timeout:30000});
   await aModelPage.locator('#profileRoute').selectOption('cd');
   assert.match(await aModelPage.locator('#profileSummary').textContent(),/^Tuyến CD:/);
+  await aModelPage.goto(base+'/simulations/earth/time-zones/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.locator('#timeZoneLongitude').evaluate(element=>{element.value='106';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#theoreticalZone').textContent(),'UTC+7');
+  await aModelPage.locator('#timeZoneCity').selectOption('Asia/Ho_Chi_Minh');
+  assert.match(await aModelPage.locator('#ianaTime').textContent(),/19:00/);
+
+  await aModelPage.goto(base+'/simulations/earth/seasons/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.waitForFunction(()=>document.querySelector('#seasonsStatus')?.dataset.state==='ready',{timeout:30000});
+  await aModelPage.locator('#seasonDay').evaluate(element=>{element.value='172';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#northSeason').textContent(),'Hạ');
+  assert.equal(await aModelPage.locator('#southSeason').textContent(),'Đông');
+  await aModelPage.locator('#seasonDay').evaluate(element=>{element.value='355';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#northSeason').textContent(),'Đông');
+  assert.equal(await aModelPage.locator('#southSeason').textContent(),'Hạ');
+
+  await aModelPage.goto(base+'/simulations/earth/pressure-wind/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.locator('#windLatitude').evaluate(element=>{element.value='30';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.match(await aModelPage.locator('#coriolisParameter').textContent(),/^7/);
+  assert.match(await aModelPage.locator('#geostrophicSpeed').textContent(),/m\/s/);
+  await aModelPage.locator('#windLatitude').evaluate(element=>{element.value='0';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#geostrophicSpeed').textContent(),'Không áp dụng');
+
+  await aModelPage.goto(base+'/simulations/earth/clouds-rain/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.locator('#cloudLift').evaluate(element=>{element.value='2000';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#cloudState').textContent(),'Đã đạt mực ngưng kết');
+  assert.equal(await aModelPage.locator('#cloudRain').isDisabled(),false);
+  await aModelPage.locator('#cloudRain').click();
+  assert.equal(await aModelPage.locator('#cloudRain').getAttribute('aria-pressed'),'true');
+  await aModelPage.locator('#cloudLift').evaluate(element=>{element.value='0';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#cloudRain').isDisabled(),true);
+
+  await aModelPage.goto(base+'/simulations/earth/condensation/index.html',{waitUntil:'domcontentloaded'});
+  assert.equal(await aModelPage.locator('#condensationState').textContent(),'Có điều kiện ngưng tụ');
+  await aModelPage.locator('#condSurfaceTemp').evaluate(element=>{element.value='30';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#condensationState').textContent(),'Chưa đạt điểm sương');
+
+  await aModelPage.goto(base+'/simulations/earth/greenhouse/index.html',{waitUntil:'domcontentloaded'});
+  const initialGreenhouse=Number((await aModelPage.locator('#surfaceTemp').textContent()).replace(',','.').replace('°C',''));
+  await aModelPage.locator('#infraredEmissivity').evaluate(element=>{element.value='0.95';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  const strongerGreenhouse=Number((await aModelPage.locator('#surfaceTemp').textContent()).replace(',','.').replace('°C',''));
+  assert.ok(strongerGreenhouse>initialGreenhouse,'higher effective infrared emissivity should increase the one-layer model surface temperature');
+
+  await aModelPage.goto(base+'/simulations/earth/climate-chart/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.waitForFunction(()=>document.querySelector('#climateStatus')?.dataset.state==='ready',{timeout:10000});
+  await aModelPage.locator('#climateMonth').selectOption('8');
+  assert.equal(await aModelPage.locator('#climateTmin').textContent(),'25,0°C');
+  assert.equal(await aModelPage.locator('#climateTmax').textContent(),'32,6°C');
+  assert.equal(await aModelPage.locator('#climateRain').textContent(),'273,0 mm');
+  assert.equal(await aModelPage.locator('#climateRainDays').textContent(),'18,0 ngày');
+
   await aModelPage.goto(base+'/simulations/biology/food-web/index.html',{waitUntil:'domcontentloaded'});
   await aModelPage.waitForSelector('#foodWebDesktop .food-web-node',{timeout:10000});
   assert.equal(await aModelPage.locator('#foodWebDesktop .food-web-node').count(),10);
