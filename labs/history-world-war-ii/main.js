@@ -169,15 +169,15 @@
       let nearest=null,nearestDistance=Infinity;
       labels.forEach(label=>{const d=Math.hypot(center.x-label.center.x,center.y-label.center.y);if(d<nearestDistance){nearestDistance=d;nearest=label;}});
       if(!nearest || nearestDistance>245) return;
+      path.classList.add('territory-shape');
+      path.setAttribute('data-country-key',nearest.key);
       const category=categories.find(item=>item.keys.includes(nearest.key));
+      path.setAttribute('data-category',category ? category.fill : 'unassigned');
       if(!category) return;
       const group=groups.get(category.fill);
       if(!group.has(nearest.key)) group.set(nearest.key,{key:nearest.key,name:translations[nearest.key],label:nearest.element,paths:[]});
       const country=group.get(nearest.key);
       if(!country.paths.includes(path)) country.paths.push(path);
-      path.classList.add('territory-shape');
-      path.setAttribute('data-country-key',nearest.key);
-      path.setAttribute('data-category',category.fill);
       path.style.setProperty('fill',category.fill,'important');
     });
     categoriesByCountry=new Map();
