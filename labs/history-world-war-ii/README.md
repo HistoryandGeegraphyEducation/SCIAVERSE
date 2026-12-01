@@ -15,8 +15,8 @@ Tư liệu chiến dịch năm 1942: U.S. Army Center of Military History, The G
 - Bản đồ nền thể hiện châu Âu giai đoạn 1939–1941.
 - Bốn bộ mũi tên 1939, 1940, 1941 và 1942 là lớp tương tác bổ sung. Các mũi tên năm 1942 biểu diễn khái quát cuộc tiến công mùa hè của Đức, từ hướng Voronezh rồi phân thành hai hướng Stalingrad và Kavkaz.
 - Độ dày mũi tên dùng để phân cấp thứ tự trình bày, không biểu thị quân số hoặc quy mô lực lượng.
-- Các nhóm màu lãnh thổ giữ theo chú giải của bản đồ nền. Đây không phải bản sao bảng màu của Hình 4.3 trong SGK.
-- Việc liên kết một số vùng tô màu với nhãn quốc gia được xác định từ vị trí hình học trên SVG. Cần rà soát thủ công từng vùng trước khi nghiệm thu khoa học.
+- Ba nhóm màu lãnh thổ được tổ chức theo chú giải Hình 4.3 trong SGK. Những vùng không có nhãn quốc gia riêng trong SVG nền, gồm một số lãnh thổ lịch sử đã sáp nhập, vẫn cần đối chiếu thủ công với bản đồ SGK trước khi nghiệm thu.
+- Mũi tên chỉ xuất hiện sau khi chọn mốc sự kiện. Các tuyến trên biển được thể hiện riêng với tuyến trên bộ; đường đi dạng sơ đồ, không phải dữ liệu hàng hải GIS.
 
 ## Tách biệt với Giai đoạn 1 của SCIAVERSE
 
