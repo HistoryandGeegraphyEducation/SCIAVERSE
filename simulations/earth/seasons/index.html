@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Mô hình chuyển động Trái Đất quanh Mặt Trời với trục nghiêng gần như giữ nguyên hướng trong không gian."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Sự hình thành bốn mùa</title>
+<link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="../../../three-loader.js" defer></script><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#seasonsMain">Bỏ qua điều hướng</a>
+<header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main seasons-main" id="seasonsMain">
+<header class="model-intro"><h1>Sự hình thành bốn mùa</h1><p>Quan sát trục Trái Đất nghiêng khoảng 23,44° và giữ gần như cùng hướng khi Trái Đất chuyển động quanh Mặt Trời.</p></header>
+<section class="seasons-layout">
+<div class="model-visual">
+<div class="seasons-stage" id="seasonsStage"><canvas id="seasonsCanvas" aria-label="Mô hình ba chiều Trái Đất chuyển động quanh Mặt Trời với trục nghiêng"></canvas><div id="seasonsStatus" class="seasons-status" role="status" data-state="loading">Đang khởi tạo mô hình</div></div>
+<div class="seasons-date-control"><label for="seasonDay">Vị trí trong năm <output id="seasonDayValue" for="seasonDay">Ngày 172</output></label><input id="seasonDay" type="range" min="1" max="365" step="1" value="172"></div>
+<div class="seasons-results"><div class="model-result"><small>Xích vĩ Mặt Trời gần đúng</small><strong id="seasonDeclination">—</strong></div><div class="model-result"><small>Bán cầu Bắc</small><strong id="northSeason">—</strong></div><div class="model-result"><small>Bán cầu Nam</small><strong id="southSeason">—</strong></div></div>
+</div>
+<aside class="model-panel"><h2>Vị trí mùa</h2><div class="season-presets"><button type="button" data-day="80">Xuân phân</button><button type="button" data-day="172">Hạ chí</button><button type="button" data-day="266">Thu phân</button><button type="button" data-day="355">Đông chí</button></div>
+<div class="season-explanation"><h3>Nguyên nhân chính</h3><p>Trục quay nghiêng làm thay đổi góc chiếu và thời gian chiếu sáng theo mùa ở mỗi bán cầu. Khi bán cầu Bắc nghiêng về phía Mặt Trời, bán cầu Nam nghiêng xa Mặt Trời và ngược lại.</p><h3>Khoảng cách đến Mặt Trời</h3><p>Độ lệch quỹ đạo khỏi hình tròn không phải nguyên nhân chính tạo ra các mùa.</p></div></aside>
+</section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://science.nasa.gov/helio-and-you-seasons-on-earth-mars-and-beyond/" target="_blank" rel="noopener noreferrer">NASA — Seasons on Earth, Mars, and Beyond</a>; <a href="https://aa.usno.navy.mil/faq/seasons_orbit" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory — The Seasons and the Earth's Orbit</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth1" defer></script></body></html>
