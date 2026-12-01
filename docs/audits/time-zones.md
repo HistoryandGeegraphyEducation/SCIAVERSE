@@ -1,7 +1,7 @@
 # Hệ thống múi giờ thế giới — Phiếu đặc tả và kiểm tra
 
 Trạng thái khoa học: `not-reviewed`  
-Trạng thái kỹ thuật: `sciaverse-pilot-in-progress`  
+Trạng thái kỹ thuật: `verified-in-build`  
 Lĩnh vực chính: Trái Đất và môi trường
 
 ## Cơ sở khoa học
@@ -33,3 +33,8 @@ Giờ dân sự không chỉ là phép chia kinh độ. Biên giới quốc gia,
 ## Kiểm thử
 
 Kiểm tra kinh độ 0° cho UTC+0; kinh độ 106° Đông cho UTC+7; thay đổi ngày/giờ UTC cập nhật ba cách biểu diễn; giờ IANA phản ánh quy tắc của vùng đã chọn. Kiểm tra responsive 320–430 CSS px và keyboard focus.
+
+
+## Kết quả xác minh kỹ thuật — 01/12/2026
+
+Tọa độ 106° Đông cho UTC+7; giờ dân sự IANA của Thành phố Hồ Chí Minh được kiểm tra trong browser smoke. Trang thuộc bộ 43 mô hình đã qua browser smoke ở bốn kích thước và 43 nhóm tương tác trên commit `48b177658a72108864b1dd5f7360c22e24e5564b`. Validation [46565801530](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565801530) và GitHub Pages [46565800165](https://github.com/HistoryandGeegraphyEducation/SCIAVERSE/actions/runs/46565800165) đều thành công. Không thực hiện kiểm chứng Android vật lý theo phạm vi đã thống nhất. Trạng thái khoa học không thay đổi.
