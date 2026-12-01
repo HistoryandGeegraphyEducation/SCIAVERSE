@@ -944,7 +944,7 @@ Lập bản đồ cơ sở khoa học, đối tượng nghiên cứu, phương p
 
 ### Đợt 2 — Thiên văn học và không gian
 
-Chuyển đổi 1 mô hình mới: Hiện tượng ngày và đêm. Bản ghi Trái Đất tự quay quanh trục đã được xác định trùng với mô hình `traidat` đang triển khai và được đánh dấu `supersededBy`, không tạo bản sao.
+Đã dựng pilot cho Hiện tượng ngày và đêm. Bản ghi Trái Đất tự quay quanh trục đã được xác định trùng với mô hình `traidat` đang triển khai và được đánh dấu `supersededBy`, không tạo bản sao. Pilot ngày đêm vẫn ở trạng thái kỹ thuật `sciaverse-pilot-in-progress` và khoa học `not-reviewed` cho đến khi hoàn tất kiểm thử.
 
 ### Đợt 3 — Sinh học
 
@@ -973,4 +973,14 @@ Mỗi đợt phải có đặc tả khoa học, đặc tả kỹ thuật, kiểm
 Trang lĩnh vực hiển thị hồ sơ theo lĩnh vực được chọn. Danh mục mô hình chỉ hiển thị mô hình đồng thời `validated` và `verified-in-build`; các mô hình `in-review`, pilot hoặc chưa chuyển đổi không xuất hiện như nội dung đã nghiệm thu.
 
 Rà soát Registry phát hiện bản ghi `traidat-tu-quay-quanh-truc` trùng đối tượng với mô hình `traidat` đã có trang triển khai. Bản ghi nguồn được đánh dấu `supersededBy: traidat`; không tạo mô hình thứ hai. Vì vậy hàng đợi có 18 mô hình duy nhất cần triển khai, không phải 19 mô hình mới.
+
+
+
+## Cập nhật Đợt 2 — Thiên văn học và không gian
+
+Đã tạo pilot riêng cho mô hình **Hiện tượng ngày và đêm** tại `simulations/astronomy/day-night/`. Mô hình có quả cầu 3D chiếu sáng theo xích vĩ Mặt Trời và góc giờ; điều khiển vĩ độ, ngày trong năm và giờ Mặt Trời địa phương; tính độ cao Mặt Trời, thời điểm mọc/lặn hình học và thời lượng ban ngày, bao gồm trường hợp ngày cực và đêm cực.
+
+Đặc tả và giới hạn: [day-night.md](audits/day-night.md). Trạng thái khoa học giữ `not-reviewed`; trạng thái kỹ thuật là `sciaverse-pilot-in-progress` cho đến khi workflow kiểm thử đạt.
+
+Bản ghi Trái Đất tự quay trong hàng đợi được giữ dưới dạng alias truy vết tới mô hình `traidat` đã triển khai; không tạo mô hình trùng lặp.
 
