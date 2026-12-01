@@ -177,6 +177,48 @@ try{
   await aModelPage.waitForFunction(()=>document.querySelector('#profileStatus')?.dataset.state==='ready',{timeout:30000});
   await aModelPage.locator('#profileRoute').selectOption('cd');
   assert.match(await aModelPage.locator('#profileSummary').textContent(),/^Tuyến CD:/);
+  await aModelPage.goto(base+'/simulations/earth/field-orientation/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.locator('#startLat').fill('0');
+  await aModelPage.locator('#startLon').fill('0');
+  await aModelPage.locator('#endLat').fill('0');
+  await aModelPage.locator('#endLon').fill('10');
+  assert.equal(await aModelPage.locator('#trueBearing').textContent(),'90,0°');
+  assert.match(await aModelPage.locator('#orientationDistance').textContent(),/1\.111,95/);
+  await aModelPage.locator('#magneticDeclination').evaluate(element=>{element.value='10';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#magneticBearing').textContent(),'80,0°');
+
+  await aModelPage.goto(base+'/simulations/earth/latitude-landscape/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.waitForFunction(()=>document.querySelector('#latitudeStatus')?.dataset.state==='ready',{timeout:30000});
+  await aModelPage.locator('#latitudeValue').evaluate(element=>{element.value='0';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#latitudeZone').textContent(),'Vùng xích đạo');
+  assert.equal(await aModelPage.locator('#latitudeSunAngle').textContent(),'90,0°');
+  await aModelPage.locator('#latitudeValue').evaluate(element=>{element.value='70';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#latitudeZone').textContent(),'Đới cực');
+
+  await aModelPage.goto(base+'/simulations/earth/population/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.waitForFunction(()=>document.querySelectorAll('#regionPopulationChart .population-bar-row').length===6,{timeout:10000});
+  assert.equal(await aModelPage.locator('#worldPopulation').textContent(),'8,162 tỉ');
+  await aModelPage.locator('[data-population-mode="density"]').click();
+  await aModelPage.locator('#populationCountry').selectOption('BGD');
+  assert.equal(await aModelPage.locator('#countryDensityValue').textContent(),'1.333,35 người/km²');
+
+  await aModelPage.goto(base+'/simulations/earth/land-change/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.locator('#landScenario').selectOption('grass-pasture');
+  const beforeCover=await aModelPage.locator('#landBefore rect').first().getAttribute('fill');
+  const afterCover=await aModelPage.locator('#landAfter rect').first().getAttribute('fill');
+  assert.notEqual(beforeCover,afterCover);
+  await aModelPage.locator('#landChangeExtent').evaluate(element=>{element.value='60';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#landChangeArea').textContent(),'60%');
+
+  await aModelPage.goto(base+'/simulations/earth/sustainable-resources/index.html',{waitUntil:'domcontentloaded'});
+  const renewableStock=Number((await aModelPage.locator('#resourceFinalValue').textContent()).replace(',','.').replace(' đơn vị',''));
+  assert.ok(renewableStock>0);
+  await aModelPage.locator('#resourceHarvest').evaluate(element=>{element.value='100';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#resourceFinalValue').textContent(),'0,0 đơn vị');
+  await aModelPage.locator('#resourceType').selectOption('nonrenewable');
+  await aModelPage.locator('#resourceHarvest').evaluate(element=>{element.value='20';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#resourceFinalValue').textContent(),'0,0 đơn vị');
+
   await aModelPage.goto(base+'/simulations/earth/glacier/index.html',{waitUntil:'domcontentloaded'});
   await aModelPage.locator('#glacierAccumulation').evaluate(element=>{element.value='2.5';element.dispatchEvent(new Event('input',{bubbles:true}));});
   await aModelPage.locator('#glacierAblation').evaluate(element=>{element.value='1.0';element.dispatchEvent(new Event('input',{bubbles:true}));});
