@@ -50,9 +50,11 @@
       { date:'28-10-1940', label:'Italia tấn công Hy Lạp từ Albania', from:'ALBANIA', to:'GREECE', side:'italian', width:2.3, curve:18, priority:6 }
     ],
     1941: [
-      { date:'22-6-1941', label:'Đức tấn công Liên Xô', from:'GERMANY', to:'USSR', side:'german', width:5, curve:-32, priority:1 },
-      { date:'6-4-1941', label:'Đức và đồng minh tiến công Nam Tư', from:'GERMANY', to:'YUGOSLAVIA', side:'german', width:3.8, curve:20, priority:2 },
-      { date:'6-4-1941', label:'Đức tiến công Hy Lạp qua Bulgaria', from:'BULGARIA', to:'GREECE', side:'german', width:3, curve:18, priority:3 }
+      { date:'22-6-1941', label:'Hướng tiến công chủ yếu về Mát-xcơ-va', from:'GERMANY', to:'USSR', side:'german', width:5, curve:-42, priority:1, toOffset:{x:130,y:-20}, endLabel:'Mát-xcơ-va' },
+      { date:'22-6-1941', label:'Hướng tiến công lên Leningrad', from:'GERMANY', to:'USSR', side:'german', width:4.2, curve:66, priority:2, toOffset:{x:82,y:-180}, endLabel:'Leningrad' },
+      { date:'22-6-1941', label:'Hướng tiến công xuống Ukraine', from:'GERMANY', to:'USSR', side:'german', width:3.6, curve:18, priority:3, toOffset:{x:125,y:110}, endLabel:'Ki-ép' },
+      { date:'6-4-1941', label:'Đức và đồng minh tiến công Nam Tư', from:'GERMANY', to:'YUGOSLAVIA', side:'german', width:3, curve:20, priority:4 },
+      { date:'6-4-1941', label:'Đức tiến công Hy Lạp qua Bulgaria', from:'BULGARIA', to:'GREECE', side:'german', width:2.5, curve:18, priority:5 }
     ],
     1942: [
       { date:'28-6-1942', label:'Đức mở cuộc tiến công mùa hè hướng Stalingrad', from:'GERMANY', to:'USSR', side:'german', width:5, curve:-18, priority:1, toOffset:{x:178,y:42}, endLabel:'Stalingrad' },
