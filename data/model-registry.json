@@ -102,7 +102,8 @@
     "implementationType": "shared-catalog",
     "scientificStatus": "not-reviewed",
     "implementationStatus": "not-migrated",
-    "notes": "Chưa được thẩm định khoa học; không sử dụng trong bản công bố SCIAVERSE."
+    "notes": "Bản ghi nguồn trùng đối tượng nghiên cứu với mô hình đã triển khai `traidat` (Trái Đất tự quay). Không tạo mô hình thứ hai; nội dung và đường dẫn được quản lý tại bản ghi `traidat`.",
+    "supersededBy": "traidat"
   },
   {
     "id": "ngay-va-dem",
