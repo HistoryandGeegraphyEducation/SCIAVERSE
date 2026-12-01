@@ -1572,9 +1572,5 @@
          x="127.41992"
          y="570.96967"
          id="tspan6222-6-6">1940.42</tspan></text>
-    <g id="pre-1938-central-europe-borders" transform="translate(-292.67902,-54.471111)" fill="none" stroke="#343a38" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
-      <path id="border-czechoslovakia-pre1938" d="M 426,628 L 438,622 L 449,611 L 463,604 L 477,603 L 488,611 L 496,624 L 491,638 L 480,649 L 468,657 L 456,665 L 443,660 L 432,649 Z"/>
-      <path id="border-austria-pre1938" d="M 414,674 L 430,666 L 445,665 L 456,672 L 470,681 L 477,693 L 468,704 L 452,709 L 435,706 L 421,698 L 410,687 Z"/>
-    </g>
   </g>
 </svg>
