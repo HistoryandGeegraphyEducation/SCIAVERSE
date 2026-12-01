@@ -111,7 +111,10 @@ test('No middle-dot separators in newly introduced space and knowledge files',()
     'simulations/earth/clouds-rain/index.html','simulations/earth/clouds-rain/main.js','simulations/earth/clouds-rain/styles.css',
     'simulations/earth/condensation/index.html','simulations/earth/condensation/main.js','simulations/earth/condensation/styles.css',
     'simulations/earth/greenhouse/index.html','simulations/earth/greenhouse/main.js','simulations/earth/greenhouse/styles.css',
-    'simulations/earth/climate-chart/index.html','simulations/earth/climate-chart/main.js','simulations/earth/climate-chart/styles.css'
+    'simulations/earth/climate-chart/index.html','simulations/earth/climate-chart/main.js','simulations/earth/climate-chart/styles.css',
+'simulations/earth/glacier/index.html','simulations/earth/glacier/main.js','simulations/earth/glacier/styles.css',
+    'simulations/earth/ocean-motion/index.html','simulations/earth/ocean-motion/main.js','simulations/earth/ocean-motion/styles.css',
+    'simulations/earth/soil/index.html','simulations/earth/soil/main.js','simulations/earth/soil/styles.css'
   ];
   for(const relative of paths){
     const value=read(relative);
@@ -203,7 +206,7 @@ test('Superseded Registry entries resolve to one existing implementation',()=>{
     assert.equal(model.implementationPath,undefined);
   }
   const pending=registry.filter(model=>model.implementationStatus==='not-migrated'&&!model.supersededBy);
-  assert.equal(pending.length,8,'pending implementation count must exclude superseded aliases');
+  assert.equal(pending.length,5,'pending implementation count must exclude superseded aliases');
 });
 
 
