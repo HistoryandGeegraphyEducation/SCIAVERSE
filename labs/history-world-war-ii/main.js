@@ -12,8 +12,8 @@
 
   const categories = [
     { fill:'#a9c98e', name:'Các nước trung lập', keys:['SWEDEN','SWITZERLAND','TÜRKIYE'] },
-    { fill:'#efb17e', name:'Những vùng bị chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ROMANIA','BULGARIA'] },
-    { fill:'#9da3a5', name:'Đức, Italia và các quốc gia đồng minh', keys:['GERMANY','ITALY','FINLAND','ALBANIA','AUSTRIA','CZECHOSLOVAKIA','SLOVAKIA','HUNGARY'] },
+    { fill:'#efb17e', name:'Những vùng bị chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ROMANIA','BULGARIA','SLOVAKIA','HUNGARY'] },
+    { fill:'#9da3a5', name:'Đức, Italia và các quốc gia đồng minh', keys:['GERMANY','ITALY','FINLAND','ALBANIA','AUSTRIA','CZECHOSLOVAKIA'] },
     { fill:'#f0dc83', name:'Các quốc gia không liên quan đến chiến trường chính', keys:['USSR','SPAIN','PORTUGAL','UNITED KINGDOM','IRELAND'] }
   ];
 
@@ -105,7 +105,7 @@
       '.attack-arrow-flow.is-active{display:inline;opacity:1;animation:history-arrow-flow 1.35s linear infinite}',
       '.attack-arrow-label{display:none;font-family:Arial,sans-serif;font-size:17px;font-weight:bold;fill:var(--history-arrow-label);stroke:var(--history-label-outline);stroke-width:4px;paint-order:stroke}',
       '.attack-arrow-label.is-active{display:inline}',
-      '.historical-border{fill:none!important;stroke:#4f4a42!important;stroke-width:2.4!important;stroke-dasharray:4 2!important;opacity:1!important;pointer-events:none}',
+      '.historical-border{fill:none!important;stroke:#45413b!important;stroke-width:2.1!important;stroke-dasharray:none!important;opacity:1!important;pointer-events:none}',
       'text.is-country-label{transition:opacity 180ms ease,fill 180ms ease}',
       'text.is-country-label.is-hidden-context{display:none}',
       '@keyframes history-arrow-draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}',
@@ -166,6 +166,18 @@
     });
   }
 
+  function localCenterIsNorthernPoland(path, polandCenter) {
+    try {
+      const box=path.getBBox();
+      const center=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
+        .matrixTransform(path.getCTM())
+        .matrixTransform(mapLayer.getCTM().inverse());
+      return center.y < polandCenter.y - 22 && center.x > polandCenter.x - 95 && center.x < polandCenter.x + 95;
+    } catch {
+      return false;
+    }
+  }
+
   function buildCountryGroups() {
     const sourceFills = new Set(['#df4a4d','#cdc045','#ce974a','#afa239','#82bd59','#e0e0e0','#dd8686']);
     const labels = [...mapDocument.querySelectorAll('text[data-country-key]')].map(element => ({
@@ -202,9 +214,12 @@
           if(distance<nearest){nearest=distance;owner=label;}
         });
       } catch {}
-      const category=owner
-        ? categories.find(item=>item.keys.includes(owner.key)) || categories[3]
-        : categories[3];
+      const polandNorthernSector=owner?.key==='POLAND' && localCenterIsNorthernPoland(path,owner.center);
+      const category=polandNorthernSector
+        ? categories[2]
+        : owner
+          ? categories.find(item=>item.keys.includes(owner.key)) || categories[3]
+          : categories[3];
       path.classList.add('territory-shape');
       if(owner) path.setAttribute('data-country-key',owner.key);
       path.setAttribute('data-category',category.fill);
