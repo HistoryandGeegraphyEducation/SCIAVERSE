@@ -8,14 +8,14 @@ Danh sách được lập từ `js/registry.js` và đường dẫn triển khai
 - Nghiệm thu khoa học: **12 mô hình** đã được chủ dự án xác nhận ngày 26/11/2026 (`validated`); **12 mô hình** đang ở trạng thái `in-review`: năm mô hình bản đồ, chuyển động mảng kiến tạo, phong hóa, xâm thực và bồi tụ, sóng địa chấn, địa hình 3D và đường đồng mức, lát cắt địa hình, chuyển động quanh Mặt Trời và vòng tuần hoàn nước.
 - Đã dựng và lưu pilot SCIAVERSE độc lập trên `main`: **24/24 mô hình**.
 - Kiểm thử tự động: **22/24 mô hình** trong hàng đợi có kiểm thử tương tác riêng; cả 24 trang được kiểm tra responsive ở bốn chiều rộng. Bàn phím và reduced motion được kiểm tra trên 25 trang mô hình; WebGL và cảm ứng được kiểm tra trong các luồng 3D tương ứng.
-- Trạng thái triển khai: **22 `verified-in-build`**, 2 `sciaverse-pilot-in-progress` (tọa độ địa lí và cấu tạo bên trong Trái Đất).
+- Trạng thái triển khai: **23/24 mô hình trong hàng đợi `verified-in-build`**, 1 `sciaverse-pilot-in-progress` (tọa độ địa lí). Toàn Registry hiện có 24 `verified-in-build` khi tính thêm mô hình daylight-duration ngoài hàng đợi 24 pilot ban đầu.
 - Chưa kiểm thử thủ công trên thiết bị vật lý. `verified-in-build` xác nhận phạm vi kiểm thử tự động đã ghi, không thay thế nghiệm thu khoa học hoặc kiểm thử thực địa.
 
 `needs-revision` nghĩa là hồ sơ đã xác định điểm phải sửa hoặc giới hạn phải công bố; không có nghĩa mọi nội dung trong mô hình đều sai.
 
 ## Ghi nhận nghiệm thu
 
-Theo xác nhận của chủ dự án ngày 26/11/2026, 12 mô hình có trạng thái `validated` trong danh sách dưới đây đã hoàn tất nghiệm thu khoa học. Mười hai mô hình còn lại đang ở trạng thái `in-review`: năm mô hình bản đồ, chuyển động mảng kiến tạo, phong hóa, xâm thực và bồi tụ, sóng địa chấn, địa hình 3D và đường đồng mức, lát cắt địa hình, chuyển động quanh Mặt Trời và vòng tuần hoàn nước. Các phiếu thẩm định ghi nhận nguồn, giả định và giới hạn; trạng thái hiện hành được quản lý trong `data/model-registry.json`. Không tự ý thay đổi nội dung khoa học đã duyệt. Nghiệm thu kỹ thuật: 22/24 mô hình đã đạt kiểm thử tự động trên Chromium/Playwright; hai mô hình còn lại chưa hoàn tất kiểm thử chức năng riêng.
+Theo xác nhận của chủ dự án ngày 26/11/2026, 12 mô hình có trạng thái `validated` trong danh sách dưới đây đã hoàn tất nghiệm thu khoa học. Mười hai mô hình còn lại đang ở trạng thái `in-review`: năm mô hình bản đồ, chuyển động mảng kiến tạo, phong hóa, xâm thực và bồi tụ, sóng địa chấn, địa hình 3D và đường đồng mức, lát cắt địa hình, chuyển động quanh Mặt Trời và vòng tuần hoàn nước. Các phiếu thẩm định ghi nhận nguồn, giả định và giới hạn; trạng thái hiện hành được quản lý trong `data/model-registry.json`. Không tự ý thay đổi nội dung khoa học đã duyệt. Nghiệm thu kỹ thuật: 22/24 mô hình đã đạt kiểm thử tự động trên Chromium/Playwright; mô hình tọa độ địa lí vẫn đang chờ kiểm thử tải texture trong browser smoke; mô hình cấu tạo bên trong Trái Đất đã chuyển sang `verified-in-build`.
 
 ## Danh sách theo dõi
 
@@ -66,3 +66,9 @@ Theo xác nhận của chủ dự án ngày 26/11/2026, 12 mô hình có trạng
 - Còn hai mô hình trong hàng đợi chưa hoàn tất kiểm thử kỹ thuật riêng: xác định tọa độ địa lí và cấu tạo bên trong Trái Đất.
 
 Các trạng thái trong bảng được đồng bộ từ `data/model-registry.json`. Không tự chuyển `scientificStatus` sang `validated` dựa trên kết quả CI.
+
+
+## Cập nhật hàng đợi — 01/12/2026
+
+Bản ghi `traidat-tu-quay-quanh-truc` trong danh mục mở rộng là trùng đối tượng với mô hình `traidat` đã có trong hàng đợi 24 pilot. Bản ghi được giữ để truy vết nguồn nhưng đánh dấu `supersededBy: traidat`. Không tạo bản sao. 18 mô hình duy nhất còn lại được phân bổ theo các đợt trong kế hoạch tái cấu trúc.
+
