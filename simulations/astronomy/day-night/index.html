@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Mô hình hóa ranh giới ngày và đêm, độ cao Mặt Trời và thời lượng ban ngày theo vĩ độ và ngày trong năm.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#10171b">
+  <title>SCIAVERSE — Hiện tượng ngày và đêm</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../model-base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../../three-loader.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body class="standalone-page">
+  <a class="skip-link" href="#dayNightMain">Bỏ qua điều hướng</a>
+  <header class="standalone-header">
+    <a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a>
+    <a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a>
+  </header>
+  <main class="standalone-main model-main day-night-main" id="dayNightMain">
+    <header class="model-intro">
+      <h1>Hiện tượng ngày và đêm</h1>
+      <p>Quan sát nửa Trái Đất được chiếu sáng và tính thời lượng ban ngày theo vĩ độ, ngày trong năm và giờ Mặt Trời địa phương.</p>
+    </header>
+    <section class="model-layout model-layout--stage" aria-label="Mô hình ngày và đêm">
+      <div class="model-visual">
+        <div class="day-night-stage" id="dayNightStage">
+          <canvas id="dayNightCanvas" aria-label="Mô hình ba chiều Trái Đất với ranh giới ngày và đêm"></canvas>
+          <svg class="day-night-fallback" id="dayNightFallback" viewBox="0 0 600 360" role="img" aria-label="Sơ đồ tĩnh nửa Trái Đất được chiếu sáng và nửa nằm trong bóng tối" hidden>
+            <circle cx="300" cy="180" r="112" fill="#3b7890"/>
+            <path d="M300 68 A112 112 0 0 1 300 292 A112 112 0 0 1 300 68Z" fill="#10171b"/>
+            <path d="M300 68 C250 112 250 248 300 292" fill="none" stroke="#b9c9c6" stroke-width="2"/>
+            <path d="M300 36V324" stroke="#d5ddd9" stroke-dasharray="5 6" opacity=".65"/>
+            <text x="300" y="24" fill="#edf4f1" text-anchor="middle" font-size="15">Ranh giới ngày và đêm</text>
+            <text x="215" y="184" fill="#edf4f1" text-anchor="middle" font-size="15">Ngày</text>
+            <text x="385" y="184" fill="#edf4f1" text-anchor="middle" font-size="15">Đêm</text>
+          </svg>
+          <div class="day-night-status" id="dayNightStatus" role="status" data-state="loading">Đang khởi tạo mô hình</div>
+        </div>
+        <div class="model-explanation">
+          Một nửa Trái Đất hướng về phía Mặt Trời nhận ánh sáng; nửa quay khuất phía Mặt Trời nằm trong đêm. Khi Trái Đất tự quay, một địa điểm lần lượt đi qua vùng sáng và vùng tối.
+        </div>
+      </div>
+      <aside class="model-panel">
+        <h2>Điều kiện quan sát</h2>
+        <div class="model-control">
+          <label for="dayNightTime"><span>Giờ Mặt Trời địa phương</span><output id="dayNightTimeValue" for="dayNightTime">12:00</output></label>
+          <input id="dayNightTime" type="range" min="0" max="24" step="0.25" value="12">
+        </div>
+        <div class="model-control">
+          <label for="dayNightLatitude"><span>Vĩ độ</span><output id="dayNightLatitudeValue" for="dayNightLatitude">21° Bắc</output></label>
+          <input id="dayNightLatitude" type="range" min="-90" max="90" step="1" value="21">
+        </div>
+        <div class="model-control">
+          <label for="dayNightDate"><span>Ngày trong năm</span><output id="dayNightDateValue" for="dayNightDate">Ngày 172</output></label>
+          <input id="dayNightDate" type="range" min="1" max="365" step="1" value="172">
+        </div>
+        <div class="model-results">
+          <div class="model-result"><small>Xích vĩ Mặt Trời</small><strong id="solarDeclination">—</strong></div>
+          <div class="model-result"><small>Độ cao Mặt Trời</small><strong id="solarAltitude">—</strong></div>
+          <div class="model-result"><small>Mặt Trời mọc</small><strong id="sunriseTime">—</strong></div>
+          <div class="model-result"><small>Mặt Trời lặn</small><strong id="sunsetTime">—</strong></div>
+          <div class="model-result"><small>Thời lượng ban ngày</small><strong id="dayLength">—</strong></div>
+          <div class="model-result"><small>Trạng thái</small><strong id="dayNightState">—</strong></div>
+        </div>
+        <div class="model-actions">
+          <button class="model-button primary" id="dayNightReset" type="button">Đặt lại</button>
+        </div>
+      </aside>
+    </section>
+    <section class="model-insight" aria-labelledby="dayNightPrincipleTitle">
+      <h2 id="dayNightPrincipleTitle">Cơ sở hình học</h2>
+      <div class="model-insight-grid">
+        <article>
+          <h3>Độ cao Mặt Trời</h3>
+          <p>sin h = sin φ sin δ + cos φ cos δ cos H. Trong đó φ là vĩ độ, δ là xích vĩ Mặt Trời và H là góc giờ địa phương.</p>
+        </article>
+        <article>
+          <h3>Thời lượng ban ngày</h3>
+          <p>H₀ = arccos(−tan φ tan δ). Khi Mặt Trời mọc và lặn theo đường chân trời hình học, thời lượng ban ngày bằng 2H₀/15 giờ.</p>
+        </article>
+      </div>
+    </section>
+    <details class="model-sources">
+      <summary>Tài liệu khoa học</summary>
+      <p><a href="https://science.nasa.gov/earth/earth-observatory/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory</a>; <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener noreferrer">NOAA Global Monitoring Laboratory — General Solar Position Calculations</a>; <a href="https://aa.usno.navy.mil/faq/rs_solstices" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory — Sunrise and Sunset Times Near the Solstices</a>.</p>
+    </details>
+  </main>
+  <script src="../../model-levels.js?v=20261201-daynight1" defer></script>
+</body>
+</html>
