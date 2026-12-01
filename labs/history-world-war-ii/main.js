@@ -11,13 +11,13 @@
   const arrowColors = { german:'#202625', soviet:'#202625', italian:'#202625' };
 
   const categories = [
-    { fill:'#a9c98e', name:'Những nước trung lập', keys:['SWEDEN','SWITZERLAND','SPAIN','PORTUGAL','IRELAND','TÜRKIYE'] },
-    { fill:'#efb17e', name:'Những vùng bị phát xít Đức chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE'] },
-    { fill:'#9da3a5', name:'Lãnh thổ Đức và các vùng do Đức kiểm soát trước khi chiến tranh bùng nổ', keys:['GERMANY'] }
+    { fill:'#a9c98e', name:'Nước trung lập', keys:['SWEDEN','SWITZERLAND','SPAIN','PORTUGAL','IRELAND','TÜRKIYE'] },
+    { fill:'#efb17e', name:'Những vùng bị phát xít Đức chiếm đóng', keys:['POLAND','FRANCE','NETHERLANDS','BELGIUM','NORWAY','DENMARK','YUGOSLAVIA','GREECE','ROMANIA','BULGARIA','ESTONIA','LATVIA','LITHUANIA'] },
+    { fill:'#9da3a5', name:'Lãnh thổ Đức, Italia và đồng minh của Đức trước chiến tranh', keys:['GERMANY','ITALY','FINLAND','SLOVAKIA','HUNGARY','ALBANIA','AUSTRIA','CZECHOSLOVAKIA'] }
   ];
 
   const translations = {
-    GERMANY:'Đức', USSR:'Liên Xô', FRANCE:'Pháp', SPAIN:'Tây Ban Nha',
+    GERMANY:'Đức', USSR:'Liên Xô', FRANCE:'Pháp', SPAIN:'Tây Ban Nha', AUSTRIA:'Áo', CZECHOSLOVAKIA:'Tiệp Khắc',
     MOROCCO:'Ma-rốc', ALGERIA:'An-giê-ri', TUNISIA:'Tuy-ni-di',
     ROMANIA:'Ru-ma-ni', POLAND:'Ba Lan', PORTUGAL:'Bồ Đào Nha',
     ITALY:'I-ta-li-a', BELGIUM:'Bỉ', NETHERLANDS:'Hà Lan',
@@ -39,7 +39,8 @@
     { id:'1939-09-01-poland', date:'1939-09-01', dateLabel:'1-9-1939', label:'Đức tấn công Ba Lan', from:'GERMANY', to:'POLAND', side:'german', width:5, curve:-28, priority:1, year:1939 },
     { id:'1939-09-17-poland', date:'1939-09-17', dateLabel:'17-9-1939', label:'Liên Xô tiến vào miền đông Ba Lan', from:'USSR', to:'POLAND', side:'soviet', width:3.7, curve:24, priority:2, year:1939 },
 
-    { id:'1940-04-09-norway', date:'1940-04-09', dateLabel:'9-4-1940', label:'Đức tấn công Na Uy', from:'GERMANY', to:'NORWAY', side:'german', width:4.4, curve:36, priority:2, year:1940 },
+    { id:'1940-04-09-norway-land', date:'1940-04-09', dateLabel:'9-4-1940', label:'Đức tiến công Na Uy trên bộ', from:'GERMANY', to:'NORWAY', side:'german', width:4.4, curve:36, priority:2, year:1940, routeType:'land' },
+    { id:'1940-04-09-norway-sea', date:'1940-04-09', dateLabel:'9-4-1940', label:'Hạm đội Đức đổ bộ lên bờ biển Na Uy', from:'DENMARK', to:'NORWAY', side:'german', width:5.2, curve:-78, priority:1, year:1940, routeType:'sea', fromOffset:{x:-28,y:-12}, toOffset:{x:-12,y:42}, endLabel:'Bờ biển Na Uy' },
     { id:'1940-04-09-denmark', date:'1940-04-09', dateLabel:'9-4-1940', label:'Đức chiếm Đan Mạch', from:'GERMANY', to:'DENMARK', side:'german', width:3.8, curve:-10, priority:3, year:1940 },
     { id:'1940-05-10-west', date:'1940-05-10', dateLabel:'10-5-1940', label:'Đức tiến công Tây Âu, hướng chủ yếu vào Pháp', from:'GERMANY', to:'FRANCE', side:'german', width:5, curve:-18, priority:1, year:1940 },
     { id:'1940-05-10-netherlands', date:'1940-05-10', dateLabel:'10-5-1940', label:'Đức tiến công Hà Lan', from:'GERMANY', to:'NETHERLANDS', side:'german', width:3.2, curve:-16, priority:4, year:1940 },
@@ -97,12 +98,17 @@
       'text.is-country-label.is-dimmed{opacity:.62}',
       'text.is-country-label.is-highlighted{opacity:1;font-weight:bold}',
       'text.is-country-label.is-country-focus{fill:var(--history-country-focus)!important;stroke:var(--history-focus-stroke)!important;stroke-width:3!important;font-weight:bold!important}',
-      '.attack-arrow{fill:none;stroke:#202625;stroke-linecap:butt;stroke-linejoin:miter;opacity:.22;stroke-dasharray:1;stroke-dashoffset:0;transition:opacity 220ms ease,stroke-width 220ms ease}',
-      '.attack-arrow.is-active{opacity:1;animation:history-arrow-draw 650ms ease-out both}',
-      '.attack-arrow-flow{display:none}',
-      '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:var(--history-arrow-label);stroke:var(--history-label-outline);stroke-width:4px;paint-order:stroke;opacity:.22;transition:opacity 200ms ease}',
-      '.attack-arrow-label.is-active{opacity:1}',
+      '.attack-arrow{fill:none;stroke:#202625;stroke-linecap:round;stroke-linejoin:round;opacity:1;stroke-dasharray:1;stroke-dashoffset:0;display:none}',
+      '.attack-arrow.is-active{display:inline;animation:history-arrow-draw 720ms cubic-bezier(.2,.7,.2,1) both}',
+      '.attack-arrow-flow{display:none;fill:none;stroke:#fff7df;stroke-width:2.1;stroke-linecap:round;stroke-dasharray:3 13;opacity:0}',
+      '.attack-arrow-flow.is-active{display:inline;opacity:1;animation:history-arrow-flow 1.35s linear infinite}',
+      '.attack-arrow-label{display:none;font-family:Arial,sans-serif;font-size:17px;font-weight:bold;fill:var(--history-arrow-label);stroke:var(--history-label-outline);stroke-width:4px;paint-order:stroke}',
+      '.attack-arrow-label.is-active{display:inline}',
+      '.historical-border{fill:none!important;stroke:#645f56!important;stroke-width:1.7!important;stroke-dasharray:5 3!important;opacity:1!important;pointer-events:none}',
+      'text.is-country-label{transition:opacity 180ms ease,fill 180ms ease}',
+      'text.is-country-label.is-hidden-context{display:none}',
       '@keyframes history-arrow-draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}',
+      '@keyframes history-arrow-flow{to{stroke-dashoffset:-32}}',
       '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label{animation:none!important;transition:none!important}}'
     ].join('');
     mapRoot.appendChild(style);
@@ -122,6 +128,10 @@
       const element = mapDocument.getElementById(id);
       if (element) element.style.display = 'none';
     });
+    ['path3165','path7084'].forEach(id => {
+      const border = mapDocument.getElementById(id);
+      if (border) border.classList.add('historical-border');
+    });
 
     const arrowFills = new Set([
       '#a01a1e','#ae731f','#92862a','#928731','#9f292c',
@@ -132,9 +142,7 @@
       const fill = fillOf(path);
       const style = path.getAttribute('style') || '';
       const stroke = (style.match(/(?:^|;)\s*stroke:\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
-      if ((fill === 'none' && stroke === '#787878') || arrowFills.has(fill)) {
-        path.style.display = 'none';
-      }
+      if (arrowFills.has(fill)) path.style.display = 'none';
     });
   }
 
@@ -161,25 +169,39 @@
     countryCenters = new Map(labels.map(label => [label.key,label.center]));
     const paths = [...mapDocument.querySelectorAll('path')].filter(path => {
       if (!sourceFills.has(fillOf(path)) || path.style.display === 'none') return false;
-      try { const box=path.getBBox(),center=centerInLayer(path); return box.width*box.height>1 && center.x>-20 && center.x<1250 && center.y>-20 && center.y<1035; }
-      catch { return false; }
+      try { const box=path.getBBox(); return box.width*box.height>1; } catch { return false; }
     });
+
     paths.forEach(path => {
-      const center=centerInLayer(path);
-      let nearest=null,nearestDistance=Infinity;
-      labels.forEach(label=>{const d=Math.hypot(center.x-label.center.x,center.y-label.center.y);if(d<nearestDistance){nearestDistance=d;nearest=label;}});
-      if(!nearest || nearestDistance>245) return;
+      let owner = null;
+      let smallestArea = Infinity;
+      labels.forEach(label => {
+        try {
+          const point = new DOMPoint(label.center.x,label.center.y)
+            .matrixTransform(mapLayer.getCTM())
+            .matrixTransform(path.getCTM().inverse());
+          if (path.isPointInFill(point)) {
+            const box = path.getBBox();
+            const area = box.width * box.height;
+            if (area < smallestArea) { owner=label; smallestArea=area; }
+          }
+        } catch {}
+      });
+      if (!owner) return;
+      const category=categories.find(item=>item.keys.includes(owner.key));
       path.classList.add('territory-shape');
-      path.setAttribute('data-country-key',nearest.key);
-      const category=categories.find(item=>item.keys.includes(nearest.key));
+      path.setAttribute('data-country-key',owner.key);
       path.setAttribute('data-category',category ? category.fill : 'unassigned');
-      if(!category){path.style.setProperty('fill','#e6e7e3','important');return;}
+      if (!category) {
+        path.style.setProperty('fill','#e6e7e3','important');
+        return;
+      }
       const group=groups.get(category.fill);
-      if(!group.has(nearest.key)) group.set(nearest.key,{key:nearest.key,name:translations[nearest.key],label:nearest.element,paths:[]});
-      const country=group.get(nearest.key);
-      if(!country.paths.includes(path)) country.paths.push(path);
+      if(!group.has(owner.key)) group.set(owner.key,{key:owner.key,name:translations[owner.key],label:owner.element,paths:[]});
+      group.get(owner.key).paths.push(path);
       path.style.setProperty('fill',category.fill,'important');
     });
+
     categoriesByCountry=new Map();
     groups.forEach((group,fill)=>group.forEach((country,key)=>{
       categoriesByCountry.set(key,new Set([fill]));
@@ -187,26 +209,39 @@
       country.label.setAttribute('role','button');
       country.label.setAttribute('aria-label',translations[key]);
       country.label.addEventListener('click',()=>selectCountryFromMap(key));
-      country.label.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountryFromMap(key);}});
+      country.label.addEventListener('keydown',event=>{
+        if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountryFromMap(key);}
+      });
     }));
-    paths.forEach(path=>path.addEventListener('click',()=>{const key=path.getAttribute('data-country-key');if(key)selectCountryFromMap(key);}));
+    paths.forEach(path=>path.addEventListener('click',()=>{
+      const key=path.getAttribute('data-country-key');
+      if(key) selectCountryFromMap(key);
+    }));
     applyTerritoryState();
   }
 
   function applyTerritoryState() {
-    const hasSelection=selectedCategories.size>0;
+    const hasSelection=selectedCategories.size>0 || selectedEvents.size>0;
+    const relevantCountries=new Set();
+    selectedEvents.forEach(id=>{
+      const eventData=attackEvents.find(item=>item.id===id);
+      if(eventData){relevantCountries.add(eventData.from);relevantCountries.add(eventData.to);}
+    });
     mapDocument.querySelectorAll('.territory-shape').forEach(path=>{
       const selected=selectedCategories.has(path.getAttribute('data-category'));
       const focused=path.getAttribute('data-country-key')===selectedCountryKey;
-      path.classList.toggle('is-dimmed',hasSelection&&!selected);
+      path.classList.toggle('is-dimmed',selectedCategories.size>0&&!selected);
       path.classList.toggle('is-highlighted',selected);
       path.classList.toggle('is-country-focus',focused);
     });
     mapDocument.querySelectorAll('text.is-country-label').forEach(label=>{
       const key=label.getAttribute('data-country-key');
       const selected=[...(categoriesByCountry.get(key)||[])].some(fill=>selectedCategories.has(fill));
-      label.classList.toggle('is-dimmed',hasSelection&&!selected);
-      label.classList.toggle('is-highlighted',selected);
+      const related=relevantCountries.has(key);
+      const visible=!hasSelection || selected || related || key===selectedCountryKey;
+      label.classList.toggle('is-hidden-context',!visible);
+      label.classList.toggle('is-dimmed',selectedCategories.size>0&&!selected&&!related);
+      label.classList.toggle('is-highlighted',selected||related);
       label.classList.toggle('is-country-focus',key===selectedCountryKey);
     });
     [...territorySelect.options].forEach(option=>{option.selected=selectedCategories.has(option.value);});
@@ -223,8 +258,7 @@
   function selectCountryFromMap(key) {
     const fills=categoriesByCountry.get(key);
     if(!fills?.size) return;
-    const fill=[...fills][0];
-    selectedCategories.add(fill);
+    selectedCategories.add([...fills][0]);
     selectedCountryKey=key;
     applyTerritoryState();
     playSound('country');
@@ -269,6 +303,22 @@
         arrowLayer.appendChild(arrow.label);
       }
       arrowElements.set(eventData.id,arrow);
+      const motionDot=mapDocument.createElementNS('http://www.w3.org/2000/svg','circle');
+      motionDot.setAttribute('r',eventData.routeType==='sea'?'4.2':'3.2');
+      motionDot.setAttribute('fill','#fff7df');
+      motionDot.setAttribute('stroke','#202625');
+      motionDot.setAttribute('stroke-width','1.8');
+      motionDot.setAttribute('visibility','hidden');
+      const motion=mapDocument.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+      motion.setAttribute('dur',eventData.routeType==='sea'?'2.8s':'2.1s');
+      motion.setAttribute('repeatCount','indefinite');
+      motion.setAttribute('begin','indefinite');
+      const motionPath=mapDocument.createElementNS('http://www.w3.org/2000/svg','mpath');
+      motionPath.setAttributeNS('http://www.w3.org/1999/xlink','href','#'+arrow.path.id);
+      motion.appendChild(motionPath);
+      motionDot.appendChild(motion);
+      arrowLayer.appendChild(motionDot);
+      arrow.motionDot=motionDot;
     });
     applyArrowState();
   }
@@ -290,9 +340,11 @@
 
     const path = mapDocument.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('class','attack-arrow');
+    path.id='history-route-'+eventData.id;
     path.setAttribute('d','M ' + start.x + ' ' + start.y + ' C ' + c1.x + ' ' + c1.y + ', ' + c2.x + ' ' + c2.y + ', ' + end.x + ' ' + end.y);
     path.setAttribute('pathLength','1');
     path.setAttribute('stroke-width',String(eventData.width));
+    if(eventData.routeType==='sea') path.setAttribute('stroke-dasharray','none');
     path.setAttribute('stroke',arrowColors[eventData.side]);
     path.setAttribute('marker-end','url(#history-arrow-' + eventData.side + ')');
     path.setAttribute('aria-label',eventData.dateLabel + ': ' + eventData.label);
@@ -300,7 +352,7 @@
     const flowPath = path.cloneNode(false);
     flowPath.setAttribute('class','attack-arrow-flow');
     flowPath.removeAttribute('marker-end');
-    flowPath.setAttribute('stroke-width',String(Math.max(1.6,eventData.width * .42)));
+    flowPath.setAttribute('stroke-width',String(Math.max(1.8,eventData.width * .42)));
 
     let label = null;
     if (eventData.endLabel) {
@@ -332,13 +384,11 @@
     arrowElements.forEach((arrow,id)=>{
       const selected=selectedEvents.has(id);
       arrow.path.classList.toggle('is-active',selected);
-      arrow.path.classList.toggle('is-dimmed',selectedEvents.size>0&&!selected);
-      arrow.flowPath.classList.remove('is-active');
-      if(arrow.label){
-        arrow.label.classList.toggle('is-active',selected);
-        arrow.label.classList.toggle('is-dimmed',selectedEvents.size>0&&!selected);
-      }
+      arrow.flowPath.classList.toggle('is-active',selected);
+      if(arrow.label) arrow.label.classList.toggle('is-active',selected);
+      if(arrow.motionDot) arrow.motionDot.setAttribute('visibility',selected&&!reducedMotion.matches?'visible':'hidden');
     });
+    applyTerritoryState();
     [...eventSelect.options].forEach(option=>{option.selected=selectedEvents.has(option.value);});
   }
 
@@ -346,7 +396,8 @@
     selectedEvents.clear();
     [...eventSelect.selectedOptions].forEach(option=>selectedEvents.add(option.value));
     applyArrowState();
-    playSound('event');
+    const seaSelected=[...selectedEvents].some(id=>attackEvents.find(item=>item.id===id)?.routeType==='sea');
+    playSound(seaSelected?'sea':'event');
   }
 
   function playSound(kind) {
@@ -357,19 +408,24 @@
     try {
       audioContext ||= new AudioContextClass();
       if (audioContext.state === 'suspended') audioContext.resume();
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      const now = audioContext.currentTime;
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(kind === 'event' ? 560 : 420,now);
-      oscillator.frequency.exponentialRampToValueAtTime(kind === 'event' ? 760 : 520,now + .075);
+      const now=audioContext.currentTime;
+      const osc=audioContext.createOscillator();
+      const gain=audioContext.createGain();
+      const filter=audioContext.createBiquadFilter();
+      const sea=kind==='sea';
+      osc.type=sea?'triangle':'sine';
+      osc.frequency.setValueAtTime(sea?185:(kind==='event'?510:390),now);
+      osc.frequency.exponentialRampToValueAtTime(sea?92:(kind==='event'?740:560),now+.16);
+      filter.type='lowpass';
+      filter.frequency.setValueAtTime(sea?420:1500,now);
       gain.gain.setValueAtTime(.0001,now);
-      gain.gain.exponentialRampToValueAtTime(.045,now + .012);
-      gain.gain.exponentialRampToValueAtTime(.0001,now + .12);
-      oscillator.connect(gain);
+      gain.gain.exponentialRampToValueAtTime(sea?.055:.04,now+.018);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+(sea?.34:.17));
+      osc.connect(filter);
+      filter.connect(gain);
       gain.connect(audioContext.destination);
-      oscillator.start(now);
-      oscillator.stop(now + .13);
+      osc.start(now);
+      osc.stop(now+(sea?.36:.19));
     } catch {
       soundEnabled = false;
       soundToggle.setAttribute('aria-pressed','false');
