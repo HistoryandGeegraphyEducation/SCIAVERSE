@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mô hình múi giờ lí thuyết theo kinh độ và đối chiếu giờ địa phương theo cơ sở dữ liệu IANA.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b">
+<title>SCIAVERSE — Hệ thống múi giờ thế giới</title>
+<link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body class="standalone-page">
+<a class="skip-link" href="#timeZonesMain">Bỏ qua điều hướng</a>
+<header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main time-zones-main" id="timeZonesMain">
+<header class="model-intro"><h1>Hệ thống múi giờ thế giới</h1><p>So sánh giờ Mặt Trời trung bình, múi giờ lí thuyết theo kinh độ và giờ dân sự theo múi giờ IANA.</p></header>
+<section class="model-layout" aria-label="Mô hình múi giờ">
+<div class="model-visual">
+<svg id="timeZoneGlobe" viewBox="0 0 420 360" role="img" aria-label="Sơ đồ hình học 24 múi giờ lí thuyết quanh Trái Đất">
+<circle cx="210" cy="175" r="132" fill="#203943" stroke="#9eb2ac" stroke-width="1.5"/>
+<ellipse cx="210" cy="175" rx="132" ry="42" fill="none" stroke="#8ea49d" opacity=".6"/>
+<ellipse cx="210" cy="175" rx="58" ry="132" fill="none" stroke="#8ea49d" opacity=".5"/>
+<path d="M78 175H342 M210 43V307" stroke="#8ea49d" opacity=".6"/>
+<path id="selectedMeridian" d="M210 43V307" stroke="#f0c879" stroke-width="3"/>
+<text x="210" y="24" fill="#edf4f1" text-anchor="middle" font-size="13">Bắc</text>
+<text x="210" y="336" fill="#edf4f1" text-anchor="middle" font-size="13">Nam</text>
+<text x="210" y="354" fill="#b5c4c0" text-anchor="middle" font-size="11">24 múi lí thuyết, mỗi múi 15° kinh độ</text>
+</svg>
+<div class="time-zone-longitude">
+<label for="timeZoneLongitude">Kinh độ điểm khảo sát <output id="timeZoneLongitudeValue" for="timeZoneLongitude">0°</output></label>
+<input id="timeZoneLongitude" type="range" min="-180" max="180" step="1" value="106">
+</div>
+<div class="time-zone-results">
+<div class="model-result"><small>Múi giờ lí thuyết</small><strong id="theoreticalZone">UTC+7</strong></div>
+<div class="model-result"><small>Giờ Mặt Trời trung bình</small><strong id="meanSolarTime">—</strong></div>
+<div class="model-result"><small>Giờ theo múi lí thuyết</small><strong id="idealZoneTime">—</strong></div>
+</div>
+</div>
+<aside class="model-panel">
+<h2>Thời điểm tham chiếu UTC</h2>
+<div class="model-control"><label for="utcDate">Ngày UTC</label><input id="utcDate" type="date" value="2026-12-01"></div>
+<div class="model-control"><label for="utcTime">Giờ UTC</label><input id="utcTime" type="time" value="12:00"></div>
+<div class="model-control"><label for="timeZoneCity">Địa điểm đối chiếu</label><select id="timeZoneCity">
+<option value="Asia/Ho_Chi_Minh">Hà Nội / Thành phố Hồ Chí Minh</option><option value="Europe/London">London</option><option value="America/New_York">New York</option><option value="Asia/Tokyo">Tokyo</option><option value="Australia/Sydney">Sydney</option>
+</select></div>
+<div class="model-results">
+<div class="model-result"><small>Giờ dân sự theo IANA</small><strong id="ianaTime">—</strong></div>
+<div class="model-result"><small>Độ lệch UTC</small><strong id="ianaOffset">—</strong></div>
+</div>
+<p class="time-zone-note">Múi giờ thực tế có thể lệch khỏi các dải 15° do biên giới hành chính và giờ mùa hè. Giờ dân sự được tra theo cơ sở dữ liệu IANA của trình duyệt.</p>
+</aside>
+</section>
+<section class="model-insight"><h2>Ba cách biểu diễn thời gian</h2><div class="model-insight-grid">
+<article><h3>Giờ Mặt Trời trung bình</h3><p>Thay đổi theo kinh độ, xấp xỉ 4 phút cho mỗi độ kinh độ về phía đông.</p></article>
+<article><h3>Giờ dân sự</h3><p>Được quy định theo vùng pháp lí; ranh giới múi giờ không nhất thiết trùng với kinh tuyến.</p></article>
+</div></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-and-frequency-z-ti" target="_blank" rel="noopener noreferrer">NIST — Time Zone</a>; <a href="https://www.iana.org/time-zones" target="_blank" rel="noopener noreferrer">IANA Time Zone Database</a>.</p></details>
+</main>
+<script src="../../model-levels.js?v=20261201-earth1" defer></script>
+</body></html>
