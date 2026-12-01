@@ -251,7 +251,7 @@
             return false;
           }
         }) || null;
-        if(['NORWAY','SWEDEN','FINLAND'].includes(nearestOwner?.key)) owner=nearestOwner;
+        if(['NORWAY','SWEDEN','FINLAND','GERMANY','CZECHOSLOVAKIA','AUSTRIA'].includes(nearestOwner?.key)) owner=nearestOwner;
         if(!owner) owner=nearestOwner;
       } catch {}
       const polandNorthernSector=owner?.key==='POLAND' && localCenterIsNorthernPoland(path,owner.center);
