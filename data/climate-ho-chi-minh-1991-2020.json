@@ -1,0 +1,110 @@
+{
+  "location": "Thành phố Hồ Chí Minh, Việt Nam",
+  "period": "1991–2020",
+  "source": "World Weather Information Service (WMO), supplied by Viet Nam Meteorological and Hydrological Administration",
+  "sourceUrl": "https://worldweather.wmo.int/en/city.html?cityId=309&lang=en",
+  "variables": {
+    "tmin": "Mean daily minimum temperature (°C)",
+    "tmax": "Mean daily maximum temperature (°C)",
+    "precipitation": "Mean total rainfall (mm)",
+    "rainDays": "Mean number of rain days (days)"
+  },
+  "months": [
+    {
+      "month": "Tháng 1",
+      "monthShort": "T1",
+      "tmin": 23.4,
+      "tmax": 32,
+      "precipitation": 12,
+      "rainDays": 2
+    },
+    {
+      "month": "Tháng 2",
+      "monthShort": "T2",
+      "tmin": 23.1,
+      "tmax": 32.7,
+      "precipitation": 8,
+      "rainDays": 1
+    },
+    {
+      "month": "Tháng 3",
+      "monthShort": "T3",
+      "tmin": 24.9,
+      "tmax": 33.6,
+      "precipitation": 18,
+      "rainDays": 1
+    },
+    {
+      "month": "Tháng 4",
+      "monthShort": "T4",
+      "tmin": 26.4,
+      "tmax": 34.5,
+      "precipitation": 57,
+      "rainDays": 4
+    },
+    {
+      "month": "Tháng 5",
+      "monthShort": "T5",
+      "tmin": 26.4,
+      "tmax": 34.9,
+      "precipitation": 202,
+      "rainDays": 13
+    },
+    {
+      "month": "Tháng 6",
+      "monthShort": "T6",
+      "tmin": 25.5,
+      "tmax": 33.5,
+      "precipitation": 224,
+      "rainDays": 16
+    },
+    {
+      "month": "Tháng 7",
+      "monthShort": "T7",
+      "tmin": 25.2,
+      "tmax": 33,
+      "precipitation": 231,
+      "rainDays": 19
+    },
+    {
+      "month": "Tháng 8",
+      "monthShort": "T8",
+      "tmin": 25.1,
+      "tmax": 32.9,
+      "precipitation": 219,
+      "rainDays": 17
+    },
+    {
+      "month": "Tháng 9",
+      "monthShort": "T9",
+      "tmin": 25,
+      "tmax": 32.6,
+      "precipitation": 273,
+      "rainDays": 18
+    },
+    {
+      "month": "Tháng 10",
+      "monthShort": "T10",
+      "tmin": 25,
+      "tmax": 32.3,
+      "precipitation": 240,
+      "rainDays": 16
+    },
+    {
+      "month": "Tháng 11",
+      "monthShort": "T11",
+      "tmin": 24.9,
+      "tmax": 32.4,
+      "precipitation": 128,
+      "rainDays": 9
+    },
+    {
+      "month": "Tháng 12",
+      "monthShort": "T12",
+      "tmin": 23.9,
+      "tmax": 31.6,
+      "precipitation": 41,
+      "rainDays": 5
+    }
+  ]
+}
