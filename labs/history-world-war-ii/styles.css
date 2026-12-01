@@ -1,57 +1,11 @@
-:root{
-  --history-map-ground:#dcecf2;
-  --history-neutral:#a9c98e;
-  --history-occupied:#efb17e;
-  --history-german:#9da3a5;
-  --history-arrow:#202625;
-}
 .history-main{width:calc(100% - 20px);max-width:1880px;padding-top:12px}
 .history-breadcrumb{margin:0 0 10px;color:var(--muted);font-size:13px}
 .history-breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none}
 .history-breadcrumb li{display:flex;align-items:center;gap:8px}
 .history-breadcrumb li+li::before{content:"/";color:var(--muted)}
 .history-breadcrumb [aria-current=page]{color:var(--text)}
-.history-intro{max-width:none;margin:0 0 12px}
+.history-intro{max-width:none;margin:0}
 .history-intro h1{margin:0;font-size:clamp(27px,3vw,39px)}
-.history-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
-.history-map-panel,.history-controls{min-width:0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
-.history-map-panel{overflow:hidden;padding:8px}
-.history-map-heading,.history-control-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;margin-bottom:7px}
-.history-map-heading h2,.history-control-section h2{min-width:0;margin:0;color:var(--text);font-size:16px;font-weight:550}
-.history-map-heading p{flex:none;margin:0;color:var(--muted);font-size:12px}
-.history-map-stage{display:grid;width:100%;height:auto;aspect-ratio:1.12/1;min-height:250px;place-items:center;overflow:hidden;border:1px solid rgba(16,36,42,.16);border-radius:var(--radius-md);background:var(--history-map-ground)}
-.history-map-stage object{display:block;width:100%;height:100%;min-height:0;border:0}
-.history-controls{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
-.history-control-section{min-width:0;padding:12px}
-.history-control-section+.history-control-section{border-top:1px solid var(--line)}
-.history-control-heading{margin-bottom:8px}
-.select-label{display:block;margin:0 0 7px;color:var(--text);font-size:14px;font-weight:550}
-.history-select{display:block;width:100%;min-width:0;min-height:48px;padding:10px 40px 10px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg-raised);color:var(--text);font:inherit;font-size:14px;line-height:1.4}
-.history-select option{padding:8px 10px;color:var(--text);background:var(--surface)}
-.history-select optgroup{color:var(--text);font-weight:650}
-.history-select:focus-visible,.sound-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.sound-toggle{flex:none;min-height:40px;padding:7px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--bg-raised);color:var(--text-soft);font:inherit;font-size:12px;cursor:pointer}
-.sound-toggle[aria-pressed=true]{border-color:var(--accent);background:var(--accent-surface);color:var(--text)}
-.attack-section .history-select{max-height:48px}
-.history-sources{margin-top:12px}
-.history-sources p{font-size:13px}
-@media(min-width:40rem){
-  .history-main{width:calc(100% - 32px);padding-top:18px}
-  .history-map-panel{padding:10px}
-  .history-map-stage{height:min(78vw,820px);min-height:480px}
-  .history-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .history-control-section+.history-control-section{border-top:0;border-left:1px solid var(--line)}
-}
-@media(min-width:64rem){
-  .history-main{width:calc(100% - 48px);padding-top:22px}
-  .history-breadcrumb{margin-bottom:12px}
-  .history-workspace{grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:14px}
-  .history-map-panel{padding:12px}
-  .history-map-stage{height:auto;aspect-ratio:1.12/1;min-height:0;max-height:calc(100svh - 190px)}
-  .history-controls{grid-template-columns:minmax(0,1fr);max-height:calc(100svh - 148px);overflow:auto;overscroll-behavior:contain}
-  .history-control-section{padding:15px}
-  .history-control-section+.history-control-section{border-top:1px solid var(--line);border-left:0}
-}
-@media(prefers-reduced-motion:reduce){
-  .history-select,.sound-toggle{scroll-behavior:auto}
-}
+.history-rebuild-space{width:100%;min-height:1px}
+@media(min-width:40rem){.history-main{width:calc(100% - 32px);padding-top:18px}}
+@media(min-width:64rem){.history-main{width:calc(100% - 48px);padding-top:22px}.history-breadcrumb{margin-bottom:12px}}
