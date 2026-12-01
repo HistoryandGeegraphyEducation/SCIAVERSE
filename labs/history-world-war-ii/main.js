@@ -75,7 +75,7 @@
 
   function fillOf(path) {
     const style = path.getAttribute('style') || '';
-    const match = style.match(/(?:^|;)\\s*fill:\\s*([^;]+)/i);
+    const match = style.match(/(?:^|;)\s*fill:\s*([^;]+)/i);
     return match ? match[1].trim().toLowerCase() : '';
   }
 
@@ -102,7 +102,7 @@
       '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:#17272a;stroke:#f5f7f5;stroke-width:4px;paint-order:stroke;opacity:.22;transition:opacity 220ms ease}',
       '.attack-arrow-label.is-active{opacity:1}',
       '@keyframes history-arrow-flow{to{stroke-dashoffset:-.17}}',
-      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label{text-animation:none!important;animation:none!important;transition:none!important}.attack-arrow.is-active{stroke-dasharray:none}}'
+      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label{animation:none!important;transition:none!important}.attack-arrow.is-active{stroke-dasharray:none}}'
     ].join('');
     mapRoot.appendChild(style);
   }
@@ -130,7 +130,7 @@
     mapDocument.querySelectorAll('path').forEach(path => {
       const fill = fillOf(path);
       const style = path.getAttribute('style') || '';
-      const stroke = (style.match(/(?:^|;)\\s*stroke:\\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
+      const stroke = (style.match(/(?:^|;)\s*stroke:\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
       if ((fill === 'none' && stroke === '#787878') || arrowFills.has(fill)) {
         path.style.display = 'none';
       }
@@ -139,8 +139,8 @@
 
   function translateMapLabels() {
     mapDocument.querySelectorAll('text').forEach(element => {
-      const original = element.textContent.replace(/\\s+/g,' ').trim();
-      const key = original.toUpperCase().replace(/\\s+/g,' ').replace('UNITEDKINGDOM','UNITED KINGDOM');
+      const original = element.textContent.replace(/\s+/g,' ').trim();
+      const key = original.toUpperCase().replace(/\s+/g,' ').replace('UNITEDKINGDOM','UNITED KINGDOM');
       if (translations[key]) {
         element.textContent = translations[key];
         element.setAttribute('data-country-key',key);
