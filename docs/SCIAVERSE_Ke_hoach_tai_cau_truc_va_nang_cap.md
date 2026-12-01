@@ -984,3 +984,16 @@ Rà soát Registry phát hiện bản ghi `traidat-tu-quay-quanh-truc` trùng đ
 
 Bản ghi Trái Đất tự quay trong hàng đợi được giữ dưới dạng alias truy vết tới mô hình `traidat` đã triển khai; không tạo mô hình trùng lặp.
 
+
+
+## Cập nhật Đợt 3 — Sinh học
+
+Đã dựng hai pilot độc lập:
+- **Chuỗi và lưới thức ăn**: sơ đồ quan hệ dinh dưỡng có thể bật/tắt từng mắt xích; kịch bản dòng năng lượng cho phép thay đổi năng lượng ở sinh vật sản xuất và hiệu suất truyền giữa các bậc. Mạng lưới sinh vật là ví dụ khái niệm, không phải dữ liệu khảo sát thực địa.
+- **Hệ sinh thái rừng mưa nhiệt đới**: mô hình 3D bốn tầng rừng; chọn tầng để xem điều kiện sinh thái; thay đổi độ dày tán theo mức định tính và bật/tắt mưa minh họa. Cấu trúc hình học không phải phép đo của một khu rừng cụ thể.
+
+Hồ sơ khoa học:
+- [Chuỗi và lưới thức ăn](audits/food-web.md)
+- [Hệ sinh thái rừng mưa nhiệt đới](audits/rainforest.md)
+
+Cả hai giữ trạng thái khoa học `not-reviewed` và trạng thái kỹ thuật `sciaverse-pilot-in-progress` cho đến khi workflow xác nhận. Không dùng dữ liệu minh họa như dữ liệu quan trắc.
