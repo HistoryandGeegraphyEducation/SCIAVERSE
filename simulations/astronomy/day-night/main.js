@@ -270,8 +270,10 @@
   listen(window, 'pagehide', cleanup, { once: true });
 
   update();
-  (window.SCIAVERSE_THREE_READY || Promise.reject(new Error('Thiếu bộ nạp thư viện 3D.')))
-    .then(THREE => {
+  const threeReady = window.SCIAVERSE_THREE_READY || Promise.reject(new Error('Thiếu bộ nạp thư viện 3D.'));
+  const controlsReady = window.SCIAVERSE_ORBIT_CONTROLS_READY || Promise.resolve();
+  Promise.all([threeReady, controlsReady])
+    .then(([THREE]) => {
       if (!disposed) initialize(THREE);
     })
     .catch(error => {
