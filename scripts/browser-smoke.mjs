@@ -88,8 +88,9 @@ try{
   const fieldPage=await browser.newPage({viewport:{width:390,height:844}});
   for(const field of fieldData){
     for(const width of [320,360,390,430]){
-      const metrics=await inspect(fieldPage,'/field.html?id='+encodeURIComponent(field.id),width,844);
-      assert.ok(metrics.title.includes(field.name),'field title must match the selected discipline');
+      await inspect(fieldPage,'/field.html?id='+encodeURIComponent(field.id),width,844);
+      await fieldPage.waitForFunction(name=>document.querySelector('#fieldTitle')?.textContent===name&&document.querySelectorAll('.field-profile-block').length===7,field.name,{timeout:10000});
+      assert.ok((await fieldPage.title()).includes(field.name),'field title must match the selected discipline');
       assert.equal(await fieldPage.locator('.field-profile-block').count(),7,'field-specific science profile must render all seven content groups');
       const displayed=await fieldPage.locator('#fieldModels a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
       const expected=fieldRegistry.filter(model=>model.fieldId===field.id&&model.scientificStatus==='validated'&&model.implementationStatus==='verified-in-build').map(model=>model.implementationPath)
