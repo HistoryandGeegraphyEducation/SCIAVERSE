@@ -997,3 +997,17 @@ Hồ sơ khoa học:
 - [Hệ sinh thái rừng mưa nhiệt đới](audits/rainforest.md)
 
 Cả hai giữ trạng thái khoa học `not-reviewed` và trạng thái kỹ thuật `sciaverse-pilot-in-progress` cho đến khi workflow xác nhận. Không dùng dữ liệu minh họa như dữ liệu quan trắc.
+
+
+## Cập nhật Đợt 4A — Khí quyển và khí hậu
+
+Đã dựng bảy pilot độc lập:
+- **Hệ thống múi giờ thế giới**: phân biệt giờ Mặt Trời trung bình, múi 15° lí thuyết và giờ dân sự theo IANA.
+- **Sự hình thành bốn mùa**: mô hình 3D trục Trái Đất nghiêng 23,44° trong chuyển động quanh Mặt Trời.
+- **Khí áp và hướng gió**: tính tham số Coriolis và tốc độ gió địa chuyển trong giới hạn cân bằng lí tưởng; không áp dụng gần xích đạo.
+- **Hình thành mây và mưa**: tính mực ngưng kết nâng và sự lạnh đi của khối khí; mưa chỉ là hiệu ứng minh họa, không phải dự báo.
+- **Ngưng tụ hơi nước**: dùng công thức Magnus để tính điểm sương và điều kiện ngưng tụ trên bề mặt lạnh.
+- **Hiệu ứng nhà kính và biến đổi khí hậu**: mô hình cân bằng năng lượng một lớp khí quyển xám; không quy đổi tham số hiệu dụng thành nồng độ CO₂.
+- **Biểu đồ khí hậu tương tác**: sử dụng chuẩn khí hậu WMO 1991–2020 của Thành phố Hồ Chí Minh, gồm nhiệt độ cực tiểu/cực đại trung bình ngày và lượng mưa tháng.
+
+Hồ sơ khoa học được lưu riêng trong `docs/audits/`; dữ liệu khí hậu có metadata và nguồn tại `data/climate-ho-chi-minh-1991-2020.json`. Các mô hình giữ trạng thái khoa học `not-reviewed` và kỹ thuật `sciaverse-pilot-in-progress` cho đến khi workflow xác nhận.
