@@ -203,21 +203,6 @@
     }
   }
 
-  function localCenterIsFinland(path, finlandCenter) {
-    try {
-      const box=path.getBBox();
-      const center=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
-        .matrixTransform(path.getCTM())
-        .matrixTransform(mapLayer.getCTM().inverse());
-      return center.x >= finlandCenter.x - 48 &&
-        center.x <= finlandCenter.x + 58 &&
-        center.y >= finlandCenter.y - 118 &&
-        center.y <= finlandCenter.y + 92;
-    } catch {
-      return false;
-    }
-  }
-
   function buildCountryGroups() {
     const sourceFills = new Set(['#df4a4d','#cdc045','#ce974a','#afa239','#82bd59','#e0e0e0','#dd8686']);
     const labels = [...mapDocument.querySelectorAll('text[data-country-key]')].map(element => ({
@@ -268,10 +253,8 @@
           });
         }
       } catch {}
-      const finlandSector=localCenterIsFinland(path,countryCenters.get('FINLAND') || {x:489,y:198});
       const polandNorthernSector=owner?.key==='POLAND' && localCenterIsNorthernPoland(path,owner.center);
-      if(finlandSector) owner=ownershipLabels.find(label=>label.key==='FINLAND') || owner;
-      const category=polandNorthernSector || finlandSector
+      const category=polandNorthernSector
         ? categories[2]
         : owner
           ? categories.find(item=>item.keys.includes(owner.key)) || categories[3]
