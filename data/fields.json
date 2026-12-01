@@ -3,36 +3,226 @@
     "id": "earth-environment",
     "name": "Trái Đất và môi trường",
     "status": "active",
-    "description": "Các hệ thống, cấu trúc và quá trình tự nhiên của Trái Đất; môi trường và tương tác con người–tự nhiên."
+    "description": "Các hệ thống, cấu trúc và quá trình tự nhiên của Trái Đất; môi trường và tương tác con người–tự nhiên.",
+    "profile": {
+      "scope": "Nghiên cứu Trái Đất như một hệ thống liên kết giữa khí quyển, thủy quyển, băng quyển, địa quyển và sinh quyển; đồng thời xem xét tác động hai chiều giữa hoạt động con người và môi trường.",
+      "foundations": [
+        "Khoa học hệ thống Trái Đất",
+        "Địa chất học và địa mạo học",
+        "Khí tượng học và khoa học khí hậu",
+        "Thủy văn học và hải dương học",
+        "Khoa học đất và khoa học môi trường"
+      ],
+      "objects": [
+        "Cấu trúc và vật liệu của Trái Đất",
+        "Địa hình, địa mạo và quá trình bề mặt",
+        "Khí quyển, thời tiết và khí hậu",
+        "Nước mặt, nước ngầm, biển và băng",
+        "Hệ sinh thái, tài nguyên và biến đổi môi trường"
+      ],
+      "methods": [
+        "Quan trắc tại chỗ và viễn thám",
+        "Phân tích không gian và GIS",
+        "Phân tích chuỗi thời gian và dữ liệu khí hậu",
+        "Mô hình quá trình vật lí, hóa học và sinh địa hóa",
+        "Đối chiếu bản đồ, mẫu địa chất và dữ liệu hiện trường"
+      ],
+      "tools": [
+        "Bản đồ và hệ tọa độ địa lí",
+        "Mô hình địa hình và địa mạo",
+        "Trạm khí tượng và thủy văn số",
+        "Bộ xử lí dữ liệu viễn thám",
+        "Mô hình lưu vực, đại dương và khí hậu"
+      ],
+      "labScope": "Thí nghiệm về thấm, dòng chảy, xói mòn, tính chất đất, chu trình nước và quan trắc môi trường. Mỗi LAB phải nêu mẫu hoặc dữ liệu đầu vào, biến độc lập, biến phụ thuộc và giới hạn của mô hình số.",
+      "labStatus": "Chưa có bộ LAB chuyên ngành hoàn chỉnh"
+    }
   },
   {
     "id": "space-astronomy",
     "name": "Vũ trụ và thiên văn",
     "status": "active",
-    "description": "Thiên thể, hệ hành tinh, chuyển động và các hiện tượng thiên văn."
+    "description": "Thiên thể, hệ hành tinh, chuyển động và các hiện tượng thiên văn.",
+    "profile": {
+      "scope": "Nghiên cứu thiên thể, hệ hành tinh, sao, thiên hà và các hiện tượng quan sát được trong vũ trụ; phân biệt mô hình hình học, động lực học và dữ liệu quan trắc.",
+      "foundations": [
+        "Thiên văn học quan sát",
+        "Cơ học thiên thể",
+        "Vật lí thiên văn",
+        "Khoa học hành tinh",
+        "Vũ trụ học ở mức nhập môn"
+      ],
+      "objects": [
+        "Mặt Trời và các thiên thể trong Hệ Mặt Trời",
+        "Chuyển động tự quay và quỹ đạo",
+        "Ánh sáng và phổ điện từ từ thiên thể",
+        "Sao, thiên hà và cấu trúc quy mô lớn"
+      ],
+      "methods": [
+        "Đo vị trí góc và thời gian thiên văn",
+        "Phân tích quang phổ và đường cong ánh sáng",
+        "Tính toán quỹ đạo và hệ tọa độ thiên cầu",
+        "Đối chiếu ephemeris và dữ liệu từ đài quan sát"
+      ],
+      "tools": [
+        "Bản đồ sao và thiên cầu",
+        "Mô hình quỹ đạo và hệ tọa độ",
+        "Bộ tính thời gian thiên văn",
+        "Công cụ phân tích phổ và dữ liệu thiên văn"
+      ],
+      "labScope": "LAB thiên văn số tập trung vào đo đạc ảnh, độ sáng, phổ, chu kì và mô phỏng quỹ đạo. Kết quả phải phân biệt dữ liệu quan trắc với dữ liệu giả lập.",
+      "labStatus": "Chưa có LAB thiên văn chuyên ngành"
+    }
   },
   {
     "id": "physics",
     "name": "Vật lí",
     "status": "active",
-    "description": "Vật chất, năng lượng, chuyển động, lực, sóng, điện và các quy luật vật lí."
+    "description": "Vật chất, năng lượng, chuyển động, lực, sóng, điện và các quy luật vật lí.",
+    "profile": {
+      "scope": "Nghiên cứu các quy luật định lượng mô tả vật chất, năng lượng, tương tác và chuyển động; xác định hệ vật lí, điều kiện ban đầu, điều kiện biên và miền áp dụng của mô hình.",
+      "foundations": [
+        "Cơ học cổ điển",
+        "Nhiệt học và nhiệt động lực học",
+        "Điện học và từ học",
+        "Dao động và sóng",
+        "Quang học và vật lí hiện đại"
+      ],
+      "objects": [
+        "Chuyển động, lực và tương tác",
+        "Năng lượng, công và động lượng",
+        "Nhiệt độ, nhiệt lượng và chuyển pha",
+        "Điện tích, dòng điện và từ trường",
+        "Dao động, sóng và ánh sáng"
+      ],
+      "methods": [
+        "Thực nghiệm có kiểm soát",
+        "Đo lường và phân tích sai số",
+        "Mô hình toán học và kiểm tra thứ nguyên",
+        "Đối chiếu định luật bảo toàn và trường hợp giới hạn"
+      ],
+      "tools": [
+        "Cảm biến và dụng cụ đo ảo",
+        "Đồ thị thời gian và không gian",
+        "Bộ giải phương trình chuyển động",
+        "Mô hình trường, sóng và quang học"
+      ],
+      "labScope": "Thí nghiệm số có thể thay đổi điều kiện ban đầu và tham số, thu kết quả đo, lặp lại phép đo và so sánh với phương trình lí thuyết.",
+      "labStatus": "Đã có pilot LAB con lắc đơn"
+    }
   },
   {
     "id": "chemistry",
     "name": "Hóa học",
     "status": "active",
-    "description": "Chất, cấu tạo chất, tính chất, biến đổi hóa học và thực nghiệm hóa học."
+    "description": "Chất, cấu tạo chất, tính chất, biến đổi hóa học và thực nghiệm hóa học.",
+    "profile": {
+      "scope": "Nghiên cứu thành phần, cấu trúc, tính chất và sự biến đổi của chất; mô tả hệ hóa học ở mức hạt, phương trình phản ứng và đại lượng vĩ mô.",
+      "foundations": [
+        "Hóa học đại cương",
+        "Hóa vô cơ và hóa hữu cơ",
+        "Hóa lí và nhiệt động hóa học",
+        "Động hóa học và cân bằng hóa học",
+        "Hóa phân tích"
+      ],
+      "objects": [
+        "Nguyên tử, ion và phân tử",
+        "Liên kết và cấu trúc phân tử",
+        "Dung dịch và hệ phân tán",
+        "Phản ứng, tốc độ và cân bằng",
+        "Axit, bazơ, oxi hóa khử và điện hóa"
+      ],
+      "methods": [
+        "Thực nghiệm hóa học có kiểm soát",
+        "Định lượng theo mol và bảo toàn nguyên tố",
+        "Phân tích phổ và phương pháp chuẩn độ",
+        "Mô hình hóa cấu trúc phân tử và động học phản ứng"
+      ],
+      "tools": [
+        "Mô hình phân tử và hình học liên kết",
+        "Bảng tuần hoàn và bộ tính toán hóa lượng",
+        "Đồ thị nồng độ theo thời gian",
+        "Mô phỏng cân bằng và chuẩn độ"
+      ],
+      "labScope": "LAB hóa học số chỉ mô phỏng quy trình và kết quả theo mô hình đã nêu. Phải công bố nồng độ, nhiệt độ, giả định lí tưởng, nguy cơ và không thay thế hướng dẫn an toàn phòng thí nghiệm thật.",
+      "labStatus": "Chưa có LAB hóa học chuyên ngành"
+    }
   },
   {
     "id": "biology",
     "name": "Sinh học",
     "status": "active",
-    "description": "Sinh vật, tế bào, di truyền, tiến hóa, sinh lí và các hệ sinh thái."
+    "description": "Sinh vật, tế bào, di truyền, tiến hóa, sinh lí và các hệ sinh thái.",
+    "profile": {
+      "scope": "Nghiên cứu sự sống từ phân tử, tế bào, cơ thể đến quần thể và hệ sinh thái; giải thích cấu trúc, chức năng, biến dị, tiến hóa và tương tác sinh vật–môi trường.",
+      "foundations": [
+        "Sinh học tế bào và sinh học phân tử",
+        "Di truyền học",
+        "Sinh lí học",
+        "Sinh thái học",
+        "Tiến hóa và đa dạng sinh học"
+      ],
+      "objects": [
+        "Tế bào và các quá trình sống",
+        "Thông tin di truyền và biến dị",
+        "Cấu trúc và chức năng cơ thể",
+        "Quần thể, quần xã và hệ sinh thái",
+        "Dòng năng lượng và chu trình vật chất"
+      ],
+      "methods": [
+        "Quan sát hiển vi và mô tả hình thái",
+        "Thí nghiệm sinh học có đối chứng",
+        "Phân tích di truyền và dữ liệu sinh học",
+        "Khảo sát quần thể và lấy mẫu sinh thái",
+        "Mô hình hóa tương tác sinh học"
+      ],
+      "tools": [
+        "Kính hiển vi số và mô hình tế bào",
+        "Sơ đồ di truyền và phả hệ",
+        "Bộ phân tích chuỗi thức ăn",
+        "Mô hình quần thể và hệ sinh thái"
+      ],
+      "labScope": "LAB sinh học số tập trung vào quan sát cấu trúc, biến đổi điều kiện, theo dõi quần thể và quan hệ sinh thái. Dữ liệu mẫu phải được gắn nhãn, không trình bày như kết quả thí nghiệm thực.",
+      "labStatus": "Chưa có LAB sinh học chuyên ngành"
+    }
   },
   {
     "id": "mathematics-computing",
     "name": "Toán học và tin học",
     "status": "active",
-    "description": "Mô hình toán học, đo lường, dữ liệu, thuật toán và phương pháp tính toán."
+    "description": "Mô hình toán học, đo lường, dữ liệu, thuật toán và phương pháp tính toán.",
+    "profile": {
+      "scope": "Nghiên cứu cấu trúc toán học, định lượng, suy luận, thuật toán và phương pháp tính toán được dùng để mô tả hoặc phân tích các hệ thống trong khoa học.",
+      "foundations": [
+        "Toán học ứng dụng",
+        "Hình học và lượng giác",
+        "Đại số và giải tích",
+        "Xác suất và thống kê",
+        "Khoa học máy tính và tính toán khoa học"
+      ],
+      "objects": [
+        "Đại lượng, quan hệ và cấu trúc",
+        "Hình học, đo lường và biến đổi",
+        "Dữ liệu, phân bố và bất định",
+        "Thuật toán, đồ thị và tối ưu",
+        "Mô hình số và mô phỏng tính toán"
+      ],
+      "methods": [
+        "Chứng minh và suy luận toán học",
+        "Phân tích sai số và độ nhạy",
+        "Thống kê mô tả và suy luận",
+        "Thuật toán số và kiểm tra độ hội tụ",
+        "Xử lí dữ liệu và trực quan hóa"
+      ],
+      "tools": [
+        "Máy tính biểu thức và đồ thị",
+        "Công cụ hình học động",
+        "Môi trường lập trình và mô phỏng",
+        "Phân tích dữ liệu và thống kê",
+        "GIS và thuật toán không gian"
+      ],
+      "labScope": "LAB tính toán cho phép thay đổi dữ liệu đầu vào, thuật toán hoặc giả định, so sánh kết quả, đánh giá sai số và độ nhạy. Mỗi bài thực hành phải nêu rõ dữ liệu và cách tạo dữ liệu.",
+      "labStatus": "Chưa có LAB tính toán chuyên ngành"
+    }
   }
 ]
