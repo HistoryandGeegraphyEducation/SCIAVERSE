@@ -13,19 +13,18 @@ Một môi trường khoa học số đa lĩnh vực, nhằm kết nối các l�
 - `data/model-knowledge-index.json`: liên kết mức kiến thức nâng cao với hồ sơ thẩm định.
 - `docs/SCIAVERSE-ARCHITECTURE.md`: kiến trúc không gian khoa học.
 - `docs/SCIAVERSE-SCIENTIFIC-ARCHITECTURE.md`: ranh giới nghiên cứu, cơ sở khoa học, phương pháp và hệ công cụ của sáu lĩnh vực.
-- `data/fields.json`: hồ sơ khoa học và định hướng LAB riêng cho từng lĩnh vực.
 - `docs/SCIENTIFIC-VALIDATION-STANDARD.md`: tiêu chuẩn thẩm định khoa học.
 - `docs/audits/`: hồ sơ thẩm định từng mô hình.
 - `docs/audits/EDUVERSE-MIGRATION-QUEUE.md`: danh sách 24 pilot độc lập, trạng thái thẩm định và các điểm cần kiểm tra trước nghiệm thu.
 
-Các mô hình chưa có trạng thái `validated` không được xem là nội dung đã nghiệm thu. Hiện có 12 mô hình đã được xác nhận nghiệm thu khoa học ngày 26/11/2026. Registry có 35 đường dẫn triển khai: 24 mô hình `verified-in-build`, 11 mô hình `sciaverse-pilot-in-progress` (tọa độ địa lí, ngày đêm, lưới thức ăn, rừng mưa nhiệt đới và bảy mô hình khí quyển–khí hậu). Có 12 mô hình `validated`, 13 mô hình `in-review` và 19 mô hình `not-reviewed`; trạng thái kỹ thuật không thay thế nghiệm thu khoa học. Trong 19 bản ghi `not-migrated`, một bản ghi Trái Đất tự quay đã được xác định là trùng với mô hình `traidat`; hàng đợi còn 8 mô hình duy nhất chưa có đường dẫn triển khai; các pilot mới đã có đặc tả và đường dẫn riêng. CI kiểm tra 25 trang ở bốn kích thước, nội dung Nâng cao, bàn phím, reduced motion và 23 nhóm tương tác mô hình. WebGL, cảm ứng và điều khiển 3D được kiểm tra trong các luồng tương ứng. Chưa kiểm thử thủ công trên thiết bị vật lý.
+Các mô hình chưa có trạng thái `validated` không được xem là nội dung đã nghiệm thu. Hiện có 12 mô hình đã được xác nhận nghiệm thu khoa học ngày 26/11/2026. Registry có 35 đường dẫn triển khai: 24 mô hình `verified-in-build`, 11 mô hình `sciaverse-pilot-in-progress` (tọa độ địa lí, ngày đêm, lưới thức ăn, rừng mưa nhiệt đới và bảy mô hình khí quyển–khí hậu). Có 12 mô hình `validated`, 13 mô hình `in-review` và 19 mô hình `not-reviewed`; trạng thái kỹ thuật không thay thế nghiệm thu khoa học. Trong 19 bản ghi `not-migrated`, một bản ghi Trái Đất tự quay đã được xác định là trùng với mô hình `traidat`; hàng đợi còn 8 mô hình duy nhất chưa có đường dẫn triển khai; các pilot mới đã có đặc tả và đường dẫn riêng. Browser smoke hiện được mở rộng để kiểm tra 35 trang mô hình ở bốn kích thước, sáu trang lĩnh vực, nội dung Nâng cao, bàn phím, reduced motion và 35 nhóm tương tác. Kết quả CI cho bộ kiểm thử mới đang chờ xác nhận. Kiểm chứng Android vật lý được loại khỏi phạm vi theo quyết định của chủ dự án.
 
 Đợt A đã kiểm thử 9 mô hình; Đợt B 5 mô hình; Đợt C 6 mô hình; Đợt D 3 mô hình. Các mô hình đang `in-review` chưa được xem là nghiệm thu khoa học, dù trạng thái triển khai đã đạt kiểm thử.
 
 
 ## Trang lĩnh vực và không gian
 
-Không gian mô phỏng chỉ công bố mô hình đồng thời đạt `validated` và `verified-in-build`. Cả 25 trang mô hình hiện có bộ chọn mức kiến thức Cơ bản và Nâng cao; mức Nâng cao lấy nội dung khoa học liên quan từ hồ sơ thẩm định, không thay đổi trạng thái nghiệm thu.
+Không gian mô phỏng chỉ công bố mô hình đồng thời đạt `validated` và `verified-in-build`. Cả 35 trang mô hình hiện có bộ chọn mức kiến thức Cơ bản và Nâng cao; mức Nâng cao lấy nội dung khoa học liên quan từ hồ sơ thẩm định, không thay đổi trạng thái nghiệm thu.
 
 Ba không gian còn lại đã có chức năng thử nghiệm:
 - Phòng thí nghiệm ảo: một thí nghiệm con lắc đơn, cho phép thay đổi chiều dài, gia tốc trọng trường, khối lượng và góc lệch; tính chu kì và tần số theo mô hình con lắc đơn lí tưởng.
