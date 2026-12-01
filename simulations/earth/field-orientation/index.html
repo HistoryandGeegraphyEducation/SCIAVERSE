@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Tính phương vị, khoảng cách đường tròn lớn và hiệu chỉnh phương vị theo độ từ thiên do người dùng nhập."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Định hướng ngoài thực địa</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#orientationMain">Bỏ qua điều hướng</a><header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main orientation-main" id="orientationMain"><header class="model-intro"><h1>Định hướng ngoài thực địa</h1><p>Tính phương vị từ điểm xuất phát đến điểm đích, khoảng cách đường tròn lớn và hiệu chỉnh theo độ từ thiên.</p></header>
+<section class="model-layout"><div class="model-visual">
+<svg id="orientationCompass" viewBox="0 0 420 420" role="img" aria-label="La bàn phương vị với hướng bắc thật và phương vị đến điểm đích">
+<circle cx="210" cy="210" r="165" fill="none" stroke="#81958e" stroke-width="1.5"/><circle cx="210" cy="210" r="130" fill="none" stroke="#81958e" stroke-dasharray="4 6" opacity=".6"/><path d="M210 34V386M34 210H386" stroke="#70857f" stroke-width="1.2"/><path d="M210 50L220 210L210 370L200 210Z" fill="#9bada6" opacity=".2"/><text x="210" y="22" fill="#edf4f1" text-anchor="middle" font-size="16">Bắc thật</text><text x="210" y="410" fill="#b8c7c3" text-anchor="middle" font-size="13">Nam</text><text x="398" y="214" fill="#b8c7c3" text-anchor="end" font-size="13">Đông</text><text x="22" y="214" fill="#b8c7c3" font-size="13">Tây</text><path id="bearingNeedle" d="M210 210L210 70" stroke="#e0bd83" stroke-width="5" stroke-linecap="round"/><circle cx="210" cy="210" r="8" fill="#edf4f1"/>
+</svg>
+<div class="orientation-results"><div class="model-result"><small>Phương vị thật</small><strong id="trueBearing">—</strong></div><div class="model-result"><small>Phương vị la bàn</small><strong id="magneticBearing">—</strong></div><div class="model-result"><small>Khoảng cách</small><strong id="orientationDistance">—</strong></div></div>
+</div>
+<aside class="model-panel"><h2>Tọa độ điểm xuất phát</h2>
+<div class="orientation-coordinates"><label>Vĩ độ<input id="startLat" type="number" min="-90" max="90" step="0.0001" value="0"></label><label>Kinh độ<input id="startLon" type="number" min="-180" max="180" step="0.0001" value="0"></label></div>
+<h2>Tọa độ điểm đích</h2>
+<div class="orientation-coordinates"><label>Vĩ độ<input id="endLat" type="number" min="-90" max="90" step="0.0001" value="0"></label><label>Kinh độ<input id="endLon" type="number" min="-180" max="180" step="0.0001" value="10"></label></div>
+<div class="model-control"><label for="magneticDeclination"><span>Độ từ thiên do người dùng nhập</span><output id="magneticDeclinationValue" for="magneticDeclination">0°</output></label><input id="magneticDeclination" type="range" min="-30" max="30" step="0.5" value="0"></div>
+<div id="orientationStatus" class="orientation-status" role="status">Tính theo mô hình Trái Đất hình cầu.</div>
+</aside></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://www.usgs.gov/faqs/what-do-different-north-arrows-a-usgs-topographic-map-mean" target="_blank" rel="noopener noreferrer">USGS — True, Grid and Magnetic North</a>; <a href="https://www.ngdc.noaa.gov/geomag/declination.shtml" target="_blank" rel="noopener noreferrer">NOAA NCEI — Magnetic Declination</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth3" defer></script></body></html>
