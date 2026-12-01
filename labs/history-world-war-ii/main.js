@@ -129,8 +129,7 @@
       const style = path.getAttribute('style') || '';
       const stroke = (style.match(/(?:^|;)\s*stroke:\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
       if ((fill === 'none' && stroke === '#787878') ||
-          arrowFills.has(fill) ||
-          (fill === '#27aaea' && stroke === 'none')) {
+          arrowFills.has(fill) ) {
         path.style.display = 'none';
       }
     });
