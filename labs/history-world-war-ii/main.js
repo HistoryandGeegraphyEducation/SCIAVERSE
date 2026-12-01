@@ -140,7 +140,7 @@
     mapDocument.querySelectorAll('path').forEach(path => {
       const fill = fillOf(path);
       const style = path.getAttribute('style') || '';
-      const stroke = (style.match(/(?:^|;)\\s*stroke:\\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
+      const stroke = (style.match(/(?:^|;)\s*stroke:\s*([^;]+)/i) || [,''])[1].trim().toLowerCase();
       if (arrowFills.has(fill)) {
         path.style.display = 'none';
       } else if (fill === 'none' && stroke === '#787878') {
@@ -148,7 +148,7 @@
         borderPaths.push(path);
       }
     });
-    borderPaths.forEach(path => path.parentNode?.appendChild(path));;
+    borderPaths.forEach(path => path.parentNode?.appendChild(path));
   }
 
   function translateMapLabels() {
