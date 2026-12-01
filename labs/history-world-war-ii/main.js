@@ -97,12 +97,14 @@
       'text.is-country-label.is-dimmed{opacity:.36}',
       'text.is-country-label.is-highlighted{opacity:1;font-weight:bold}',
       'text.is-country-label.is-country-focus{fill:#173c39!important;stroke:#f7f5e9!important;stroke-width:3!important;font-weight:bold!important}',
-      '.attack-arrow{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.2;stroke-dasharray:.12 .05;stroke-dashoffset:0;transition:opacity 220ms ease,filter 220ms ease}',
-      '.attack-arrow.is-active{opacity:1;filter:drop-shadow(0 0 2px rgba(20,34,38,.38));animation:history-arrow-flow 1.55s linear infinite}',
+      '.attack-arrow{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.2;stroke-dasharray:none;transition:opacity 220ms ease,filter 220ms ease}',
+      '.attack-arrow.is-active{opacity:1;filter:drop-shadow(0 0 2px rgba(20,34,38,.28))}',
+      '.attack-arrow-flow{fill:none;stroke:#f8f6ed;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.04 .1;stroke-dashoffset:0;opacity:0;pointer-events:none}',
+      '.attack-arrow-flow.is-active{opacity:.9;animation:history-arrow-flow 1.45s linear infinite}',
       '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:#17272a;stroke:#f5f7f5;stroke-width:4px;paint-order:stroke;opacity:.22;transition:opacity 220ms ease}',
       '.attack-arrow-label.is-active{opacity:1}',
       '@keyframes history-arrow-flow{to{stroke-dashoffset:-.17}}',
-      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label{animation:none!important;transition:none!important}.attack-arrow.is-active{stroke-dasharray:none}}'
+      '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label,.attack-arrow-flow{animation:none!important;transition:none!important}.attack-arrow-flow.is-active{display:none}}'
     ].join('');
     mapRoot.appendChild(style);
   }
@@ -351,6 +353,7 @@
       if (!arrow) return;
       arrow.path.dataset.eventId = eventData.id;
       arrowLayer.appendChild(arrow.path);
+      arrowLayer.appendChild(arrow.flowPath);
       if (arrow.label) {
         arrow.label.dataset.eventId = eventData.id;
         arrowLayer.appendChild(arrow.label);
@@ -384,6 +387,11 @@
     path.setAttribute('marker-end','url(#history-arrow-' + eventData.side + ')');
     path.setAttribute('aria-label',eventData.dateLabel + ': ' + eventData.label);
 
+    const flowPath = path.cloneNode(false);
+    flowPath.setAttribute('class','attack-arrow-flow');
+    flowPath.removeAttribute('marker-end');
+    flowPath.setAttribute('stroke-width',String(Math.max(1.6,eventData.width * .42)));
+
     let label = null;
     if (eventData.endLabel) {
       label = mapDocument.createElementNS('http://www.w3.org/2000/svg','text');
@@ -392,7 +400,7 @@
       label.setAttribute('y',String(end.y - 12));
       label.textContent = eventData.endLabel;
     }
-    return {path,label};
+    return {path,flowPath,label};
   }
 
   function renderEventList() {
@@ -437,6 +445,7 @@
       const selected = selectedEvents.has(id);
       arrow.path.classList.toggle('is-active',selected);
       arrow.path.classList.toggle('is-dimmed',selectedEvents.size > 0 && !selected);
+      arrow.flowPath.classList.toggle('is-active',selected);
       if (arrow.label) {
         arrow.label.classList.toggle('is-active',selected);
         arrow.label.classList.toggle('is-dimmed',selectedEvents.size > 0 && !selected);
