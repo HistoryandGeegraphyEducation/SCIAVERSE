@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Mô hình cân bằng năng lượng một lớp khí quyển xám để khảo sát vai trò albedo và hấp thụ bức xạ hồng ngoại."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Hiệu ứng nhà kính và biến đổi khí hậu</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#greenhouseMain">Bỏ qua điều hướng</a><header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main greenhouse-main" id="greenhouseMain"><header class="model-intro"><h1>Hiệu ứng nhà kính và biến đổi khí hậu</h1><p>Khảo sát cân bằng năng lượng bức xạ trong mô hình một lớp khí quyển xám.</p></header>
+<section class="model-layout"><div class="model-visual">
+<svg id="energyBudgetDiagram" viewBox="0 0 620 360" role="img" aria-label="Sơ đồ năng lượng Mặt Trời đi vào, phản xạ và bức xạ hồng ngoại">
+<defs><marker id="energyArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#d5ad72"/></marker><marker id="infraredArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#c68e79"/></marker></defs>
+<rect x="65" y="78" width="490" height="215" rx="14" fill="#263e45" stroke="#77928b" stroke-width="1.5"/>
+<path d="M65 115Q180 78 310 115T555 115" fill="none" stroke="#8eb1b7" stroke-width="2" opacity=".7"/>
+<circle cx="310" cy="245" r="48" fill="#557f64" stroke="#9eb7a3" stroke-width="1.5"/>
+<path d="M310 197V293" stroke="#b7c6bc" stroke-dasharray="4 5" opacity=".5"/>
+<path id="incomingEnergyArrow" d="M160 8V184" stroke="#d5ad72" stroke-width="5" marker-end="url(#energyArrow)"/>
+<path id="reflectedEnergyArrow" d="M210 185V24" stroke="#d5ad72" stroke-width="3" marker-end="url(#energyArrow)"/>
+<path id="infraredUpArrow" d="M310 195V132" stroke="#c68e79" stroke-width="4" marker-end="url(#infraredArrow)"/>
+<path id="infraredDownArrow" d="M360 132V192" stroke="#c68e79" stroke-width="4" marker-end="url(#infraredArrow)"/>
+<text x="160" y="20" text-anchor="middle" fill="#f0d3a2" font-size="12">Bức xạ Mặt Trời</text><text x="310" y="322" text-anchor="middle" fill="#edf4f1" font-size="13">Bề mặt Trái Đất</text><text x="435" y="50" text-anchor="middle" fill="#d9b2a5" font-size="12">Khí quyển hấp thụ hồng ngoại</text>
+</svg>
+<div class="greenhouse-results"><div class="model-result"><small>Nhiệt độ hiệu dụng không khí quyển</small><strong id="effectiveTemp">—</strong></div><div class="model-result"><small>Nhiệt độ bề mặt mô hình</small><strong id="surfaceTemp">—</strong></div><div class="model-result"><small>Chênh lệch do lớp khí quyển</small><strong id="greenhouseWarming">—</strong></div><div class="model-result"><small>Năng lượng Mặt Trời hấp thụ trung bình</small><strong id="absorbedSolar">—</strong></div></div>
+</div>
+<aside class="model-panel"><h2>Tham số cân bằng</h2>
+<div class="model-control"><label for="planetAlbedo"><span>Albedo hành tinh</span><output id="planetAlbedoValue" for="planetAlbedo">0,30</output></label><input id="planetAlbedo" type="range" min="0.10" max="0.60" step="0.01" value="0.30"></div>
+<div class="model-control"><label for="infraredEmissivity"><span>Độ phát xạ hồng ngoại hiệu dụng</span><output id="infraredEmissivityValue" for="infraredEmissivity">0,77</output></label><input id="infraredEmissivity" type="range" min="0" max="1" step="0.01" value="0.77"></div>
+<div class="greenhouse-equation"><strong>Q = S₀(1 − α)/4</strong><strong>Tₛ = [Q / (σ(1 − ε/2))]¼</strong><span>S₀ = 1.361 W/m²; σ = 5,670374419 × 10⁻⁸ W·m⁻²·K⁻⁴</span></div>
+<p class="greenhouse-note">ε là tham số hấp thụ/phát xạ hồng ngoại hiệu dụng của một lớp khí quyển xám, không phải nồng độ CO₂. Mô hình không dự báo nhiệt độ tương lai.</p>
+</aside></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory — Climate and Earth's Energy Budget</a>; <a href="https://science.nasa.gov/climate-change/faq/what-is-the-greenhouse-effect/" target="_blank" rel="noopener noreferrer">NASA — What Is the Greenhouse Effect?</a>; <a href="https://scied.ucar.edu/learning-zone/how-climate-works/energy-budget" target="_blank" rel="noopener noreferrer">UCAR — The Energy Budget</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth1" defer></script></body></html>
