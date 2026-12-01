@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Khảo sát cấu trúc tầng tán, điều kiện ánh sáng và vai trò sinh thái trong rừng mưa nhiệt đới.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#10171b">
+  <title>SCIAVERSE — Hệ sinh thái rừng mưa nhiệt đới</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../model-base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../../three-loader.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body class="standalone-page">
+  <a class="skip-link" href="#rainforestMain">Bỏ qua điều hướng</a>
+  <header class="standalone-header">
+    <a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a>
+    <a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a>
+  </header>
+  <main class="standalone-main model-main rainforest-main" id="rainforestMain">
+    <header class="model-intro">
+      <h1>Hệ sinh thái rừng mưa nhiệt đới</h1>
+      <p>Khảo sát cấu trúc thảm thực vật theo chiều cao và điều kiện sinh thái ở các tầng rừng.</p>
+    </header>
+    <section class="rainforest-layout" aria-label="Mô hình cấu trúc rừng mưa nhiệt đới">
+      <div class="model-visual rainforest-visual">
+        <div class="rainforest-stage" id="rainforestStage">
+          <canvas id="rainforestCanvas" aria-label="Mô hình ba chiều các tầng thảm thực vật rừng mưa nhiệt đới"></canvas>
+          <div class="rainforest-status" id="rainforestStatus" role="status" data-state="loading">Đang khởi tạo mô hình</div>
+        </div>
+      </div>
+      <aside class="model-panel">
+        <h2>Các tầng rừng</h2>
+        <div class="rainforest-layer-controls" id="rainforestLayerControls">
+          <button type="button" data-layer="emergent" aria-pressed="false">Tầng vượt tán</button>
+          <button type="button" data-layer="canopy" aria-pressed="true">Tầng tán</button>
+          <button type="button" data-layer="understory" aria-pressed="false">Tầng dưới tán</button>
+          <button type="button" data-layer="floor" aria-pressed="false">Tầng mặt đất</button>
+        </div>
+        <section class="rainforest-layer-info" aria-live="polite" aria-atomic="true">
+          <h3 id="rainforestLayerName">Tầng tán</h3>
+          <p id="rainforestLayerDescription">Tầng tán tạo thành lớp mái thực vật phía trên rừng.</p>
+          <h4>Điều kiện sinh thái</h4>
+          <p id="rainforestLayerConditions"></p>
+          <h4>Thành phần điển hình</h4>
+          <p id="rainforestLayerOrganisms"></p>
+        </section>
+        <div class="rainforest-control">
+          <label for="canopyDensity">Độ dày tán cây</label>
+          <select id="canopyDensity">
+            <option value="sparse">Thưa</option>
+            <option value="medium" selected>Trung bình</option>
+            <option value="dense">Dày</option>
+          </select>
+        </div>
+        <button class="model-button" id="rainforestRain" type="button" aria-pressed="false">Bật mưa</button>
+      </aside>
+    </section>
+    <section class="model-insight" aria-labelledby="rainforestStructureTitle">
+      <h2>Cấu trúc theo chiều đứng</h2>
+      <div class="model-insight-grid">
+        <article><h3>Ánh sáng</h3><p>Tán cây phía trên giữ lại phần lớn ánh sáng chiếu tới; cường độ ánh sáng giảm xuống các tầng thấp hơn.</p></article>
+        <article><h3>Phân giải vật chất</h3><p>Lá và vật chất hữu cơ rơi xuống nền rừng. Trong điều kiện nóng ẩm, hoạt động của sinh vật phân giải góp phần chuyển hóa và tuần hoàn chất dinh dưỡng.</p></article>
+      </div>
+    </section>
+    <details class="model-sources">
+      <summary>Tài liệu khoa học</summary>
+      <p><a href="https://science.nasa.gov/kids/earth/mission-biomes/biorainforest/" target="_blank" rel="noopener noreferrer">NASA Science — Biome: Rainforest</a>; <a href="https://striresearch.si.edu/rainforest/home/rainforest-layers/" target="_blank" rel="noopener noreferrer">Smithsonian Tropical Research Institute — Rainforest Layers</a>.</p>
+    </details>
+  </main>
+  <script src="../../model-levels.js?v=20261201-biology1" defer></script>
+</body>
+</html>
