@@ -33,5 +33,8 @@
   "hinh-thanh-may-mua": "docs/audits/clouds-rain.md",
   "ngung-tu-hoi-nuoc": "docs/audits/condensation.md",
   "hieu-ung-nha-kinh-bien-doi-khi-hau": "docs/audits/greenhouse.md",
-  "bieu-do-khi-hau-tuong-tac": "docs/audits/climate-chart.md"
+  "bieu-do-khi-hau-tuong-tac": "docs/audits/climate-chart.md",
+  "hinh-thanh-van-dong-bang-ha": "docs/audits/glacier.md",
+  "song-thuy-trieu-dong-bien": "docs/audits/ocean-motion.md",
+  "hinh-thanh-thoai-hoa-dat": "docs/audits/soil.md"
 }
