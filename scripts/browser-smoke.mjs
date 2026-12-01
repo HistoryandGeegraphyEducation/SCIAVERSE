@@ -177,6 +177,26 @@ try{
   await aModelPage.waitForFunction(()=>document.querySelector('#profileStatus')?.dataset.state==='ready',{timeout:30000});
   await aModelPage.locator('#profileRoute').selectOption('cd');
   assert.match(await aModelPage.locator('#profileSummary').textContent(),/^Tuyến CD:/);
+  await aModelPage.goto(base+'/simulations/astronomy/day-night/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.waitForFunction(()=>document.querySelector('#dayNightStatus')?.dataset.state==='ready',{timeout:30000});
+  assert.ok(await aModelPage.locator('#dayNightCanvas').count(),'day and night model must include its WebGL canvas');
+  await aModelPage.locator('#dayNightLatitude').fill('0');
+  await aModelPage.locator('#dayNightDate').fill('80');
+  await aModelPage.locator('#dayNightTime').fill('9');
+  assert.match(await aModelPage.locator('#solarAltitude').textContent(),/^\d/,'morning solar altitude at the equator should be positive near the equinox');
+  assert.equal(await aModelPage.locator('#dayLength').textContent(),'12,00 giờ');
+  await aModelPage.locator('#dayNightTime').fill('21');
+  assert.match(await aModelPage.locator('#solarAltitude').textContent(),/−|-/,'night-time solar altitude should be negative');
+  await aModelPage.locator('#dayNightLatitude').fill('90');
+  await aModelPage.locator('#dayNightDate').fill('172');
+  assert.equal(await aModelPage.locator('#dayNightState').textContent(),'Ngày cực');
+  assert.equal(await aModelPage.locator('#dayLength').textContent(),'24,00 giờ');
+  await aModelPage.locator('#dayNightDate').fill('355');
+  assert.equal(await aModelPage.locator('#dayNightState').textContent(),'Đêm cực');
+  assert.equal(await aModelPage.locator('#dayLength').textContent(),'0,00 giờ');
+  await aModelPage.locator('#dayNightReset').click();
+  assert.equal(await aModelPage.locator('#dayNightTime').inputValue(),'12');
+
   await aModelPage.goto(base+'/simulations/earth/rotation/index.html',{waitUntil:'domcontentloaded'});
   await aModelPage.waitForFunction(()=>document.querySelector('#earthModelLoading')?.hidden===true,{timeout:30000});
   const earthCanvasBounds=await aModelPage.locator('#earthRotationCanvas').boundingBox();
