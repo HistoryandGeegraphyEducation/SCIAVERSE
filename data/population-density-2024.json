@@ -1,0 +1,58 @@
+{
+  "year": 2024,
+  "unit": "people per sq. km of land area",
+  "source": "World Bank World Development Indicators, EN.POP.DNST; source: FAO and World Bank population estimates",
+  "sourceUrl": "https://data.worldbank.org/indicator/EN.POP.DNST",
+  "countries": [
+    {
+      "code": "BGD",
+      "country": "Bangladesh",
+      "density": 1333.35
+    },
+    {
+      "code": "IND",
+      "country": "Ấn Độ",
+      "density": 488.01
+    },
+    {
+      "code": "JPN",
+      "country": "Nhật Bản",
+      "density": 340.12
+    },
+    {
+      "code": "VNM",
+      "country": "Việt Nam",
+      "density": 322.2
+    },
+    {
+      "code": "NGA",
+      "country": "Nigeria",
+      "density": 255.48
+    },
+    {
+      "code": "DEU",
+      "country": "Đức",
+      "density": 239.01
+    },
+    {
+      "code": "CHN",
+      "country": "Trung Quốc",
+      "density": 150.08
+    },
+    {
+      "code": "BRA",
+      "country": "Brazil",
+      "density": 25.36
+    },
+    {
+      "code": "CAN",
+      "country": "Canada",
+      "density": 4.69
+    },
+    {
+      "code": "AUS",
+      "country": "Australia",
+      "density": 3.54
+    }
+  ]
+}
