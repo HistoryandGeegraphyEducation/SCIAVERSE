@@ -1011,3 +1011,13 @@ Cả hai giữ trạng thái khoa học `not-reviewed` và trạng thái kỹ th
 - **Biểu đồ khí hậu tương tác**: sử dụng chuẩn khí hậu WMO 1991–2020 của Thành phố Hồ Chí Minh, gồm nhiệt độ cực tiểu/cực đại trung bình ngày và lượng mưa tháng.
 
 Hồ sơ khoa học được lưu riêng trong `docs/audits/`; dữ liệu khí hậu có metadata và nguồn tại `data/climate-ho-chi-minh-1991-2020.json`. Các mô hình giữ trạng thái khoa học `not-reviewed` và kỹ thuật `sciaverse-pilot-in-progress` cho đến khi workflow xác nhận.
+
+
+## Cập nhật Đợt 4B — Băng hà, biển và đất
+
+Đã dựng ba pilot:
+- **Băng hà**: phân biệt vùng tích tụ, đường cân bằng và vùng bào mòn; tính cân bằng khối lượng từ tích tụ trừ bào mòn. Không suy ra tốc độ đầu băng.
+- **Sóng biển, thủy triều và dòng biển**: tách thành ba công cụ riêng. Sóng dùng quan hệ nước sâu; thủy triều dùng thành phần M2 giản lược; dòng biển là vectơ đầu vào do người dùng đặt.
+- **Hình thành và thoái hóa đất**: hồ sơ CLORPT, mặt cắt tầng đất và tác động định tính của mưa, độ dốc, lớp phủ đến dòng chảy/xói mòn. Không tính lượng đất mất.
+
+Hồ sơ: [băng hà](audits/glacier.md), [đại dương](audits/ocean-motion.md), [đất](audits/soil.md). Các mô hình giữ trạng thái khoa học `not-reviewed` và kỹ thuật `sciaverse-pilot-in-progress` đến khi workflow xác nhận.
