@@ -234,3 +234,14 @@ Trạng thái Registry: `scientificStatus: not-reviewed`, `implementationStatus:
 Đã thêm hồ sơ riêng `docs/audits/food-web.md` và `docs/audits/rainforest.md`, đăng ký hai đường dẫn và liên kết hồ sơ trong `data/model-knowledge-index.json`. Bộ browser smoke đã bổ sung kiểm tra mắt xích, dòng năng lượng, bốn tầng rừng, điều khiển tán và mưa.
 
 Trạng thái khoa học của hai mô hình là `not-reviewed`; trạng thái kỹ thuật là `sciaverse-pilot-in-progress` cho đến khi CI mới xác nhận. Hàng đợi triển khai duy nhất còn 15 mô hình.
+
+
+## Cập nhật Đợt 4A — Bảy pilot khí quyển và khí hậu
+
+Đã tạo các mô hình múi giờ, bốn mùa, khí áp và gió, hình thành mây và mưa, ngưng tụ hơi nước, hiệu ứng nhà kính và biểu đồ khí hậu. Mỗi mô hình có thư mục, logic và phiếu khoa học riêng; không dùng chung một engine mô phỏng.
+
+Bộ dữ liệu biểu đồ khí hậu lấy chuẩn WMO 1991–2020 của Thành phố Hồ Chí Minh; giữ nguyên các trường nhiệt độ cực tiểu, cực đại, lượng mưa và ngày mưa. Không suy diễn nhiệt độ trung bình từ hai cực trị.
+
+Đã bổ sung browser smoke cho các công thức và trạng thái biên chính: múi giờ UTC+7 tại 106°Đ, mùa hai bán cầu, Coriolis đổi dấu, vùng xích đạo, mực ngưng kết, điểm sương, độ phát xạ hồng ngoại và số liệu tháng 9. Kết quả CI mới vẫn cần xác nhận.
+
+Hàng đợi còn 8 mô hình duy nhất thuộc Đợt 4B và 4C.
