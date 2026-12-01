@@ -142,9 +142,6 @@
         element.textContent = translations[key];
         element.setAttribute('data-country-key',key);
         element.classList.add('is-country-label');
-        element.setAttribute('tabindex','0');
-        element.setAttribute('role','button');
-        element.setAttribute('aria-label',translations[key]);
       } else if (placeTranslations[original]) {
         element.textContent = placeTranslations[original];
       }
@@ -202,32 +199,6 @@
       path.setAttribute('data-category',fill);
     });
 
-    labels.forEach(label => {
-      let nearest = null;
-      let nearestDistance = Infinity;
-      paths.forEach(path => {
-        const center = centerInLayer(path);
-        const distance = Math.hypot(center.x - label.center.x, center.y - label.center.y);
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearest = path;
-        }
-      });
-      if (!nearest || nearestDistance > 245) return;
-      const fill = fillOf(nearest);
-      const group = groups.get(fill);
-      if (!group.has(label.key)) {
-        group.set(label.key,{
-          key:label.key,
-          name:translations[label.key],
-          label:label.element,
-          paths:[nearest]
-        });
-      } else if (!group.get(label.key).paths.includes(nearest)) {
-        group.get(label.key).paths.push(nearest);
-      }
-    });
-
     groups.forEach((group,fill) => {
       const category = categories.find(item => item.fill === fill);
       const rank = new Map((category?.order || []).map((key,index) => [key,index]));
@@ -243,7 +214,12 @@
     countriesByCategory = groups;
     countryCenters = new Map(labels.map(label => [label.key,label.center]));
 
+    const mappedKeys = new Set([...groups.values()].flatMap(group => [...group.keys()]));
     labels.forEach(label => {
+      if (!mappedKeys.has(label.key)) return;
+      label.element.setAttribute('tabindex','0');
+      label.element.setAttribute('role','button');
+      label.element.setAttribute('aria-label',translations[label.key]);
       label.element.addEventListener('click',() => selectCountryFromMap(label.key));
       label.element.addEventListener('keydown',event => {
         if (event.key === 'Enter' || event.key === ' ') {
