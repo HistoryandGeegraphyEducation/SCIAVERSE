@@ -113,8 +113,10 @@
     "sourcePath": "js/sims/geo-catalog.js",
     "implementationType": "shared-catalog",
     "scientificStatus": "not-reviewed",
-    "implementationStatus": "not-migrated",
-    "notes": "Chưa được thẩm định khoa học; không sử dụng trong bản công bố SCIAVERSE."
+    "implementationStatus": "sciaverse-pilot-in-progress",
+    "notes": "Pilot SCIAVERSE độc lập dùng góc giờ, xích vĩ Mặt Trời và vĩ độ để tính độ cao Mặt Trời, giờ mọc/lặn hình học và thời lượng ban ngày; dùng công thức xích vĩ xấp xỉ NOAA. Chưa nghiệm thu khoa học; không tính khúc xạ, múi giờ hoặc chạng vạng khí quyển.",
+    "implementationPath": "simulations/astronomy/day-night/index.html",
+    "sciaversePath": "simulations/astronomy/day-night/main.js"
   },
   {
     "id": "mui-gio-the-gioi",
