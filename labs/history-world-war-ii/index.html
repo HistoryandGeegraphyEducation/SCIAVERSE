@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Lược đồ tương tác về chiến sự và sự mở rộng chiếm đóng của Đức tại châu Âu trong giai đoạn 1939–1942.">
+  <meta name="description" content="Sa bàn tương tác về Chiến tranh thế giới thứ hai, với các lớp quốc gia và mốc sự kiện có thể lựa chọn đồng thời.">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="theme-color" content="#10171b">
-  <title>SCIAVERSE — Chiến tranh thế giới thứ hai</title>
+  <title>SCIAVERSE — Sa bàn và lược đồ</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="../../simulations/model-base.css">
   <link rel="stylesheet" href="styles.css">
@@ -21,26 +21,32 @@
   </header>
 
   <main class="standalone-main history-main" id="labMain">
+    <nav class="history-breadcrumb" aria-label="Phân cấp">
+      <ol>
+        <li>Phòng Sử học</li>
+        <li>Lịch sử thế giới</li>
+        <li aria-current="page">Sa bàn và lược đồ</li>
+      </ol>
+    </nav>
+
     <header class="model-intro history-intro">
-      <p class="model-kicker">Phòng Sử học</p>
-      <h1>Chiến tranh thế giới thứ hai</h1>
-      <p>Lược đồ châu Âu, 1939–1942</p>
+      <h1>Sa bàn và lược đồ</h1>
     </header>
 
-    <section class="history-workspace" aria-label="Lược đồ tương tác Chiến tranh thế giới thứ hai">
+    <section class="history-workspace" aria-label="Sa bàn Chiến tranh thế giới thứ hai">
       <section class="history-map-panel" aria-labelledby="mapHeading">
         <header class="history-map-heading">
-          <h2 id="mapHeading">Lược đồ châu Âu</h2>
+          <h2 id="mapHeading">Chiến tranh thế giới thứ hai</h2>
           <p id="mapStatus" role="status">Đang tải lược đồ</p>
         </header>
         <div class="history-map-stage">
-          <object id="mapObject" data="assets/wwii-europe-1939-1941.svg" type="image/svg+xml" aria-label="Bản đồ châu Âu trong Chiến tranh thế giới thứ hai">
+          <object id="mapObject" data="assets/wwii-europe-1939-1941.svg" type="image/svg+xml" aria-label="Sa bàn châu Âu trong Chiến tranh thế giới thứ hai">
             <p>Không tải được lược đồ.</p>
           </object>
         </div>
       </section>
 
-      <aside class="history-controls" aria-label="Bảng điều khiển bản đồ">
+      <aside class="history-controls" aria-label="Bảng điều khiển sa bàn">
         <section class="history-control-section" aria-labelledby="territoryHeading">
           <h2 id="territoryHeading">Lãnh thổ</h2>
           <div class="territory-controls" id="territoryControls">
@@ -72,15 +78,12 @@
           <div class="country-list" id="countryList" aria-live="polite"></div>
         </section>
 
-        <section class="history-control-section attack-section" aria-labelledby="attackHeading">
-          <h2 id="attackHeading">Hướng tiến công</h2>
-          <div class="year-controls" id="yearControls" role="group" aria-label="Chọn năm">
-            <button type="button" data-year="1939" aria-pressed="false">1939</button>
-            <button type="button" data-year="1940" aria-pressed="false">1940</button>
-            <button type="button" data-year="1941" aria-pressed="false">1941</button>
-            <button type="button" data-year="1942" aria-pressed="false">1942</button>
-          </div>
-          <ol class="event-list" id="eventList" aria-live="polite"></ol>
+        <section class="history-control-section attack-section" aria-labelledby="eventHeading">
+          <header class="history-control-heading">
+            <h2 id="eventHeading">Mốc sự kiện</h2>
+            <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">Âm thanh tắt</button>
+          </header>
+          <ol class="event-list" id="eventList" aria-label="Các mốc sự kiện lịch sử"></ol>
         </section>
       </aside>
     </section>
