@@ -8,6 +8,7 @@
   const eventList = byId('eventList');
   const soundToggle = byId('soundToggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const arrowColors = { german:'#9d403b', soviet:'#947b3d', italian:'#9a6d43' };
 
   const categories = [
     { fill:'#df4a4d', order:['GERMANY'] },
@@ -89,19 +90,20 @@
   function injectMapStyles() {
     const style = mapDocument.createElementNS('http://www.w3.org/2000/svg','style');
     style.textContent = [
+      ':root{--history-territory-outline:#243c42;--history-country-focus:#173c39;--history-focus-stroke:#f7f5e9;--history-arrow-label:#17272a;--history-label-outline:#f5f7f5;--history-arrow-flow:#f8f6ed}',
       '.territory-shape{cursor:pointer;transition:opacity 220ms ease,filter 220ms ease,stroke-width 220ms ease,stroke 220ms ease}',
       '.territory-shape.is-dimmed{opacity:.28;filter:saturate(.48)}',
-      '.territory-shape.is-highlighted{opacity:1;stroke:#243c42!important;stroke-width:2.2!important;filter:brightness(1.08)}',
-      '.territory-shape.is-country-focus{stroke:#f7f5e9!important;stroke-width:4!important;filter:brightness(1.16) drop-shadow(0 0 3px #263d42)}',
+      '.territory-shape.is-highlighted{opacity:1;stroke:var(--history-territory-outline)!important;stroke-width:2.2!important}',
+      '.territory-shape.is-country-focus{stroke:var(--history-focus-stroke)!important;stroke-width:4!important}',
       'text.is-country-label{cursor:pointer;paint-order:stroke;stroke:transparent;stroke-width:0;transition:opacity 220ms ease,fill 220ms ease}',
       'text.is-country-label.is-dimmed{opacity:.36}',
       'text.is-country-label.is-highlighted{opacity:1;font-weight:bold}',
-      'text.is-country-label.is-country-focus{fill:#173c39!important;stroke:#f7f5e9!important;stroke-width:3!important;font-weight:bold!important}',
+      'text.is-country-label.is-country-focus{fill:var(--history-country-focus)!important;stroke:var(--history-focus-stroke)!important;stroke-width:3!important;font-weight:bold!important}',
       '.attack-arrow{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.2;stroke-dasharray:none;transition:opacity 220ms ease,filter 220ms ease}',
-      '.attack-arrow.is-active{opacity:1;filter:drop-shadow(0 0 2px rgba(20,34,38,.28))}',
-      '.attack-arrow-flow{fill:none;stroke:#f8f6ed;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.04 .1;stroke-dashoffset:0;opacity:0;pointer-events:none}',
+      '.attack-arrow.is-active{opacity:1}',
+      '.attack-arrow-flow{fill:none;stroke:var(--history-arrow-flow);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.04 .1;stroke-dashoffset:0;opacity:0;pointer-events:none}',
       '.attack-arrow-flow.is-active{opacity:.9;animation:history-arrow-flow 1.45s linear infinite}',
-      '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:#17272a;stroke:#f5f7f5;stroke-width:4px;paint-order:stroke;opacity:.22;transition:opacity 220ms ease}',
+      '.attack-arrow-label{font-family:Arial,sans-serif;font-size:18px;font-weight:bold;fill:var(--history-arrow-label);stroke:var(--history-label-outline);stroke-width:4px;paint-order:stroke;opacity:.22;transition:opacity 220ms ease}',
       '.attack-arrow-label.is-active{opacity:1}',
       '@keyframes history-arrow-flow{to{stroke-dashoffset:-.17}}',
       '@media(prefers-reduced-motion:reduce){.territory-shape,.attack-arrow,.attack-arrow-label,.attack-arrow-flow{animation:none!important;transition:none!important}.attack-arrow-flow.is-active{display:none}}'
@@ -339,9 +341,9 @@
   function setupArrowLayer() {
     const defs = mapDocument.querySelector('defs') || mapDocument.createElementNS('http://www.w3.org/2000/svg','defs');
     if (!defs.parentNode) mapRoot.insertBefore(defs,mapRoot.firstChild);
-    addMarker(defs,'history-arrow-german','#9d403b');
-    addMarker(defs,'history-arrow-soviet','#947b3d');
-    addMarker(defs,'history-arrow-italian','#9a6d43');
+    addMarker(defs,'history-arrow-german',arrowColors.german);
+    addMarker(defs,'history-arrow-soviet',arrowColors.soviet);
+    addMarker(defs,'history-arrow-italian',arrowColors.italian);
 
     arrowLayer = mapDocument.createElementNS('http://www.w3.org/2000/svg','g');
     arrowLayer.setAttribute('id','history-war-arrows');
@@ -383,7 +385,7 @@
     path.setAttribute('d','M ' + start.x + ' ' + start.y + ' C ' + c1.x + ' ' + c1.y + ', ' + c2.x + ' ' + c2.y + ', ' + end.x + ' ' + end.y);
     path.setAttribute('pathLength','1');
     path.setAttribute('stroke-width',String(eventData.width));
-    path.setAttribute('stroke',eventData.side === 'soviet' ? '#947b3d' : eventData.side === 'italian' ? '#9a6d43' : '#9d403b');
+    path.setAttribute('stroke',arrowColors[eventData.side]);
     path.setAttribute('marker-end','url(#history-arrow-' + eventData.side + ')');
     path.setAttribute('aria-label',eventData.dateLabel + ': ' + eventData.label);
 
