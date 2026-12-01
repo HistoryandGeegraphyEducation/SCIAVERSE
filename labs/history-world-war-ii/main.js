@@ -151,7 +151,7 @@
   function translateMapLabels() {
     mapDocument.querySelectorAll('text').forEach(element => {
       const original = element.textContent.replace(/\s+/g,' ').trim();
-      if (/^\(?\d{1,2}[-./]\d{4}\)?$/.test(original) || /^\(?\d{1,2}[-./]\d{1,2}[-./]\d{2,4}\)?$/.test(original)) {
+      if (/^\(?\d{1,2}[-./]\d{4}\)?$/.test(original) || /^\(?\d{1,2}[-./]\d{1,2}[-./]\d{2,4}\)?$/.test(original) || /\b19(?:39|40|41|42|43|44|45)\b/.test(original)) {
         element.style.display='none';
         return;
       }
