@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Khảo sát quan hệ dinh dưỡng, mắt xích trong lưới thức ăn và dòng năng lượng qua các bậc dinh dưỡng.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#10171b">
+  <title>SCIAVERSE — Chuỗi và lưới thức ăn</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../model-base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body class="standalone-page">
+  <a class="skip-link" href="#foodWebMain">Bỏ qua điều hướng</a>
+  <header class="standalone-header">
+    <a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a>
+    <a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a>
+  </header>
+  <main class="standalone-main model-main food-web-main" id="foodWebMain">
+    <header class="model-intro">
+      <h1>Chuỗi và lưới thức ăn</h1>
+      <p>Khảo sát quan hệ sinh vật ăn và bị ăn, các bậc dinh dưỡng và dòng năng lượng trong một mạng lưới đồng cỏ minh họa.</p>
+    </header>
+    <section class="food-web-layout" aria-label="Mô hình lưới thức ăn">
+      <div class="model-visual food-web-visual">
+        <div class="food-web-key" aria-label="Các nhóm dinh dưỡng">
+          <span class="key-producer">Sinh vật sản xuất</span>
+          <span class="key-primary">Tiêu thụ bậc một</span>
+          <span class="key-secondary">Tiêu thụ bậc cao</span>
+          <span class="key-decomposer">Phân giải</span>
+        </div>
+        <svg id="foodWebDesktop" class="food-web-graph food-web-graph--desktop" viewBox="0 0 760 480" role="group" aria-label="Lưới thức ăn đồng cỏ">
+          <defs><marker id="foodArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#a9bbb5"/></marker></defs>
+        </svg>
+        <svg id="foodWebMobile" class="food-web-graph food-web-graph--mobile" viewBox="0 0 360 730" role="group" aria-label="Lưới thức ăn đồng cỏ"></svg>
+        <div class="food-web-status" id="foodWebStatus" role="status">10 mắt xích đang hiển thị</div>
+        <div class="model-explanation">Mũi tên chỉ từ sinh vật bị ăn đến sinh vật tiêu thụ. Chất dinh dưỡng được hoàn trả qua quá trình phân giải; năng lượng không quay vòng mà truyền qua hệ và thất thoát dưới dạng nhiệt.</div>
+      </div>
+      <aside class="model-panel">
+        <h2>Mắt xích dinh dưỡng</h2>
+        <div id="foodWebSpecies" class="food-web-species"></div>
+        <div class="model-actions"><button class="model-button primary" id="foodWebReset" type="button">Khôi phục lưới thức ăn</button></div>
+        <h2 class="food-energy-heading">Dòng năng lượng</h2>
+        <div class="model-control">
+          <label for="producerEnergy"><span>Năng lượng ở sinh vật sản xuất</span><output id="producerEnergyValue" for="producerEnergy">10.000 kJ/m²/năm</output></label>
+          <input id="producerEnergy" type="range" min="1000" max="20000" step="500" value="10000">
+        </div>
+        <div class="model-control">
+          <label for="transferEfficiency"><span>Hiệu suất truyền năng lượng</span><output id="transferEfficiencyValue" for="transferEfficiency">10%</output></label>
+          <input id="transferEfficiency" type="range" min="5" max="20" step="1" value="10">
+        </div>
+        <table class="food-energy-table">
+          <tbody>
+            <tr><th scope="row">Sinh vật sản xuất</th><td id="energyProducer">10.000</td></tr>
+            <tr><th scope="row">Tiêu thụ bậc một</th><td id="energyPrimary">1.000</td></tr>
+            <tr><th scope="row">Tiêu thụ bậc hai</th><td id="energySecondary">100</td></tr>
+            <tr><th scope="row">Tiêu thụ bậc ba</th><td id="energyTertiary">10</td></tr>
+            <tr><th scope="row">Bậc tiếp theo</th><td id="energyQuaternary">1</td></tr>
+          </tbody>
+        </table>
+        <p class="food-energy-note">Giá trị năng lượng và hiệu suất là tham số kịch bản do người dùng đặt, không phải số liệu quan trắc của một hệ sinh thái cụ thể.</p>
+      </aside>
+    </section>
+    <section class="model-insight" aria-labelledby="foodWebPrincipleTitle">
+      <h2 id="foodWebPrincipleTitle">Cấu trúc hệ dinh dưỡng</h2>
+      <div class="model-insight-grid">
+        <article><h3>Chuỗi thức ăn</h3><p>Một đường truyền tuyến tính của vật chất và năng lượng qua các sinh vật ở những bậc dinh dưỡng kế tiếp.</p></article>
+        <article><h3>Lưới thức ăn</h3><p>Nhiều chuỗi có các mắt xích liên kết. Một loài có thể tiêu thụ nhiều nguồn thức ăn và trở thành thức ăn của nhiều loài khác.</p></article>
+      </div>
+    </section>
+    <details class="model-sources">
+      <summary>Tài liệu khoa học</summary>
+      <p><a href="https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems" target="_blank" rel="noopener noreferrer">OpenStax Biology 2e — Ecology of Ecosystems</a>; <a href="https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems" target="_blank" rel="noopener noreferrer">OpenStax Biology 2e — Energy Flow through Ecosystems</a>.</p>
+    </details>
+  </main>
+  <script src="../../model-levels.js?v=20261201-biology1" defer></script>
+</body>
+</html>
