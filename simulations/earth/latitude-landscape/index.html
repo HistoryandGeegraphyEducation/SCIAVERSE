@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Khảo sát đới vĩ độ, góc chiếu sáng và các kiểu cảnh quan rộng theo vĩ độ."><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#10171b"><title>SCIAVERSE — Sự thay đổi cảnh quan theo vĩ độ</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../model-base.css"><link rel="stylesheet" href="styles.css"><script src="../../../three-loader.js" defer></script><script src="main.js" defer></script></head>
+<body class="standalone-page"><a class="skip-link" href="#latitudeMain">Bỏ qua điều hướng</a><header class="standalone-header"><a class="standalone-brand" href="../../../index.html#overview">SCIAVERSE</a><a class="standalone-back" href="../../../space.html?id=simulations">Không gian mô phỏng</a></header>
+<main class="standalone-main model-main latitude-main" id="latitudeMain"><header class="model-intro"><h1>Sự thay đổi cảnh quan theo vĩ độ</h1><p>Quan sát các đới vĩ độ và sự thay đổi góc chiếu sáng theo vị trí trên Trái Đất.</p></header>
+<section class="model-layout"><div class="model-visual">
+<div class="latitude-stage" id="latitudeStage"><canvas id="latitudeCanvas" aria-label="Quả Đất ba chiều với các vĩ tuyến và vị trí khảo sát"></canvas><div id="latitudeStatus" class="latitude-status" role="status" data-state="loading">Đang khởi tạo mô hình</div></div>
+<div class="latitude-control"><label for="latitudeValue"><span>Vĩ độ khảo sát</span><output id="latitudeOutput" for="latitudeValue">21° Bắc</output></label><input id="latitudeValue" type="range" min="-90" max="90" step="1" value="21"></div>
+</div>
+<aside class="model-panel"><h2>Đới vĩ độ</h2><div class="latitude-results"><div class="model-result"><small>Phân đới khái quát</small><strong id="latitudeZone">—</strong></div><div class="model-result"><small>Góc cao Mặt Trời lúc chính ngọ vào xuân phân</small><strong id="latitudeSunAngle">—</strong></div><div class="model-result"><small>Bán cầu</small><strong id="latitudeHemisphere">—</strong></div></div>
+<section class="latitude-description"><h3>Đặc điểm cảnh quan</h3><p id="latitudeLandscape"></p></section>
+<p class="latitude-note">Đới vĩ độ không đồng nhất với ranh giới biome. Độ cao, địa hình, hướng sườn, gió mùa, dòng biển và khoảng cách tới biển có thể làm cảnh quan địa phương khác biệt rõ rệt.</p>
+</aside></section>
+<details class="model-sources"><summary>Tài liệu khoa học</summary><p><a href="https://gml.noaa.gov/infodata/info_activities/pdfs/TBI_what_is_climate.pdf" target="_blank" rel="noopener noreferrer">NOAA — What Is Climate? Climate Control Factors</a>; <a href="https://oceantoday.noaa.gov/teekandtom/educators-guide/educators-guide.pdf" target="_blank" rel="noopener noreferrer">NOAA Ocean Today — Climate and Latitude</a>.</p></details>
+</main><script src="../../model-levels.js?v=20261201-earth3" defer></script></body></html>
