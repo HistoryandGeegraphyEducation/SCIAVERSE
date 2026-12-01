@@ -1,0 +1,47 @@
+.food-web-main{max-width:1320px}
+.food-web-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:16px;align-items:start}
+.food-web-visual{min-width:0}
+.food-web-key{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px;color:var(--text-soft);font-size:13px}
+.food-web-key span{display:inline-flex;align-items:center;gap:6px}
+.food-web-key span:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--accent)}
+.food-web-key .key-primary:before{background:#d5ad72}
+.food-web-key .key-secondary:before{background:#7faec1}
+.food-web-key .key-decomposer:before{background:#9caa87}
+.food-web-graph{display:block;width:100%;height:auto;overflow:visible}
+.food-web-graph--mobile{display:none}
+.food-web-edge{fill:none;stroke:#a9bbb5;stroke-width:1.7;opacity:.8}
+.food-web-edge.is-disabled{opacity:.08}
+.food-web-node{cursor:pointer;outline:none}
+.food-web-node rect{fill:#1a282d;stroke:#70857f;stroke-width:1.2}
+.food-web-node text{fill:#edf4f1;font-size:13px;pointer-events:none}
+.food-web-node.role-producer rect{fill:#20382f;stroke:#78a98c}
+.food-web-node.role-primary rect{fill:#3b3022;stroke:#d5ad72}
+.food-web-node.role-secondary rect{fill:#20323a;stroke:#7faec1}
+.food-web-node.role-detritus rect{fill:#34342a;stroke:#a8a17a;stroke-dasharray:4 3}
+.food-web-node.role-decomposer rect{fill:#2d382a;stroke:#9caa87}
+.food-web-node.is-disabled{opacity:.22}
+.food-web-node:focus-visible rect{stroke:#edf4f1;stroke-width:3}
+.food-web-status{margin-top:8px;color:var(--text-soft);font-size:13px;font-variant-numeric:tabular-nums}
+.food-web-species{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.food-web-species button{min-width:0;min-height:40px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg-raised);color:var(--text-soft);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.food-web-species button[aria-pressed="true"]{border-color:var(--accent);color:var(--text)}
+.food-energy-heading{margin-top:24px!important}
+.food-energy-table{width:100%;border-collapse:collapse;font-size:13px}
+.food-energy-table th,.food-energy-table td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}
+.food-energy-table th{font-weight:400;color:var(--text-soft)}
+.food-energy-table td{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+.food-energy-note{margin:12px 0 0;color:var(--text-soft);font-size:13px;line-height:1.55}
+@media(max-width:900px){.food-web-layout{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .food-web-main{padding-inline:14px}
+  .food-web-graph--desktop{display:none}
+  .food-web-graph--mobile{display:block}
+  .food-web-key{gap:6px 10px}
+  .food-web-key span{font-size:11px}
+  .food-web-node text{font-size:12px}
+  .food-web-layout .model-panel{padding:14px}
+}
+@media(max-width:360px){
+  .food-web-species{gap:5px}
+  .food-web-species button{font-size:12px;padding:6px}
+}
