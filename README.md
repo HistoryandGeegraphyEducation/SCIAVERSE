@@ -17,7 +17,7 @@ Một môi trường khoa học số đa lĩnh vực, nhằm kết nối các l�
 - `docs/audits/`: hồ sơ thẩm định từng mô hình.
 - `docs/audits/EDUVERSE-MIGRATION-QUEUE.md`: danh sách 24 pilot độc lập, trạng thái thẩm định và các điểm cần kiểm tra trước nghiệm thu.
 
-Các mô hình chưa có trạng thái `validated` không được xem là nội dung đã nghiệm thu. Hiện có 12 mô hình đã được xác nhận nghiệm thu khoa học ngày 26/11/2026. Registry có 38 đường dẫn triển khai: 24 mô hình `verified-in-build`, 14 mô hình `sciaverse-pilot-in-progress` (tọa độ địa lí, ngày đêm, lưới thức ăn, rừng mưa nhiệt đới và bảy mô hình khí quyển–khí hậu). Có 12 mô hình `validated`, 13 mô hình `in-review` và 19 mô hình `not-reviewed`; trạng thái kỹ thuật không thay thế nghiệm thu khoa học. Trong 19 bản ghi `not-migrated`, một bản ghi Trái Đất tự quay đã được xác định là trùng với mô hình `traidat`; hàng đợi còn 8 mô hình duy nhất chưa có đường dẫn triển khai; các pilot mới đã có đặc tả và đường dẫn riêng. Browser smoke hiện được mở rộng để kiểm tra 38 trang mô hình ở bốn kích thước, sáu trang lĩnh vực, nội dung Nâng cao, bàn phím, reduced motion và 38 nhóm tương tác. Kết quả CI cho bộ kiểm thử mới đang chờ xác nhận. Kiểm chứng Android vật lý được loại khỏi phạm vi theo quyết định của chủ dự án.
+Các mô hình chưa có trạng thái `validated` không được xem là nội dung đã nghiệm thu. Hiện có 12 mô hình đã được xác nhận nghiệm thu khoa học ngày 26/11/2026. Registry có 43 đường dẫn triển khai: 24 mô hình `verified-in-build`, 19 mô hình `sciaverse-pilot-in-progress` (tọa độ địa lí, ngày đêm, lưới thức ăn, rừng mưa nhiệt đới và bảy mô hình khí quyển–khí hậu). Có 12 mô hình `validated`, 13 mô hình `in-review` và 19 mô hình `not-reviewed`; trạng thái kỹ thuật không thay thế nghiệm thu khoa học. Trong 19 bản ghi `not-migrated`, một bản ghi Trái Đất tự quay đã được xác định là trùng với mô hình `traidat`; hàng đợi còn 8 mô hình duy nhất chưa có đường dẫn triển khai; các pilot mới đã có đặc tả và đường dẫn riêng. Browser smoke hiện được mở rộng để kiểm tra 43 trang mô hình ở bốn kích thước, sáu trang lĩnh vực, nội dung Nâng cao, bàn phím, reduced motion và 43 nhóm tương tác. Kết quả CI cho bộ kiểm thử mới đang chờ xác nhận. Kiểm chứng Android vật lý được loại khỏi phạm vi theo quyết định của chủ dự án.
 
 Đợt A đã kiểm thử 9 mô hình; Đợt B 5 mô hình; Đợt C 6 mô hình; Đợt D 3 mô hình. Các mô hình đang `in-review` chưa được xem là nghiệm thu khoa học, dù trạng thái triển khai đã đạt kiểm thử.
 
@@ -39,3 +39,10 @@ Ba không gian còn lại đã có chức năng thử nghiệm:
 - `simulations/model-levels.js`: bộ chọn mức kiến thức dùng chung cho 25 trang mô hình.
 - `vendor/`: Three.js r128 và OrbitControls được lưu cục bộ theo giấy phép MIT.
 - `.github/workflows/sciaverse-validation.yml`: kiểm tra dữ liệu, đường dẫn, trình duyệt và responsive. Kết quả kiểm thử được xác nhận theo từng lần chạy workflow.
+
+
+## Tình trạng sau Đợt 4C — 01/12/2026
+
+Registry có 44 bản ghi, 43 đường dẫn triển khai và một alias không tạo đường dẫn riêng. Trong 43 mô hình có đường dẫn, 24 đã `verified-in-build` và 19 đang ở `sciaverse-pilot-in-progress`. Không còn mô hình duy nhất nào thiếu đường dẫn triển khai. Trạng thái khoa học vẫn độc lập: 12 `validated`, 13 `in-review`, 19 `not-reviewed`.
+
+Browser smoke được mở rộng đến 43 trang mô hình và 43 nhóm tương tác. Kết quả CI của commit mới nhất vẫn cần xác nhận trước khi chuyển các pilot sang `verified-in-build`.
