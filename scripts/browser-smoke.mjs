@@ -177,6 +177,30 @@ try{
   await aModelPage.waitForFunction(()=>document.querySelector('#profileStatus')?.dataset.state==='ready',{timeout:30000});
   await aModelPage.locator('#profileRoute').selectOption('cd');
   assert.match(await aModelPage.locator('#profileSummary').textContent(),/^Tuyến CD:/);
+  await aModelPage.goto(base+'/simulations/earth/glacier/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.locator('#glacierAccumulation').evaluate(element=>{element.value='2.5';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  await aModelPage.locator('#glacierAblation').evaluate(element=>{element.value='1.0';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#glacierState').textContent(),'Tăng khối lượng');
+  await aModelPage.locator('#glacierAblation').evaluate(element=>{element.value='3.0';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#glacierState').textContent(),'Mất khối lượng');
+
+  await aModelPage.goto(base+'/simulations/earth/ocean-motion/index.html',{waitUntil:'domcontentloaded'});
+  assert.match(await aModelPage.locator('#waveLength').textContent(),/m$/);
+  await aModelPage.locator('[data-ocean-mode="tide"]').click();
+  await aModelPage.locator('#tideTime').evaluate(element=>{element.value='0';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#tideHeight').textContent(),'1,00 m');
+  await aModelPage.locator('[data-ocean-mode="current"]').click();
+  await aModelPage.locator('#currentDirection').evaluate(element=>{element.value='180';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await aModelPage.locator('#currentCompass').textContent(),'Nam');
+
+  await aModelPage.goto(base+'/simulations/earth/soil/index.html',{waitUntil:'domcontentloaded'});
+  await aModelPage.locator('[data-factor="time"]').click();
+  assert.equal(await aModelPage.locator('#soilFactorName').textContent(),'Thời gian');
+  const runoffBefore=await aModelPage.locator('#soilRunoff').evaluate(element=>Number(element.style.opacity));
+  await aModelPage.locator('#soilCover').evaluate(element=>{element.value='0';element.dispatchEvent(new Event('input',{bubbles:true}));});
+  const runoffAfter=await aModelPage.locator('#soilRunoff').evaluate(element=>Number(element.style.opacity));
+  assert.ok(runoffAfter>runoffBefore,'lower vegetation cover should increase illustrative runoff intensity');
+
   await aModelPage.goto(base+'/simulations/earth/time-zones/index.html',{waitUntil:'domcontentloaded'});
   await aModelPage.locator('#timeZoneLongitude').evaluate(element=>{element.value='106';element.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.equal(await aModelPage.locator('#theoreticalZone').textContent(),'UTC+7');
