@@ -224,5 +224,36 @@
       "labScope": "LAB tính toán cho phép thay đổi dữ liệu đầu vào, thuật toán hoặc giả định, so sánh kết quả, đánh giá sai số và độ nhạy. Mỗi bài thực hành phải nêu rõ dữ liệu và cách tạo dữ liệu.",
       "labStatus": "Chưa có LAB tính toán chuyên ngành"
     }
+  },
+  {
+    "id": "history-studies",
+    "name": "Lịch sử học",
+    "status": "active",
+    "description": "Nghiên cứu xã hội loài người trong quá khứ thông qua tư liệu, dấu tích, bản đồ lịch sử và phương pháp phân tích sử học.",
+    "profile": {
+      "scope": "Phòng Sử học của SCIAVERSE tổ chức các không gian nghiên cứu và trực quan hóa lịch sử theo chủ đề, thời kì và phạm vi địa lí.",
+      "foundations": [
+        "Lịch sử thế giới",
+        "Lịch sử khu vực và quốc gia",
+        "Sử liệu học và phương pháp nghiên cứu lịch sử"
+      ],
+      "objects": [
+        "Tiến trình và sự kiện lịch sử",
+        "Không gian lịch sử và biến đổi biên giới",
+        "Quan hệ chính trị, kinh tế và xã hội trong lịch sử"
+      ],
+      "methods": [
+        "Phân tích và đối chiếu tư liệu",
+        "Đọc bản đồ lịch sử",
+        "Phân tích trình tự thời gian và diễn biến sự kiện"
+      ],
+      "tools": [
+        "Lược đồ lịch sử",
+        "Sa bàn lịch sử",
+        "Dòng thời gian và tư liệu trực quan"
+      ],
+      "labScope": "Các LAB Lịch sử thế giới sử dụng bản đồ và mô hình trực quan để khảo sát không gian, diễn biến và bối cảnh lịch sử.",
+      "labStatus": "Đã có LAB lược đồ Chiến tranh thế giới thứ hai"
+    }
   }
 ]
