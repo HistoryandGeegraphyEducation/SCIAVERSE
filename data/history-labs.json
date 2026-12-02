@@ -1,0 +1,8 @@
+[
+  {
+    "id": "wwii-europe-map",
+    "title": "Lược đồ Chiến tranh thế giới thứ hai",
+    "fieldId": "history-studies",
+    "implementationPath": "labs/history-world-war-ii/index.html"
+  }
+]
