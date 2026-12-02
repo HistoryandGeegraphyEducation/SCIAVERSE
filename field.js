@@ -85,8 +85,12 @@
     fetch('data/virtual-labs.json').then(response => {
       if (!response.ok) throw new Error('Không tải được danh mục thí nghiệm.');
       return response.json();
+    }),
+    fetch('data/history-labs.json').then(response => {
+      if (!response.ok) throw new Error('Không tải được danh mục LAB lịch sử.');
+      return response.json();
     })
-  ]).then(([fields, models, labs]) => {
+  ]).then(([fields, models, labs, historyLabs]) => {
     const field = fields.find(item => item.id === fieldId);
     if (!field) {
       showError('Liên kết lĩnh vực không hợp lệ hoặc lĩnh vực chưa được đăng ký.');
@@ -97,6 +101,6 @@
     description.textContent = field.description;
     document.title = 'SCIAVERSE — ' + field.name;
     renderProfile(field.profile);
-    renderModels(models, labs);
+    renderModels(models, [...labs, ...historyLabs]);
   }).catch(error => showError(error.message || 'Không thể tải nội dung lĩnh vực.'));
 })();
